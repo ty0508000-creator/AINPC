@@ -1,0 +1,1469 @@
+fileFormatVersion: 2
+guid: fc68f73971e0fda41bd1ac33fdcbf547
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7168606326467715406
+    second: GuardAura_0
+  - first:
+      213: -4487756251391795790
+    second: GuardAura_1
+  - first:
+      213: -6014052276415512961
+    second: GuardAura_2
+  - first:
+      213: 9012777847147739426
+    second: GuardAura_3
+  - first:
+      213: -6117437929268485121
+    second: GuardAura_4
+  - first:
+      213: 5032641108282444331
+    second: GuardAura_5
+  - first:
+      213: 2006645243090040252
+    second: GuardAura_6
+  - first:
+      213: -840790448816507010
+    second: GuardAura_7
+  - first:
+      213: 3864164133725587523
+    second: GuardAura_8
+  - first:
+      213: -4310399663603819806
+    second: GuardAura_9
+  - first:
+      213: -1977302911870629678
+    second: GuardAura_10
+  - first:
+      213: -3087322817048270149
+    second: GuardAura_11
+  - first:
+      213: -2926515908948660938
+    second: GuardAura_12
+  - first:
+      213: 1525589431846686644
+    second: GuardAura_13
+  - first:
+      213: -7880088803090620147
+    second: GuardAura_14
+  - first:
+      213: -7966244986080747613
+    second: GuardAura_15
+  - first:
+      213: 3495772595871581701
+    second: GuardAura_16
+  - first:
+      213: -7709135827501419589
+    second: GuardAura_17
+  - first:
+      213: -4372681551164957603
+    second: GuardAura_18
+  - first:
+      213: 3191506932098722393
+    second: GuardAura_19
+  - first:
+      213: -7725258551614557110
+    second: GuardAura_20
+  - first:
+      213: 5105135780341424166
+    second: GuardAura_21
+  - first:
+      213: 5318750945700712509
+    second: GuardAura_22
+  - first:
+      213: -6971787044730664622
+    second: GuardAura_23
+  - first:
+      213: 3160600440406672553
+    second: GuardAura_24
+  - first:
+      213: 7940450455498152238
+    second: GuardAura_25
+  - first:
+      213: 3902208324881199543
+    second: GuardAura_26
+  - first:
+      213: -4452437970574481196
+    second: GuardAura_27
+  - first:
+      213: -1292184326680041379
+    second: GuardAura_28
+  - first:
+      213: -2277732178353389143
+    second: GuardAura_29
+  - first:
+      213: -7766167173914572068
+    second: GuardAura_30
+  - first:
+      213: -1240800209586013532
+    second: GuardAura_31
+  - first:
+      213: 579335684899440810
+    second: GuardAura_32
+  - first:
+      213: -4822618407311522344
+    second: GuardAura_33
+  - first:
+      213: -2124464702501403683
+    second: GuardAura_34
+  - first:
+      213: -1548540254589268794
+    second: GuardAura_35
+  - first:
+      213: 524631357855320836
+    second: GuardAura_36
+  - first:
+      213: 4563643150620888285
+    second: GuardAura_37
+  - first:
+      213: 2618688913486008875
+    second: GuardAura_38
+  - first:
+      213: 7747105844688269340
+    second: GuardAura_39
+  - first:
+      213: 3759897828001685960
+    second: GuardAura_40
+  - first:
+      213: 6746671691953881061
+    second: GuardAura_41
+  - first:
+      213: -8768661319980165871
+    second: GuardAura_42
+  - first:
+      213: 4944017655835779178
+    second: GuardAura_43
+  - first:
+      213: -8516666082949660783
+    second: GuardAura_44
+  - first:
+      213: 1439160227776249773
+    second: GuardAura_45
+  - first:
+      213: 50184051891461758
+    second: GuardAura_46
+  - first:
+      213: -5833457340029937704
+    second: GuardAura_47
+  - first:
+      213: -8989601275160479288
+    second: GuardAura_48
+  - first:
+      213: -2912918855375843341
+    second: GuardAura_49
+  - first:
+      213: 2001939556474547673
+    second: GuardAura_50
+  - first:
+      213: -7916238493892336275
+    second: GuardAura_51
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GuardAura_0
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 459
+        width: 112
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e41e9b719710c7360800000000000000
+      internalID: 7168606326467715406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_1
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 459
+        width: 112
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bdd04d677948b1c0800000000000000
+      internalID: -4487756251391795790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_2
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 459
+        width: 112
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7ebf93815bc98ca0800000000000000
+      internalID: -6014052276415512961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_3
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 459
+        width: 112
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22930c243b1d31d70800000000000000
+      internalID: 9012777847147739426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_4
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 459
+        width: 112
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff3637a6d9e7a1ba0800000000000000
+      internalID: -6117437929268485121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_5
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 459
+        width: 112
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2a04358c6887d540800000000000000
+      internalID: 5032641108282444331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_6
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 461
+        width: 112
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb5fb98873909db10800000000000000
+      internalID: 2006645243090040252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_7
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 461
+        width: 112
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7730cf9a89e454f0800000000000000
+      internalID: -840790448816507010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_8
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 347
+        width: 112
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 348c4807ec440a530800000000000000
+      internalID: 3864164133725587523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_9
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 347
+        width: 112
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ea5eeae7526e24c0800000000000000
+      internalID: -4310399663603819806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_10
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 347
+        width: 112
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d80b945a753f84e0800000000000000
+      internalID: -1977302911870629678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_11
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 347
+        width: 112
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bba21e65140a725d0800000000000000
+      internalID: -3087322817048270149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_12
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 351
+        width: 112
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63de591494de267d0800000000000000
+      internalID: -2926515908948660938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_13
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 351
+        width: 112
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bfcf4e518bfb2510800000000000000
+      internalID: 1525589431846686644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_14
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 351
+        width: 112
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d01204debfc44a290800000000000000
+      internalID: -7880088803090620147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_15
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 351
+        width: 112
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3af9be26466327190800000000000000
+      internalID: -7966244986080747613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_16
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 237
+        width: 112
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 506887097aa738030800000000000000
+      internalID: 3495772595871581701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_17
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 237
+        width: 112
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb37a844fc5a30590800000000000000
+      internalID: -7709135827501419589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_18
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 237
+        width: 112
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5c98e2fb4d1153c0800000000000000
+      internalID: -4372681551164957603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_19
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 237
+        width: 112
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95ae0f935a28a4c20800000000000000
+      internalID: 3191506932098722393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_20
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 237
+        width: 112
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4437f8074e5ac490800000000000000
+      internalID: -7725258551614557110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_21
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 284
+        width: 21
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 620236da1f519d640800000000000000
+      internalID: 5105135780341424166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_22
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 237
+        width: 112
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d30934f1ecfffc940800000000000000
+      internalID: 5318750945700712509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_23
+      rect:
+        serializedVersion: 2
+        x: 757
+        y: 289
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2598825fe9c3f3f90800000000000000
+      internalID: -6971787044730664622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_24
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 236
+        width: 112
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a4026fda55bcdb20800000000000000
+      internalID: 3160600440406672553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_25
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 236
+        width: 112
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e295e847e95223e60800000000000000
+      internalID: 7940450455498152238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_26
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 122
+        width: 112
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b1bd14fbcd672630800000000000000
+      internalID: 3902208324881199543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_27
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 171
+        width: 14
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d8627b7143c532c0800000000000000
+      internalID: -4452437970574481196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_28
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 122
+        width: 112
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d58a8ef733d311ee0800000000000000
+      internalID: -1292184326680041379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_29
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 174
+        width: 14
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a105c7d6aed360e0800000000000000
+      internalID: -2277732178353389143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_30
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 122
+        width: 112
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdac58c2a18093490800000000000000
+      internalID: -7766167173914572068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_31
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 176
+        width: 13
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4aa356e88cac7cee0800000000000000
+      internalID: -1240800209586013532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_32
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 122
+        width: 112
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa883286cb63a0800800000000000000
+      internalID: 579335684899440810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_33
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 179
+        width: 12
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d5cfe02c1e921db0800000000000000
+      internalID: -4822618407311522344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_34
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 122
+        width: 112
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd34c85eb926482e0800000000000000
+      internalID: -2124464702501403683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_35
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 182
+        width: 12
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cc40dcc7da728ae0800000000000000
+      internalID: -1548540254589268794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_36
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 122
+        width: 112
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40b4ffab07dd74700800000000000000
+      internalID: 524631357855320836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_37
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 184
+        width: 11
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddc076a2441555f30800000000000000
+      internalID: 4563643150620888285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_38
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 122
+        width: 112
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b22569141b3775420800000000000000
+      internalID: 2618688913486008875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_39
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 187
+        width: 10
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c103ff548bf338b60800000000000000
+      internalID: 7747105844688269340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_40
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 117
+        width: 112
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c1adcd5727dd2430800000000000000
+      internalID: 3759897828001685960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_41
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 3
+        width: 112
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ef381f882ef0ad50800000000000000
+      internalID: 6746671691953881061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_42
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 3
+        width: 112
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 115dfd2ecf47f4680800000000000000
+      internalID: -8768661319980165871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_43
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 3
+        width: 112
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a60e95b0dddac9440800000000000000
+      internalID: 4944017655835779178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_44
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 3
+        width: 112
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19ffa2f1259bec980800000000000000
+      internalID: -8516666082949660783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_45
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 3
+        width: 112
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daf39772a9ce8f310800000000000000
+      internalID: 1439160227776249773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_46
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 60
+        width: 13
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7e516a112a42b000800000000000000
+      internalID: 50184051891461758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_47
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 3
+        width: 112
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d7de1bc4756b0fa0800000000000000
+      internalID: -5833457340029937704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_48
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 62
+        width: 12
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c939a9e4458e3380800000000000000
+      internalID: -8989601275160479288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_49
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 3
+        width: 112
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ff09cdfbbb3397d0800000000000000
+      internalID: -2912918855375843341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_50
+      rect:
+        serializedVersion: 2
+        x: 825
+        y: 65
+        width: 11
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dde77d7b6158cb10800000000000000
+      internalID: 2001939556474547673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuardAura_51
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 3
+        width: 112
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d652646280fd32290800000000000000
+      internalID: -7916238493892336275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      GuardAura_0: 7168606326467715406
+      GuardAura_1: -4487756251391795790
+      GuardAura_10: -1977302911870629678
+      GuardAura_11: -3087322817048270149
+      GuardAura_12: -2926515908948660938
+      GuardAura_13: 1525589431846686644
+      GuardAura_14: -7880088803090620147
+      GuardAura_15: -7966244986080747613
+      GuardAura_16: 3495772595871581701
+      GuardAura_17: -7709135827501419589
+      GuardAura_18: -4372681551164957603
+      GuardAura_19: 3191506932098722393
+      GuardAura_2: -6014052276415512961
+      GuardAura_20: -7725258551614557110
+      GuardAura_21: 5105135780341424166
+      GuardAura_22: 5318750945700712509
+      GuardAura_23: -6971787044730664622
+      GuardAura_24: 3160600440406672553
+      GuardAura_25: 7940450455498152238
+      GuardAura_26: 3902208324881199543
+      GuardAura_27: -4452437970574481196
+      GuardAura_28: -1292184326680041379
+      GuardAura_29: -2277732178353389143
+      GuardAura_3: 9012777847147739426
+      GuardAura_30: -7766167173914572068
+      GuardAura_31: -1240800209586013532
+      GuardAura_32: 579335684899440810
+      GuardAura_33: -4822618407311522344
+      GuardAura_34: -2124464702501403683
+      GuardAura_35: -1548540254589268794
+      GuardAura_36: 524631357855320836
+      GuardAura_37: 4563643150620888285
+      GuardAura_38: 2618688913486008875
+      GuardAura_39: 7747105844688269340
+      GuardAura_4: -6117437929268485121
+      GuardAura_40: 3759897828001685960
+      GuardAura_41: 6746671691953881061
+      GuardAura_42: -8768661319980165871
+      GuardAura_43: 4944017655835779178
+      GuardAura_44: -8516666082949660783
+      GuardAura_45: 1439160227776249773
+      GuardAura_46: 50184051891461758
+      GuardAura_47: -5833457340029937704
+      GuardAura_48: -8989601275160479288
+      GuardAura_49: -2912918855375843341
+      GuardAura_5: 5032641108282444331
+      GuardAura_50: 2001939556474547673
+      GuardAura_51: -7916238493892336275
+      GuardAura_6: 2006645243090040252
+      GuardAura_7: -840790448816507010
+      GuardAura_8: 3864164133725587523
+      GuardAura_9: -4310399663603819806
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -13,11 +13,13 @@ public static class SaveSystem
 #endif
     public static string LastError { get; private set; }
     public static event Action<string> OnSaveFailed;
+    public const int SlotCount = 3;
+    public static int ActiveSlot { get; private set; } = 1;
     /// <summary>
     /// 세이브·기억(Memory)·기록 CSV 가 놓이는 폴더. 에디터에서 "테스트 세이브로 플레이" 를 켜면
     /// 실제 세이브를 복사한 사본 폴더를 쓴다(TestSaveMode). 자동 검증의 VerificationDirectory 가 가장 먼저다.
     /// </summary>
-    public static string DirectoryPath
+    static string RootDirectory
     {
         get
         {
@@ -27,6 +29,38 @@ public static class SaveSystem
 #endif
             return Application.persistentDataPath;
         }
+    }
+    public static string DirectoryPath => ActiveSlot == 1 ? RootDirectory : Path.Combine(RootDirectory, "Slot" + ActiveSlot);
+
+    public static void SelectSlot(int slot)
+    {
+        if (slot < 1 || slot > SlotCount) throw new ArgumentOutOfRangeException(nameof(slot));
+        ActiveSlot = slot;
+    }
+
+    public static bool TryReadSlot(int slot, out PlayerSaveData data, out bool occupied)
+    {
+        int original = ActiveSlot;
+        try
+        {
+            SelectSlot(slot);
+            occupied = File.Exists(SavePath) || File.Exists(SavePath + ".bak");
+            return TryLoadPlayer(out data);
+        }
+        finally { SelectSlot(original); }
+    }
+
+    public static bool SaveToSlot(int slot, PlayerStats stats, bool overwrite)
+    {
+        if (stats == null) return false;
+        if (!TryReadSlot(slot, out _, out bool occupied)) return false;
+        if (occupied && !overwrite) return false;
+        if (!TryLoadPlayer(out var source)) return false;
+        int original = ActiveSlot;
+        SelectSlot(slot);
+        bool saved = SaveGame(stats, QuestManager.Instance, null, Vector3.zero, null, source, true);
+        if (!saved) SelectSlot(original);
+        return saved;
     }
 #if UNITY_EDITOR
     public const string TestSavePref = "AINPC.PlayWithTestSave";
@@ -59,12 +93,14 @@ public static class SaveSystem
         return SaveGame(stats, QuestManager.Instance, sceneName, position, flags);
     }
 
-    static bool SaveGame(PlayerStats stats, QuestManager manager, string sceneName, Vector3 position, IEnumerable<string> flags)
+    static bool SaveGame(PlayerStats stats, QuestManager manager, string sceneName, Vector3 position, IEnumerable<string> flags,
+                         PlayerSaveData source = null, bool savingToSlot = false)
     {
         try
         {
             // Refuse to overwrite an unreadable slot with a new-game default.
-            var previous = ReadExisting();
+            var target = ReadExisting();
+            var previous = savingToSlot ? source : target;
             var data = stats != null ? Capture(stats) : previous;
             if (data == null) throw new InvalidOperationException("플레이어 준비 전에는 통합 저장할 수 없습니다.");
             if (data.flags == null) data.flags = previous?.flags;
@@ -83,7 +119,7 @@ public static class SaveSystem
                 data.flags = CopyFlags(flags);
             }
             data.snapshotVersion = 3;
-            data.revision = checked((previous?.revision ?? 0) + 1);
+            data.revision = checked((target?.revision ?? 0) + 1);
             Validate(data);
             Directory.CreateDirectory(DirectoryPath);
             string temporary = SavePath + ".tmp";
@@ -211,6 +247,17 @@ public static class SaveSystem
         if (data.hasEmotions && (data.emotions == null || data.emotions.Length != 5 ||
                                  Array.Exists(data.emotions, v => !Finite(v) || v < 0f || v > 100f)))
             throw new InvalidDataException("감정 저장값 오류");
+        if (!data.hasEmotions && data.innerEmotions is { version: > 0 } legacy)
+        {
+            if (legacy.version > 1)
+                throw new NotSupportedException("더 최신 버전의 감정 저장입니다. 덮어쓰지 않습니다.");
+            if (Array.Exists(new[] { legacy.anger, legacy.fear, legacy.trust, legacy.grief },
+                             v => !Finite(v) || v < 0f || v > 100f))
+                throw new InvalidDataException("이전 감정 저장값 오류");
+
+            data.emotions = new[] { legacy.anger, legacy.fear, legacy.trust, EmotionRules.StartCalm, legacy.grief };
+            data.hasEmotions = true;
+        }
         if (data.snapshotVersion >= 1) QuestSaveSystem.Validate(data.quests);
         StoryChoiceManager.Validate(data.storyChoices);
         if (data.snapshotVersion >= 2) PlayerInventory.Validate(data.inventory, data.equipped);

@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c6ce891e68c9df45ae7e6c11415f6bd, type: 3}
+  m_Name: GameAudioLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::GameAudioLibrary
+  cues:
+  - name: title
+    clips:
+    - {fileID: 8300000, guid: f2681c8ce7de0a940a2832944effd1f8, type: 3}
+  - name: village
+    clips:
+    - {fileID: 8300000, guid: 7a34e49467080354eaa6e4ef264afa7a, type: 3}
+  - name: field
+    clips:
+    - {fileID: 8300000, guid: adaa84fa37a7fe341bf67adcfc0c2f35, type: 3}
+  - name: boss
+    clips:
+    - {fileID: 8300000, guid: 41be7e6a265b9c247957c6632719ae69, type: 3}
+  - name: swing
+    clips:
+    - {fileID: 8300000, guid: c5955b1ca51d47245ae5e5e10395d910, type: 3}
+    - {fileID: 8300000, guid: a7736c1763bd76c4eb0d52aaad581deb, type: 3}
+    - {fileID: 8300000, guid: ef18a5a7071e4a54ba749b93057e0864, type: 3}
+  - name: hit
+    clips:
+    - {fileID: 8300000, guid: 7c47b20bb9874304a809dc5580d403ba, type: 3}
+    - {fileID: 8300000, guid: 88b1cbe3caa3fee4b8b103b5edd7aba9, type: 3}
+  - name: dash
+    clips:
+    - {fileID: 8300000, guid: f11db4559b3ffff45b62e9327fc5535d, type: 3}
+  - name: hurt
+    clips:
+    - {fileID: 8300000, guid: 8b23b175a78d6b5458322e3a6c9905d0, type: 3}
+  - name: death
+    clips:
+    - {fileID: 8300000, guid: 566d2ea6240b489479a6e9fd608c2621, type: 3}
+  - name: heal
+    clips:
+    - {fileID: 8300000, guid: cfce0cea076109f478783201b2a9f57f, type: 3}
+  - name: guard
+    clips:
+    - {fileID: 8300000, guid: 00e4eb96f4f6cc249a632e4027644cad, type: 3}
+  - name: ultimate
+    clips:
+    - {fileID: 8300000, guid: b0e62ed71b1538648b719821f4f63b4c, type: 3}
+  - name: takeover
+    clips:
+    - {fileID: 8300000, guid: d1afd3f4d23c24f418ffc315afb04965, type: 3}
+  - name: restore
+    clips:
+    - {fileID: 8300000, guid: d654174ef194bd7479bf4b8d8f753318, type: 3}
+  - name: confirm
+    clips:
+    - {fileID: 8300000, guid: c5cb2ac29e89dbf43a9b644caaad45e6, type: 3}
+  - name: decline
+    clips:
+    - {fileID: 8300000, guid: 7cc057bed53baf34799f52aab3c84800, type: 3}
+  - name: level
+    clips:
+    - {fileID: 8300000, guid: b0e62ed71b1538648b719821f4f63b4c, type: 3}

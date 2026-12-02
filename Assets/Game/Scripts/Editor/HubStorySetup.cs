@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -136,7 +136,8 @@ public static class HubStorySetup
         var scene = EditorSceneManager.OpenScene("Assets/Scenes/Main.unity", OpenSceneMode.Single);
         if (scene.GetRootGameObjects().Any(g => g.name == "HubStory")) throw new InvalidOperationException("이미 연결된 Main입니다.");
         var root = new GameObject("HubStory"); Vector2 center = UnityEngine.Object.FindFirstObjectByType<PlayerStats>().transform.position;
-        var elderSprite = AssetDatabase.LoadAllAssetsAtPath("Assets/Art/Characters/Samurai/Sprites/IDLE.png").OfType<Sprite>().First();
+        var elderSprite = AssetDatabase.LoadAllAssetsAtPath("Assets/Art/Characters/VillageCast/VillageCast.png")
+            .OfType<Sprite>().Single(sprite => sprite.name == "Village_00");
         var woman = GameObject.Find("Kaguya")?.GetComponent<SpriteRenderer>()?.sprite ?? elderSprite;
         civilianSprite = woman;
         CapturePlayer();

@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 
 public sealed class HubStoryActor : MonoBehaviour
 {
+    const string RescueDilemma = "무너진 피난처에서 살아남은 소윤이 도움을 청했다. 길을 막던 적은 물리쳤지만 언제 다시 나타날지 모른다. 검객은 소윤을 데리고 갈지 결정하기 전이다. 소윤을 지키면서 길을 벗어날 방법을 검객에게 물어라. 선택은 아직 정해지지 않았다.";
     public string actorId, displayName;
     [TextArea(2, 6)] public string greeting;
     public string[] offers = new string[0];
@@ -39,7 +40,7 @@ public sealed class HubStoryActor : MonoBehaviour
     {
         var qm = QuestManager.Instance; var ui = FindFirstObjectByType<StoryConversationUI>();
         var stats = player != null ? player : FindFirstObjectByType<PlayerStats>();
-        if (qm == null || !qm.IsSaveReady || ui == null || stats == null || !stats.IsAlive ||
+        if (InnerVoiceManager.IsOpen || qm == null || !qm.IsSaveReady || ui == null || stats == null || !stats.IsAlive ||
             (stats.GetComponent<ControlManager>() is ControlManager control && !control.IsPlayerControlled)) return false;
         if (!string.IsNullOrEmpty(collectId))
         {
@@ -66,7 +67,9 @@ public sealed class HubStoryActor : MonoBehaviour
             if (isRecipient)
             {
                 string line = ready ? (quest.Data.questId == HubStoryIds.Testimony ? greeting : CompleteLine(quest.Data)) : greeting + "\n\n먼저 의뢰의 나머지 목표를 끝내고 돌아와 주세요.";
-                return ui.Open(displayName, line, ready ? "대화 확인 / 보고" : "알겠다", ready ? () => qm.ReportTalk(actorId) : (Action)null);
+                string questId = quest.Data.questId;
+                return ui.Open(displayName, line, ready ? "대화 확인 / 보고" : "알겠다",
+                    ready ? () => ReportToQuestGiver(qm, stats, questId) : (Action)null);
             }
         }
         var rescue = qm.Get(rescueQuest);
@@ -81,11 +84,24 @@ public sealed class HubStoryActor : MonoBehaviour
             if (safe && !rescued && !left && choices != null)
             {
                 if (choices.IsChoosing) return false;
-                choices.Open(displayName, "불길이 마을을 덮친 뒤 여기까지 도망쳤어요. 이번에는 저를 두고 가지 말아 주세요.", new[] {
+                void OpenRescueChoice(bool heardInnerVoice)
+                {
+                    if (this == null || !isActiveAndEnabled || stats == null || !stats.IsAlive ||
+                        qm == null || choices == null || qm.GetState(rescueQuest) != QuestState.Active ||
+                        choices.HasChoice(rescueChoice) || choices.HasChoice(HubStoryIds.RescueLeft)) return;
+
+                    string body = "불길이 마을을 덮친 뒤 여기까지 도망쳤어요. 이번에는 저를 두고 가지 말아 주세요.";
+                    if (!heardInnerVoice) body += "\n\n내면의 목소리: 저 아이를 데리고 나가다 놈들이 돌아오면, 어떻게 지킬 셈이야?";
+                    choices.Open(displayName, body, new[] {
                     new StoryChoiceOption { choiceId = rescueChoice, label = "주민을 구한다", description = "아이를 마을까지 데려간다.",
                         moodDelta = 8, memoryLine = "플레이어는 재의 흔적 속에서 살아남은 주민을 구했다." },
                     new StoryChoiceOption { choiceId = HubStoryIds.RescueLeft, objectiveId = rescueChoice, label = "두고 떠난다", description = "복수가 먼저다. 아이는 스스로 버텨야 한다.",
                         moodDelta = -8, memoryLine = "플레이어는 복수를 서두르느라 피난처의 아이를 두고 떠났다." } });
+                }
+
+                var inner = stats.GetComponent<InnerVoiceManager>();
+                if (inner == null || !inner.TryOpenQuestDialogue(RescueDilemma, () => OpenRescueChoice(true)))
+                    OpenRescueChoice(false);
                 return true;
             }
             return ui.Open(displayName, rescued ? "고맙습니다. 하연 언니에게 제가 무사하다고 전해 주세요." : left ? "(소윤은 무너진 벽 뒤에 웅크린 채 아무 말도 하지 않는다.)" : "길을 막고 있는 적부터 물리쳐 주세요!", "알겠다", null);
@@ -111,6 +127,20 @@ public sealed class HubStoryActor : MonoBehaviour
             return true;
         }
         return ui.Open(displayName, idle, "알겠다", null);
+    }
+
+    void ReportToQuestGiver(QuestManager quests, PlayerStats stats, string questId)
+    {
+        quests.ReportTalk(actorId);
+        if (!quests.IsCompleted(questId)) return;
+
+        string context = questId == HubStoryIds.Hunt(2)
+            ? "흔적의 강가에서 기억 파편 셋을 찾고 하연에게 보고했다. 불탄 마을의 기억이 되살아났다. 검객이 그때의 상실을 떠올리며 지금 무엇을 지키려는지 물어라."
+            : questId == HubStoryIds.Hunt(4)
+                ? "불씨의 야영지를 조사해 현묵에게 보고했고 재의 왕에게 가는 길이 열렸다. 결투는 아직 시작되지 않았다. 복수를 서두를 때 마을 사람들을 어떻게 지킬 것인지 검객에게 물어라."
+                : null;
+        if (context != null && stats != null && stats.TryGetComponent<InnerVoiceManager>(out var inner))
+            inner.TryOpenQuestDialogue(context);
     }
 
     static bool LeftChild => StoryChoiceManager.Remembers(HubStoryIds.RescueLeft);

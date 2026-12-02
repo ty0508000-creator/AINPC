@@ -52,6 +52,7 @@ public class PlayerSaveData
     // 어둠의 감정: 분노·두려움·신뢰·냉정·슬픔(EmotionSystem.Capture). 복수심은 보스 플래그에서 계산하므로 없다.
     public bool hasEmotions;
     public float[] emotions;
+    public InnerEmotionSaveData innerEmotions;
     // Optional in snapshot version 1 for backward compatibility with existing saves.
     public StoryChoiceSaveData storyChoices;
     // Version 2: inventory is committed with player and quest progress.
@@ -60,4 +61,11 @@ public class PlayerSaveData
     public InventorySaveEntry[] equipped;
     // NPC 호감도. null 이면 이 필드 이전 저장이라 모든 NPC 가 시작값에서 출발한다.
     public System.Collections.Generic.List<NpcAffinityEntry> npcAffinity;
+}
+
+[System.Serializable]
+public class InnerEmotionSaveData
+{
+    public int version;
+    public float anger, grief, fear, trust;
 }

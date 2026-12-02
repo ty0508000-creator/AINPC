@@ -8,6 +8,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
+  - component: {fileID: 9000000000000100}
   - component: {fileID: 810319865755966132}
   - component: {fileID: 456903077236148177}
   - component: {fileID: 8223055655299980096}
@@ -103,7 +104,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6698633374926903008}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: c3e312207d4579f40a1df16761044d2f, type: 2}
   m_CullingMode: 0
@@ -200,3 +201,15 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.34375, y: 0.546875}
   m_EdgeRadius: 0
+--- !u!114 &9000000000000100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6698633374926903008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02082cf233004f2479af36abf78428e1, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:

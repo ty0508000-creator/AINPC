@@ -1,0 +1,5629 @@
+fileFormatVersion: 2
+guid: 646456be0ed4ee0408fdef739e7d25a0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2923829077373760723
+    second: InkSilhouette_0
+  - first:
+      213: 4489402031077605158
+    second: InkSilhouette_1
+  - first:
+      213: 1082166695796044090
+    second: InkSilhouette_2
+  - first:
+      213: -8589446214360876458
+    second: InkSilhouette_3
+  - first:
+      213: -6089571003646413661
+    second: InkSilhouette_4
+  - first:
+      213: -1914997210583566461
+    second: InkSilhouette_5
+  - first:
+      213: -945433169917500557
+    second: InkSilhouette_6
+  - first:
+      213: 3578465039605498738
+    second: InkSilhouette_7
+  - first:
+      213: -240632550922390712
+    second: InkSilhouette_8
+  - first:
+      213: 4726849735534457488
+    second: InkSilhouette_9
+  - first:
+      213: -3164293197756212391
+    second: InkSilhouette_10
+  - first:
+      213: 2861104445443647701
+    second: InkSilhouette_11
+  - first:
+      213: 3576343120304192841
+    second: InkSilhouette_12
+  - first:
+      213: -763829423549212172
+    second: InkSilhouette_13
+  - first:
+      213: 3678798568952144558
+    second: InkSilhouette_14
+  - first:
+      213: 2822558731638808435
+    second: InkSilhouette_15
+  - first:
+      213: -2979999214565630746
+    second: InkSilhouette_16
+  - first:
+      213: -1500634351876908837
+    second: InkSilhouette_17
+  - first:
+      213: 4755400612678894944
+    second: InkSilhouette_18
+  - first:
+      213: 6981955072183548494
+    second: InkSilhouette_19
+  - first:
+      213: 6056043074224345185
+    second: InkSilhouette_20
+  - first:
+      213: 3556468136038222742
+    second: InkSilhouette_21
+  - first:
+      213: 7818389679751592056
+    second: InkSilhouette_22
+  - first:
+      213: -8486702948619472839
+    second: InkSilhouette_23
+  - first:
+      213: -6270866815027066336
+    second: InkSilhouette_24
+  - first:
+      213: -4740818658707789620
+    second: InkSilhouette_25
+  - first:
+      213: 2697436296689419975
+    second: InkSilhouette_26
+  - first:
+      213: -8338223601408578532
+    second: InkSilhouette_27
+  - first:
+      213: -8224449679511357039
+    second: InkSilhouette_28
+  - first:
+      213: 2618168525822042223
+    second: InkSilhouette_29
+  - first:
+      213: -8492512531113929865
+    second: InkSilhouette_30
+  - first:
+      213: 4219824920536065650
+    second: InkSilhouette_31
+  - first:
+      213: -2962477577977707939
+    second: InkSilhouette_32
+  - first:
+      213: -7720019776003505556
+    second: InkSilhouette_33
+  - first:
+      213: 8596608516602839634
+    second: InkSilhouette_34
+  - first:
+      213: -8195879221180610042
+    second: InkSilhouette_35
+  - first:
+      213: 6251958407596318366
+    second: InkSilhouette_36
+  - first:
+      213: -314340041505889342
+    second: InkSilhouette_37
+  - first:
+      213: 6990079314996443553
+    second: InkSilhouette_38
+  - first:
+      213: -2617894843780123196
+    second: InkSilhouette_39
+  - first:
+      213: 137775780800991478
+    second: InkSilhouette_40
+  - first:
+      213: 4923082451240166325
+    second: InkSilhouette_41
+  - first:
+      213: -3490265763456749450
+    second: InkSilhouette_42
+  - first:
+      213: 8656882378771584467
+    second: InkSilhouette_43
+  - first:
+      213: 7046292893449763164
+    second: InkSilhouette_44
+  - first:
+      213: -159332560322585719
+    second: InkSilhouette_45
+  - first:
+      213: 1158023964960765895
+    second: InkSilhouette_46
+  - first:
+      213: -4637583759859195058
+    second: InkSilhouette_47
+  - first:
+      213: 1527472706954872016
+    second: InkSilhouette_48
+  - first:
+      213: 3670476476495859884
+    second: InkSilhouette_49
+  - first:
+      213: -1860915265589028589
+    second: InkSilhouette_50
+  - first:
+      213: 8488628222773651094
+    second: InkSilhouette_51
+  - first:
+      213: -3673632819067355175
+    second: InkSilhouette_52
+  - first:
+      213: -762771705706632832
+    second: InkSilhouette_53
+  - first:
+      213: -3029467818336032437
+    second: InkSilhouette_54
+  - first:
+      213: -7850173062951586514
+    second: InkSilhouette_55
+  - first:
+      213: -8852190180226942376
+    second: InkSilhouette_56
+  - first:
+      213: 5841250632792927808
+    second: InkSilhouette_57
+  - first:
+      213: 3282317948404093581
+    second: InkSilhouette_58
+  - first:
+      213: 6297286900816303378
+    second: InkSilhouette_59
+  - first:
+      213: -5247815938405764499
+    second: InkSilhouette_60
+  - first:
+      213: -5680927197278683136
+    second: InkSilhouette_61
+  - first:
+      213: 3735698524942562850
+    second: InkSilhouette_62
+  - first:
+      213: -3155128790973900046
+    second: InkSilhouette_63
+  - first:
+      213: 3233956821144632609
+    second: InkSilhouette_64
+  - first:
+      213: -978664904529127756
+    second: InkSilhouette_65
+  - first:
+      213: -7701478787037761227
+    second: InkSilhouette_66
+  - first:
+      213: -4803787633898555637
+    second: InkSilhouette_67
+  - first:
+      213: -4260941903313544006
+    second: InkSilhouette_68
+  - first:
+      213: 271211175808740431
+    second: InkSilhouette_69
+  - first:
+      213: -4342122251847690265
+    second: InkSilhouette_70
+  - first:
+      213: 1834296634833663945
+    second: InkSilhouette_71
+  - first:
+      213: 8593952396891835920
+    second: InkSilhouette_72
+  - first:
+      213: 5245026667575766439
+    second: InkSilhouette_73
+  - first:
+      213: 8282975483436839779
+    second: InkSilhouette_74
+  - first:
+      213: 6759333320865744304
+    second: InkSilhouette_75
+  - first:
+      213: 7641107547659888727
+    second: InkSilhouette_76
+  - first:
+      213: 7371811627612577830
+    second: InkSilhouette_77
+  - first:
+      213: 8592785574343989543
+    second: InkSilhouette_78
+  - first:
+      213: -2325302011643543461
+    second: InkSilhouette_79
+  - first:
+      213: 5900879036963680397
+    second: InkSilhouette_80
+  - first:
+      213: 4253373797597915280
+    second: InkSilhouette_81
+  - first:
+      213: 3333091264452216096
+    second: InkSilhouette_82
+  - first:
+      213: 2340589422170549514
+    second: InkSilhouette_83
+  - first:
+      213: 8558162719611623124
+    second: InkSilhouette_84
+  - first:
+      213: -4583668728326503094
+    second: InkSilhouette_85
+  - first:
+      213: 357932552626253172
+    second: InkSilhouette_86
+  - first:
+      213: 8132977394081113824
+    second: InkSilhouette_87
+  - first:
+      213: 3432616349949691158
+    second: InkSilhouette_88
+  - first:
+      213: -8063311889457790124
+    second: InkSilhouette_89
+  - first:
+      213: 2010738938142479219
+    second: InkSilhouette_90
+  - first:
+      213: 5308676752146501020
+    second: InkSilhouette_91
+  - first:
+      213: -7692365599966740111
+    second: InkSilhouette_92
+  - first:
+      213: 4970967721528061444
+    second: InkSilhouette_93
+  - first:
+      213: 2169262513355712908
+    second: InkSilhouette_94
+  - first:
+      213: 979584112791769252
+    second: InkSilhouette_95
+  - first:
+      213: 4785430629526664881
+    second: InkSilhouette_96
+  - first:
+      213: -3417490927672216266
+    second: InkSilhouette_97
+  - first:
+      213: 3785758109681434722
+    second: InkSilhouette_98
+  - first:
+      213: -6622914696530206198
+    second: InkSilhouette_99
+  - first:
+      213: 3198549080928731701
+    second: InkSilhouette_100
+  - first:
+      213: -2730870690866302578
+    second: InkSilhouette_101
+  - first:
+      213: -2043663400372767288
+    second: InkSilhouette_102
+  - first:
+      213: 1951805122193641195
+    second: InkSilhouette_103
+  - first:
+      213: 8880194890038391596
+    second: InkSilhouette_104
+  - first:
+      213: 3621623315174432805
+    second: InkSilhouette_105
+  - first:
+      213: -1317394287863313332
+    second: InkSilhouette_106
+  - first:
+      213: -3262582868263021011
+    second: InkSilhouette_107
+  - first:
+      213: -8349292340658904068
+    second: InkSilhouette_108
+  - first:
+      213: 4954512577806986175
+    second: InkSilhouette_109
+  - first:
+      213: -6181327524370880931
+    second: InkSilhouette_110
+  - first:
+      213: -672263461845938725
+    second: InkSilhouette_111
+  - first:
+      213: 2743755382637934912
+    second: InkSilhouette_112
+  - first:
+      213: 1349448449130875434
+    second: InkSilhouette_113
+  - first:
+      213: 5970687629290664895
+    second: InkSilhouette_114
+  - first:
+      213: 8948265544975115139
+    second: InkSilhouette_115
+  - first:
+      213: -3663418398497406770
+    second: InkSilhouette_116
+  - first:
+      213: 3898268586123632529
+    second: InkSilhouette_117
+  - first:
+      213: 1491023081795953189
+    second: InkSilhouette_118
+  - first:
+      213: -9141726329236993852
+    second: InkSilhouette_119
+  - first:
+      213: -1911820686443610106
+    second: InkSilhouette_120
+  - first:
+      213: -4921254087320765924
+    second: InkSilhouette_121
+  - first:
+      213: -3102498320209071726
+    second: InkSilhouette_122
+  - first:
+      213: -2640096843587651301
+    second: InkSilhouette_123
+  - first:
+      213: 6847757409437014862
+    second: InkSilhouette_124
+  - first:
+      213: 1272099594863630249
+    second: InkSilhouette_125
+  - first:
+      213: -4714259737884512019
+    second: InkSilhouette_126
+  - first:
+      213: 4368937843265331353
+    second: InkSilhouette_127
+  - first:
+      213: 6449327042811555091
+    second: InkSilhouette_128
+  - first:
+      213: 3301324108022320274
+    second: InkSilhouette_129
+  - first:
+      213: 3170765522927526886
+    second: InkSilhouette_130
+  - first:
+      213: -6396738113059882686
+    second: InkSilhouette_131
+  - first:
+      213: -2303577866369185877
+    second: InkSilhouette_132
+  - first:
+      213: -3911466171284192950
+    second: InkSilhouette_133
+  - first:
+      213: -1321059074600061355
+    second: InkSilhouette_134
+  - first:
+      213: 4686130381213960862
+    second: InkSilhouette_135
+  - first:
+      213: -5411781131539061025
+    second: InkSilhouette_136
+  - first:
+      213: 1252056875272001458
+    second: InkSilhouette_137
+  - first:
+      213: -5835502043643124092
+    second: InkSilhouette_138
+  - first:
+      213: -7678925972910049694
+    second: InkSilhouette_139
+  - first:
+      213: -8943079788604878926
+    second: InkSilhouette_140
+  - first:
+      213: 3372848112131700739
+    second: InkSilhouette_141
+  - first:
+      213: -2257497354689040839
+    second: InkSilhouette_142
+  - first:
+      213: -2485895914883039177
+    second: InkSilhouette_143
+  - first:
+      213: 5229624459351539054
+    second: InkSilhouette_144
+  - first:
+      213: -2985812139533450465
+    second: InkSilhouette_145
+  - first:
+      213: -6381348318792862932
+    second: InkSilhouette_146
+  - first:
+      213: -1617504285909978249
+    second: InkSilhouette_147
+  - first:
+      213: -1073978898607846996
+    second: InkSilhouette_148
+  - first:
+      213: -8105783646188632901
+    second: InkSilhouette_149
+  - first:
+      213: 4147456902995848161
+    second: InkSilhouette_150
+  - first:
+      213: -8473333887009749584
+    second: InkSilhouette_151
+  - first:
+      213: -2369810071497632697
+    second: InkSilhouette_152
+  - first:
+      213: 2660813752729880964
+    second: InkSilhouette_153
+  - first:
+      213: -4403378988501741358
+    second: InkSilhouette_154
+  - first:
+      213: 7238890590795661802
+    second: InkSilhouette_155
+  - first:
+      213: -5611000145866014479
+    second: InkSilhouette_156
+  - first:
+      213: -2957833647242727102
+    second: InkSilhouette_157
+  - first:
+      213: 6846416569479084038
+    second: InkSilhouette_158
+  - first:
+      213: 3299678494146547187
+    second: InkSilhouette_159
+  - first:
+      213: 1343006637920135019
+    second: InkSilhouette_160
+  - first:
+      213: -5079233153512208704
+    second: InkSilhouette_161
+  - first:
+      213: 7369558957502358774
+    second: InkSilhouette_162
+  - first:
+      213: -6109433584902525810
+    second: InkSilhouette_163
+  - first:
+      213: -7423048078910002549
+    second: InkSilhouette_164
+  - first:
+      213: -898564669855555590
+    second: InkSilhouette_165
+  - first:
+      213: 2278259238282692226
+    second: InkSilhouette_166
+  - first:
+      213: 4422803085733732796
+    second: InkSilhouette_167
+  - first:
+      213: 6165662801927732539
+    second: InkSilhouette_168
+  - first:
+      213: -6553745367066199392
+    second: InkSilhouette_169
+  - first:
+      213: -2957708986561455976
+    second: InkSilhouette_170
+  - first:
+      213: -4124863202734151605
+    second: InkSilhouette_171
+  - first:
+      213: -4298084929427746191
+    second: InkSilhouette_172
+  - first:
+      213: 3904324732071391904
+    second: InkSilhouette_173
+  - first:
+      213: 3974573132446769594
+    second: InkSilhouette_174
+  - first:
+      213: -349142376809934855
+    second: InkSilhouette_175
+  - first:
+      213: -7233818863469102275
+    second: InkSilhouette_176
+  - first:
+      213: 977176606809610477
+    second: InkSilhouette_177
+  - first:
+      213: -7159356656435950552
+    second: InkSilhouette_178
+  - first:
+      213: 5427051959096840264
+    second: InkSilhouette_179
+  - first:
+      213: -5415068203565860703
+    second: InkSilhouette_180
+  - first:
+      213: -732055669553003275
+    second: InkSilhouette_181
+  - first:
+      213: -3164093120562058327
+    second: InkSilhouette_182
+  - first:
+      213: 8779598960562368354
+    second: InkSilhouette_183
+  - first:
+      213: 1567457469062430657
+    second: InkSilhouette_184
+  - first:
+      213: 8135118331195979164
+    second: InkSilhouette_185
+  - first:
+      213: -6190965119408967252
+    second: InkSilhouette_186
+  - first:
+      213: -274684961752983101
+    second: InkSilhouette_187
+  - first:
+      213: -1893110777061488838
+    second: InkSilhouette_188
+  - first:
+      213: 3940135946896507520
+    second: InkSilhouette_189
+  - first:
+      213: 5189748231525138868
+    second: InkSilhouette_190
+  - first:
+      213: -8193887900376089452
+    second: InkSilhouette_191
+  - first:
+      213: -246251819515451587
+    second: InkSilhouette_192
+  - first:
+      213: 5898667295233341358
+    second: InkSilhouette_193
+  - first:
+      213: 8523381170312325555
+    second: InkSilhouette_194
+  - first:
+      213: -3227088850195105836
+    second: InkSilhouette_195
+  - first:
+      213: -7049169521006718427
+    second: InkSilhouette_196
+  - first:
+      213: 6340656787251271833
+    second: InkSilhouette_197
+  - first:
+      213: -2658290214731003359
+    second: InkSilhouette_198
+  - first:
+      213: 2394938260915559178
+    second: InkSilhouette_199
+  - first:
+      213: 7109801076803202747
+    second: InkSilhouette_200
+  - first:
+      213: 49130839878128066
+    second: InkSilhouette_201
+  - first:
+      213: -8335329164089657548
+    second: InkSilhouette_202
+  - first:
+      213: -2591663102058235323
+    second: InkSilhouette_203
+  - first:
+      213: -770339247233692402
+    second: InkSilhouette_204
+  - first:
+      213: 5856485507063527279
+    second: InkSilhouette_205
+  - first:
+      213: -3390831880515804906
+    second: InkSilhouette_206
+  - first:
+      213: 3957660664014926488
+    second: InkSilhouette_207
+  - first:
+      213: 137776926974627058
+    second: InkSilhouette_208
+  - first:
+      213: -4156781029487284636
+    second: InkSilhouette_209
+  - first:
+      213: -1181095710437501387
+    second: InkSilhouette_210
+  - first:
+      213: -4339618990694609732
+    second: InkSilhouette_211
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: InkSilhouette_0
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 779
+        width: 60
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d432d40e07839820800000000000000
+      internalID: 2923829077373760723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_1
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 491
+        width: 225
+        height: 374
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62f3c448c5f8d4e30800000000000000
+      internalID: 4489402031077605158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_2
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 682
+        width: 140
+        height: 205
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a317ea250e0a40f00800000000000000
+      internalID: 1082166695796044090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_3
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 789
+        width: 43
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65a32b74d282cc880800000000000000
+      internalID: -8589446214360876458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_4
+      rect:
+        serializedVersion: 2
+        x: 709
+        y: 840
+        width: 64
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a4f225af6f7d7ba0800000000000000
+      internalID: -6089571003646413661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_5
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 811
+        width: 161
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3877d4dde209c65e0800000000000000
+      internalID: -1914997210583566461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_6
+      rect:
+        serializedVersion: 2
+        x: 1191
+        y: 854
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37322348a8521e2f0800000000000000
+      internalID: -945433169917500557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_7
+      rect:
+        serializedVersion: 2
+        x: 1199
+        y: 834
+        width: 28
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27307d67ef249a130800000000000000
+      internalID: 3578465039605498738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_8
+      rect:
+        serializedVersion: 2
+        x: 1343
+        y: 249
+        width: 422
+        height: 628
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 843ffd848f919acf0800000000000000
+      internalID: -240632550922390712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_9
+      rect:
+        serializedVersion: 2
+        x: 959
+        y: 356
+        width: 318
+        height: 493
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0923e216ac4299140800000000000000
+      internalID: 4726849735534457488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_10
+      rect:
+        serializedVersion: 2
+        x: 1199
+        y: 827
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95b5e8e0a1c2614d0800000000000000
+      internalID: -3164293197756212391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_11
+      rect:
+        serializedVersion: 2
+        x: 1205
+        y: 827
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d8a5f7955fa4b720800000000000000
+      internalID: 2861104445443647701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_12
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 803
+        width: 25
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94db4a0ae19b1a130800000000000000
+      internalID: 3576343120304192841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_13
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 718
+        width: 38
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f99b5caf255665f0800000000000000
+      internalID: -763829423549212172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_14
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 763
+        width: 38
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea2ab9eaec7bd0330800000000000000
+      internalID: 3678798568952144558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_15
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 744
+        width: 63
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37f120d363ebb2720800000000000000
+      internalID: 2822558731638808435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_16
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 725
+        width: 33
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ec5fd8c08ae4a6d0800000000000000
+      internalID: -2979999214565630746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_17
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 669
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd8d0a6f10dac2be0800000000000000
+      internalID: -1500634351876908837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_18
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 689
+        width: 44
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 065866b79a39ef140800000000000000
+      internalID: 4755400612678894944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_19
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 684
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4abc3b6523e4e060800000000000000
+      internalID: 6981955072183548494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_20
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 681
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1605b97f6136b0450800000000000000
+      internalID: 6056043074224345185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_21
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 683
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69bcd8f3dec1b5130800000000000000
+      internalID: 3556468136038222742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_22
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 677
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8787c297dff708c60800000000000000
+      internalID: 7818389679751592056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_23
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 418
+        width: 215
+        height: 386
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 930b649f1ac293a80800000000000000
+      internalID: -8486702948619472839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_24
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 733
+        width: 21
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02ac6803bd769f8a0800000000000000
+      internalID: -6270866815027066336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_25
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 731
+        width: 7
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc8ad2f3c8a353eb0800000000000000
+      internalID: -4740818658707789620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_26
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 729
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c60b6c25083f6520800000000000000
+      internalID: 2697436296689419975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_27
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 775
+        width: 16
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1c6344ffcda84c80800000000000000
+      internalID: -8338223601408578532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_28
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 730
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19976ab6792ecdd80800000000000000
+      internalID: -8224449679511357039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_29
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 721
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f602bbf076a955420800000000000000
+      internalID: 2618168525822042223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_30
+      rect:
+        serializedVersion: 2
+        x: 837
+        y: 664
+        width: 51
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 773966429d8842a80800000000000000
+      internalID: -8492512531113929865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_31
+      rect:
+        serializedVersion: 2
+        x: 837
+        y: 713
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 276a4ea5864df8a30800000000000000
+      internalID: 4219824920536065650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_32
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 741
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d524495b65a23e6d0800000000000000
+      internalID: -2962477577977707939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_33
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 499
+        width: 108
+        height: 222
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6202588aeafcd490800000000000000
+      internalID: -7720019776003505556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_34
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 690
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 252c53926e94d4770800000000000000
+      internalID: 8596608516602839634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_35
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 715
+        width: 74
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60a468f9543624e80800000000000000
+      internalID: -8195879221180610042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_36
+      rect:
+        serializedVersion: 2
+        x: 901
+        y: 696
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9e9b432c0b63c650800000000000000
+      internalID: 6251958407596318366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_37
+      rect:
+        serializedVersion: 2
+        x: 1234
+        y: 733
+        width: 57
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c32c5fc56d33abf0800000000000000
+      internalID: -314340041505889342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_38
+      rect:
+        serializedVersion: 2
+        x: 1282
+        y: 620
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a93b2a1a10c10160800000000000000
+      internalID: 6990079314996443553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_39
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 727
+        width: 42
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c5b821828e5babd0800000000000000
+      internalID: -2617894843780123196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_40
+      rect:
+        serializedVersion: 2
+        x: 1369
+        y: 690
+        width: 39
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f09b49b75a79e100800000000000000
+      internalID: 137775780800991478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_41
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 621
+        width: 51
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b32122e76d425440800000000000000
+      internalID: 4923082451240166325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_42
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 614
+        width: 47
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 670f375c7c5109fc0800000000000000
+      internalID: -3490265763456749450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_43
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 563
+        width: 88
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d5d40948ac632870800000000000000
+      internalID: 8656882378771584467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_44
+      rect:
+        serializedVersion: 2
+        x: 1355
+        y: 667
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c59be61cd0679c160800000000000000
+      internalID: 7046292893449763164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_45
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 652
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98b91dc61efe9cdf0800000000000000
+      internalID: -159332560322585719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_46
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 634
+        width: 11
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c730e029a0221010800000000000000
+      internalID: 1158023964960765895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_47
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 643
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e43e871342ef3afb0800000000000000
+      internalID: -4637583759859195058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_48
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 620
+        width: 56
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d44626855ca23510800000000000000
+      internalID: 1527472706954872016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_49
+      rect:
+        serializedVersion: 2
+        x: 1338
+        y: 643
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca096f988e620f230800000000000000
+      internalID: 3670476476495859884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_50
+      rect:
+        serializedVersion: 2
+        x: 899
+        y: 630
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 319d67dec63bc26e0800000000000000
+      internalID: -1860915265589028589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_51
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 631
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69667c8d46aadc570800000000000000
+      internalID: 8488628222773651094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_52
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 628
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dff5403a62a40dc0800000000000000
+      internalID: -3673632819067355175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_53
+      rect:
+        serializedVersion: 2
+        x: 1292
+        y: 612
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08923accc271a65f0800000000000000
+      internalID: -762771705706632832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_54
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 606
+        width: 20
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b496a9de11b25f5d0800000000000000
+      internalID: -3029467818336032437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_55
+      rect:
+        serializedVersion: 2
+        x: 1335
+        y: 602
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e253e65f0359e0390800000000000000
+      internalID: -7850173062951586514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_56
+      rect:
+        serializedVersion: 2
+        x: 1343
+        y: 594
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85a3f579ee3b62580800000000000000
+      internalID: -8852190180226942376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_57
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 602
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04ee5a3908a401150800000000000000
+      internalID: 5841250632792927808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_58
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 569
+        width: 19
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d82d38a98c22d8d20800000000000000
+      internalID: 3282317948404093581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_59
+      rect:
+        serializedVersion: 2
+        x: 1282
+        y: 519
+        width: 31
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21550e36215746750800000000000000
+      internalID: 6297286900816303378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_60
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 577
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d62f0b845330c27b0800000000000000
+      internalID: -5247815938405764499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_61
+      rect:
+        serializedVersion: 2
+        x: 1345
+        y: 523
+        width: 29
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 000495b10da4921b0800000000000000
+      internalID: -5680927197278683136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_62
+      rect:
+        serializedVersion: 2
+        x: 1371
+        y: 584
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 226f62f040ed7d330800000000000000
+      internalID: 3735698524942562850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_63
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 538
+        width: 26
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fa9469c41bb634d0800000000000000
+      internalID: -3155128790973900046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_64
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 560
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12df647389251ec20800000000000000
+      internalID: 3233956821144632609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_65
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 547
+        width: 30
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b6566b54751b62f0800000000000000
+      internalID: -978664904529127756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_66
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 566
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 531786de8d9de1590800000000000000
+      internalID: -7701478787037761227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_67
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 551
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b07ff093994855db0800000000000000
+      internalID: -4803787633898555637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_68
+      rect:
+        serializedVersion: 2
+        x: 901
+        y: 552
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abc5b641ae71ed4c0800000000000000
+      internalID: -4260941903313544006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_69
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 563
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4c2231a02983c300800000000000000
+      internalID: 271211175808740431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_70
+      rect:
+        serializedVersion: 2
+        x: 1333
+        y: 566
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e79c4741deadb3c0800000000000000
+      internalID: -4342122251847690265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_71
+      rect:
+        serializedVersion: 2
+        x: 1333
+        y: 555
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c774f3221bb47910800000000000000
+      internalID: 1834296634833663945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_72
+      rect:
+        serializedVersion: 2
+        x: 1371
+        y: 505
+        width: 51
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01eca591c2ad34770800000000000000
+      internalID: 8593952396891835920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_73
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 469
+        width: 49
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7aded4ef6f31ac840800000000000000
+      internalID: 5245026667575766439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_74
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 547
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 363b58d215a03f270800000000000000
+      internalID: 8282975483436839779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_75
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 505
+        width: 50
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b50aa4c7d9fdcd50800000000000000
+      internalID: 6759333320865744304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_76
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 531
+        width: 31
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 758e2dc84daaa0a60800000000000000
+      internalID: 7641107547659888727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_77
+      rect:
+        serializedVersion: 2
+        x: 897
+        y: 533
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62021f62e9fed4660800000000000000
+      internalID: 7371811627612577830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_78
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 501
+        width: 36
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 729dfdd04f4bf3770800000000000000
+      internalID: 8592785574343989543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_79
+      rect:
+        serializedVersion: 2
+        x: 1306
+        y: 531
+        width: 26
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b504c70f32edabfd0800000000000000
+      internalID: -2325302011643543461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_80
+      rect:
+        serializedVersion: 2
+        x: 1326
+        y: 528
+        width: 20
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d80f4cc483224e150800000000000000
+      internalID: 5900879036963680397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_81
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 452
+        width: 64
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09827cefee4070b30800000000000000
+      internalID: 4253373797597915280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_82
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 450
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 025c1a578d4814e20800000000000000
+      internalID: 3333091264452216096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_83
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 440
+        width: 53
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0d2381bda17b7020800000000000000
+      internalID: 2340589422170549514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_84
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 388
+        width: 85
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d6117086a3b4c670800000000000000
+      internalID: 8558162719611623124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_85
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 378
+        width: 57
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a454800b3998360c0800000000000000
+      internalID: -4583668728326503094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_86
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 421
+        width: 17
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47d26dc92c1a7f400800000000000000
+      internalID: 357932552626253172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_87
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 467
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e6ac7c79d32ed070800000000000000
+      internalID: 8132977394081113824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_88
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 483
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61503fc226a13af20800000000000000
+      internalID: 3432616349949691158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_89
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 475
+        width: 30
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4534fabce8c591090800000000000000
+      internalID: -8063311889457790124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_90
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 448
+        width: 65
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3735700396497eb10800000000000000
+      internalID: 2010738938142479219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_91
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 293
+        width: 118
+        height: 189
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9d011721653ca940800000000000000
+      internalID: 5308676752146501020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_92
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 497
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1714c832e3a3f3590800000000000000
+      internalID: -7692365599966740111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_93
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 462
+        width: 27
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40eec9f2ecc6cf440800000000000000
+      internalID: 4970967721528061444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_94
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 434
+        width: 11
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c89632d33c4ca1e10800000000000000
+      internalID: 2169262513355712908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_95
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 436
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a0d19e7f8e289d00800000000000000
+      internalID: 979584112791769252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_96
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 446
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b6f532adc3496240800000000000000
+      internalID: 4785430629526664881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_97
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 453
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6353af0ab12a290d0800000000000000
+      internalID: -3417490927672216266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_98
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 466
+        width: 25
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 260cd1561f6b98430800000000000000
+      internalID: 3785758109681434722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_99
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 467
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a026a975c2ea614a0800000000000000
+      internalID: -6622914696530206198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_100
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 461
+        width: 52
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 532c8654177836c20800000000000000
+      internalID: 3198549080928731701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_101
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 431
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e81736f439ff91ad0800000000000000
+      internalID: -2730870690866302578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_102
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 449
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c5705417f273a3e0800000000000000
+      internalID: -2043663400372767288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_103
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 436
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beec323ea64361b10800000000000000
+      internalID: 1951805122193641195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_104
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 450
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c233af4043acc3b70800000000000000
+      internalID: 8880194890038391596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_105
+      rect:
+        serializedVersion: 2
+        x: 1435
+        y: 433
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 520ae3b8737924230800000000000000
+      internalID: 3621623315174432805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_106
+      rect:
+        serializedVersion: 2
+        x: 1451
+        y: 483
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4c47c200eca7bde0800000000000000
+      internalID: -1317394287863313332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_107
+      rect:
+        serializedVersion: 2
+        x: 1457
+        y: 483
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2658eeca2af8b2d0800000000000000
+      internalID: -3262582868263021011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_108
+      rect:
+        serializedVersion: 2
+        x: 1508
+        y: 426
+        width: 7
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf3e2254ada512c80800000000000000
+      internalID: -8349292340658904068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_109
+      rect:
+        serializedVersion: 2
+        x: 1518
+        y: 450
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbbe36b70f6f1c440800000000000000
+      internalID: 4954512577806986175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_110
+      rect:
+        serializedVersion: 2
+        x: 1558
+        y: 434
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d56678ddd53873aa0800000000000000
+      internalID: -6181327524370880931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_111
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 423
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bddc23971f3aba6f0800000000000000
+      internalID: -672263461845938725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_112
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 418
+        width: 10
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04933b4cbf6c31620800000000000000
+      internalID: 2743755382637934912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_113
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 386
+        width: 41
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2ac52df6343ab210800000000000000
+      internalID: 1349448449130875434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_114
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 392
+        width: 47
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb370b8c3c42cd250800000000000000
+      internalID: 5970687629290664895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_115
+      rect:
+        serializedVersion: 2
+        x: 1449
+        y: 428
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 383eb1c6a10ae2c70800000000000000
+      internalID: 8948265544975115139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_116
+      rect:
+        serializedVersion: 2
+        x: 1459
+        y: 436
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec08eed406ce82dc0800000000000000
+      internalID: -3663418398497406770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_117
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 414
+        width: 25
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19f96fa00ae691630800000000000000
+      internalID: 3898268586123632529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_118
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 418
+        width: 24
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5222b56d79d21b410800000000000000
+      internalID: 1491023081795953189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_119
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 418
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c84ef7a650122180800000000000000
+      internalID: -9141726329236993852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_120
+      rect:
+        serializedVersion: 2
+        x: 1191
+        y: 402
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60009460739d775e0800000000000000
+      internalID: -1911820686443610106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_121
+      rect:
+        serializedVersion: 2
+        x: 1449
+        y: 418
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1a7ec34b7134bbb0800000000000000
+      internalID: -4921254087320765924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_122
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 356
+        width: 60
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29131bb2736b1f4d0800000000000000
+      internalID: -3102498320209071726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_123
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 313
+        width: 46
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b19f35998ed7c5bd0800000000000000
+      internalID: -2640096843587651301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_124
+      rect:
+        serializedVersion: 2
+        x: 1189
+        y: 389
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4bda89351f180f50800000000000000
+      internalID: 6847757409437014862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_125
+      rect:
+        serializedVersion: 2
+        x: 1207
+        y: 375
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a7d3c677d767a110800000000000000
+      internalID: 1272099594863630249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_126
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 376
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de0b770eeb5939eb0800000000000000
+      internalID: -4714259737884512019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_127
+      rect:
+        serializedVersion: 2
+        x: 1659
+        y: 330
+        width: 50
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 990679122d591ac30800000000000000
+      internalID: 4368937843265331353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_128
+      rect:
+        serializedVersion: 2
+        x: 1669
+        y: 386
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31d6a1386cc908950800000000000000
+      internalID: 6449327042811555091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_129
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 23
+        width: 190
+        height: 360
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29c8a1bf8c8a0dd20800000000000000
+      internalID: 3301324108022320274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_130
+      rect:
+        serializedVersion: 2
+        x: 1306
+        y: 378
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e3a6249172d00c20800000000000000
+      internalID: 3170765522927526886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_131
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 360
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 249fcd9d3983a37a0800000000000000
+      internalID: -6396738113059882686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_132
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 344
+        width: 39
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba7cc9aa22c0800e0800000000000000
+      internalID: -2303577866369185877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_133
+      rect:
+        serializedVersion: 2
+        x: 1203
+        y: 360
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4106a5bd3ea7b9c0800000000000000
+      internalID: -3911466171284192950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_134
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 0
+        width: 255
+        height: 359
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 556382b55c7aaade0800000000000000
+      internalID: -1321059074600061355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_135
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 345
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9a8c67e0ca780140800000000000000
+      internalID: 4686130381213960862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_136
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 0
+        width: 181
+        height: 357
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd6e374dbbd75e4b0800000000000000
+      internalID: -5411781131539061025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_137
+      rect:
+        serializedVersion: 2
+        x: 1256
+        y: 317
+        width: 19
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b75c292813306110800000000000000
+      internalID: 1252056875272001458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_138
+      rect:
+        serializedVersion: 2
+        x: 1479
+        y: 17
+        width: 177
+        height: 341
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 486e5922fc1240fa0800000000000000
+      internalID: -5835502043643124092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_139
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 275
+        width: 48
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 266fc282389fe6590800000000000000
+      internalID: -7678925972910049694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_140
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 307
+        width: 17
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bf0b32905cc3e380800000000000000
+      internalID: -8943079788604878926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_141
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 307
+        width: 25
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 308f4f4ec73cece20800000000000000
+      internalID: 3372848112131700739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_142
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 242
+        width: 56
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93e206cdd12cba0e0800000000000000
+      internalID: -2257497354689040839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_143
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 313
+        width: 28
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7304dc416d2508dd0800000000000000
+      internalID: -2485895914883039177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_144
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 287
+        width: 29
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6db750fcbb539840800000000000000
+      internalID: 5229624459351539054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_145
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 263
+        width: 68
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f134f09bda34096d0800000000000000
+      internalID: -2985812139533450465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_146
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 23
+        width: 169
+        height: 298
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c23b05e8385e077a0800000000000000
+      internalID: -6381348318792862932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_147
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 281
+        width: 23
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 773f9affb687d89e0800000000000000
+      internalID: -1617504285909978249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_148
+      rect:
+        serializedVersion: 2
+        x: 833
+        y: 247
+        width: 21
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca9c634c1e57811f0800000000000000
+      internalID: -1073978898607846996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_149
+      rect:
+        serializedVersion: 2
+        x: 1256
+        y: 215
+        width: 59
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb481c658b8728f80800000000000000
+      internalID: -8105783646188632901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_150
+      rect:
+        serializedVersion: 2
+        x: 1403
+        y: 281
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1eb2f40441abe8930800000000000000
+      internalID: 4147456902995848161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_151
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 139
+        width: 98
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b5018139bba86a80800000000000000
+      internalID: -8473333887009749584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_152
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 231
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7449d37bb4ebc1fd0800000000000000
+      internalID: -2369810071497632697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_153
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 182
+        width: 31
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48940f0b20c1de420800000000000000
+      internalID: 2660813752729880964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_154
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 215
+        width: 30
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d05fead32e04e2c0800000000000000
+      internalID: -4403378988501741358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_155
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 244
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae10b4893a4b57460800000000000000
+      internalID: 7238890590795661802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_156
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 249
+        width: 24
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f0cdfe7819b122b0800000000000000
+      internalID: -5611000145866014479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_157
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 237
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 241366718f9a3f6d0800000000000000
+      internalID: -2957833647242727102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_158
+      rect:
+        serializedVersion: 2
+        x: 1349
+        y: 190
+        width: 33
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6083628989b530f50800000000000000
+      internalID: 6846416569479084038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_159
+      rect:
+        serializedVersion: 2
+        x: 1355
+        y: 249
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fdc994ab10dacd20800000000000000
+      internalID: 3299678494146547187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_160
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 209
+        width: 30
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b67a830fb6153a210800000000000000
+      internalID: 1343006637920135019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_161
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 193
+        width: 30
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c684899b50f289b0800000000000000
+      internalID: -5079233153512208704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_162
+      rect:
+        serializedVersion: 2
+        x: 1345
+        y: 223
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f4e93583dee54660800000000000000
+      internalID: 7369558957502358774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_163
+      rect:
+        serializedVersion: 2
+        x: 1351
+        y: 237
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8c2b01168ee63ba0800000000000000
+      internalID: -6109433584902525810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_164
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 193
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8a6ce9e9190cf890800000000000000
+      internalID: -7423048078910002549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_165
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 203
+        width: 15
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aff1b8d8138a783f0800000000000000
+      internalID: -898564669855555590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_166
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 158
+        width: 84
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 286871cd4b00e9f10800000000000000
+      internalID: 2278259238282692226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_167
+      rect:
+        serializedVersion: 2
+        x: 905
+        y: 198
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb129a439f3f06d30800000000000000
+      internalID: 4422803085733732796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_168
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 196
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3dfdb9b6a5d09550800000000000000
+      internalID: 6165662801927732539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_169
+      rect:
+        serializedVersion: 2
+        x: 1256
+        y: 174
+        width: 51
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aa38a7df4b6c05a0800000000000000
+      internalID: -6553745367066199392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_170
+      rect:
+        serializedVersion: 2
+        x: 1697
+        y: 194
+        width: 60
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 898160be85b14f6d0800000000000000
+      internalID: -2957708986561455976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_171
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 182
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4863f585ca81c6c0800000000000000
+      internalID: -4124863202734151605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_172
+      rect:
+        serializedVersion: 2
+        x: 1326
+        y: 168
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 172dff667822a54c0800000000000000
+      internalID: -4298084929427746191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_173
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 162
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a233e668a2fe2630800000000000000
+      internalID: 3904324732071391904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_174
+      rect:
+        serializedVersion: 2
+        x: 835
+        y: 160
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab12d4da435882730800000000000000
+      internalID: 3974573132446769594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_175
+      rect:
+        serializedVersion: 2
+        x: 1274
+        y: 138
+        width: 54
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ff453eabd8972bf0800000000000000
+      internalID: -349142376809934855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_176
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 158
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3b7761f1105c9b90800000000000000
+      internalID: -7233818863469102275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_177
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 159
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de855b352f0af8d00800000000000000
+      internalID: 977176606809610477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_178
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 166
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82c8ec88d0bd4ac90800000000000000
+      internalID: -7159356656435950552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_179
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 120
+        width: 27
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8401e87c003c05b40800000000000000
+      internalID: 5427051959096840264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_180
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 150
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a8b1fbb820d9d4b0800000000000000
+      internalID: -5415068203565860703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_181
+      rect:
+        serializedVersion: 2
+        x: 927
+        y: 144
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f48b744f3737d5f0800000000000000
+      internalID: -732055669553003275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_182
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 144
+        width: 20
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ab24a82212e614d0800000000000000
+      internalID: -3164093120562058327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_183
+      rect:
+        serializedVersion: 2
+        x: 1345
+        y: 143
+        width: 23
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26f65b20db667d970800000000000000
+      internalID: 8779598960562368354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_184
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 129
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cfbffb634ab0c510800000000000000
+      internalID: 1567457469062430657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_185
+      rect:
+        serializedVersion: 2
+        x: 881
+        y: 110
+        width: 25
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9574b0450fb5e070800000000000000
+      internalID: 8135118331195979164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_186
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 37
+        width: 126
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca17bc86606451aa0800000000000000
+      internalID: -6190965119408967252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_187
+      rect:
+        serializedVersion: 2
+        x: 1699
+        y: 116
+        width: 30
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c9529d8b7f103cf0800000000000000
+      internalID: -274684961752983101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_188
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 96
+        width: 36
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3749c447c15ab5e0800000000000000
+      internalID: -1893110777061488838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_189
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 80
+        width: 82
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 082838994cc2ea630800000000000000
+      internalID: 3940135946896507520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_190
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 95
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b184c52580b50840800000000000000
+      internalID: 5189748231525138868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_191
+      rect:
+        serializedVersion: 2
+        x: 1230
+        y: 62
+        width: 61
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49c36b02e56794e80800000000000000
+      internalID: -8193887900376089452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_192
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 114
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d37ec7c5643259cf0800000000000000
+      internalID: -246251819515451587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_193
+      rect:
+        serializedVersion: 2
+        x: 1691
+        y: 23
+        width: 54
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea7f89c07a64cd150800000000000000
+      internalID: 5898667295233341358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_194
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 0
+        width: 67
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b928bdf302294670800000000000000
+      internalID: 8523381170312325555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_195
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 83
+        width: 11
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d73f71e9c31733d0800000000000000
+      internalID: -3227088850195105836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_196
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 86
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52252e23ba15c2e90800000000000000
+      internalID: -7049169521006718427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_197
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 66
+        width: 9
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99818c6f0c98ef750800000000000000
+      internalID: 6340656787251271833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_198
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 45
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12acf09422bdb1bd0800000000000000
+      internalID: -2658290214731003359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_199
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 0
+        width: 39
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0b1ddcc8a78c3120800000000000000
+      internalID: 2394938260915559178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_200
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 50
+        width: 35
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbe6b86f8661ba260800000000000000
+      internalID: 7109801076803202747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_201
+      rect:
+        serializedVersion: 2
+        x: 947
+        y: 53
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c1d3721d3c8ea000800000000000000
+      internalID: 49130839878128066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_202
+      rect:
+        serializedVersion: 2
+        x: 1390
+        y: 19
+        width: 34
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4377b78a946f25c80800000000000000
+      internalID: -8335329164089657548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_203
+      rect:
+        serializedVersion: 2
+        x: 1417
+        y: 17
+        width: 36
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54af450d320980cd0800000000000000
+      internalID: -2591663102058235323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_204
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 31
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0d081c39843f45f0800000000000000
+      internalID: -770339247233692402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_205
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 19
+        width: 20
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f67beb82a8a664150800000000000000
+      internalID: 5856485507063527279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_206
+      rect:
+        serializedVersion: 2
+        x: 949
+        y: 33
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61129ccbe5851f0d0800000000000000
+      internalID: -3390831880515804906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_207
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 0
+        width: 54
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8927524c76f6ce630800000000000000
+      internalID: 3957660664014926488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_208
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 0
+        width: 43
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fc4196926b79e100800000000000000
+      internalID: 137776926974627058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_209
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 18
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46ee3506da52056c0800000000000000
+      internalID: -4156781029487284636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_210
+      rect:
+        serializedVersion: 2
+        x: 1414
+        y: 0
+        width: 22
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53692a585b7eb9fe0800000000000000
+      internalID: -1181095710437501387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkSilhouette_211
+      rect:
+        serializedVersion: 2
+        x: 1556
+        y: 17
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbccb1f258396c3c0800000000000000
+      internalID: -4339618990694609732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      InkSilhouette_0: 2923829077373760723
+      InkSilhouette_1: 4489402031077605158
+      InkSilhouette_10: -3164293197756212391
+      InkSilhouette_100: 3198549080928731701
+      InkSilhouette_101: -2730870690866302578
+      InkSilhouette_102: -2043663400372767288
+      InkSilhouette_103: 1951805122193641195
+      InkSilhouette_104: 8880194890038391596
+      InkSilhouette_105: 3621623315174432805
+      InkSilhouette_106: -1317394287863313332
+      InkSilhouette_107: -3262582868263021011
+      InkSilhouette_108: -8349292340658904068
+      InkSilhouette_109: 4954512577806986175
+      InkSilhouette_11: 2861104445443647701
+      InkSilhouette_110: -6181327524370880931
+      InkSilhouette_111: -672263461845938725
+      InkSilhouette_112: 2743755382637934912
+      InkSilhouette_113: 1349448449130875434
+      InkSilhouette_114: 5970687629290664895
+      InkSilhouette_115: 8948265544975115139
+      InkSilhouette_116: -3663418398497406770
+      InkSilhouette_117: 3898268586123632529
+      InkSilhouette_118: 1491023081795953189
+      InkSilhouette_119: -9141726329236993852
+      InkSilhouette_12: 3576343120304192841
+      InkSilhouette_120: -1911820686443610106
+      InkSilhouette_121: -4921254087320765924
+      InkSilhouette_122: -3102498320209071726
+      InkSilhouette_123: -2640096843587651301
+      InkSilhouette_124: 6847757409437014862
+      InkSilhouette_125: 1272099594863630249
+      InkSilhouette_126: -4714259737884512019
+      InkSilhouette_127: 4368937843265331353
+      InkSilhouette_128: 6449327042811555091
+      InkSilhouette_129: 3301324108022320274
+      InkSilhouette_13: -763829423549212172
+      InkSilhouette_130: 3170765522927526886
+      InkSilhouette_131: -6396738113059882686
+      InkSilhouette_132: -2303577866369185877
+      InkSilhouette_133: -3911466171284192950
+      InkSilhouette_134: -1321059074600061355
+      InkSilhouette_135: 4686130381213960862
+      InkSilhouette_136: -5411781131539061025
+      InkSilhouette_137: 1252056875272001458
+      InkSilhouette_138: -5835502043643124092
+      InkSilhouette_139: -7678925972910049694
+      InkSilhouette_14: 3678798568952144558
+      InkSilhouette_140: -8943079788604878926
+      InkSilhouette_141: 3372848112131700739
+      InkSilhouette_142: -2257497354689040839
+      InkSilhouette_143: -2485895914883039177
+      InkSilhouette_144: 5229624459351539054
+      InkSilhouette_145: -2985812139533450465
+      InkSilhouette_146: -6381348318792862932
+      InkSilhouette_147: -1617504285909978249
+      InkSilhouette_148: -1073978898607846996
+      InkSilhouette_149: -8105783646188632901
+      InkSilhouette_15: 2822558731638808435
+      InkSilhouette_150: 4147456902995848161
+      InkSilhouette_151: -8473333887009749584
+      InkSilhouette_152: -2369810071497632697
+      InkSilhouette_153: 2660813752729880964
+      InkSilhouette_154: -4403378988501741358
+      InkSilhouette_155: 7238890590795661802
+      InkSilhouette_156: -5611000145866014479
+      InkSilhouette_157: -2957833647242727102
+      InkSilhouette_158: 6846416569479084038
+      InkSilhouette_159: 3299678494146547187
+      InkSilhouette_16: -2979999214565630746
+      InkSilhouette_160: 1343006637920135019
+      InkSilhouette_161: -5079233153512208704
+      InkSilhouette_162: 7369558957502358774
+      InkSilhouette_163: -6109433584902525810
+      InkSilhouette_164: -7423048078910002549
+      InkSilhouette_165: -898564669855555590
+      InkSilhouette_166: 2278259238282692226
+      InkSilhouette_167: 4422803085733732796
+      InkSilhouette_168: 6165662801927732539
+      InkSilhouette_169: -6553745367066199392
+      InkSilhouette_17: -1500634351876908837
+      InkSilhouette_170: -2957708986561455976
+      InkSilhouette_171: -4124863202734151605
+      InkSilhouette_172: -4298084929427746191
+      InkSilhouette_173: 3904324732071391904
+      InkSilhouette_174: 3974573132446769594
+      InkSilhouette_175: -349142376809934855
+      InkSilhouette_176: -7233818863469102275
+      InkSilhouette_177: 977176606809610477
+      InkSilhouette_178: -7159356656435950552
+      InkSilhouette_179: 5427051959096840264
+      InkSilhouette_18: 4755400612678894944
+      InkSilhouette_180: -5415068203565860703
+      InkSilhouette_181: -732055669553003275
+      InkSilhouette_182: -3164093120562058327
+      InkSilhouette_183: 8779598960562368354
+      InkSilhouette_184: 1567457469062430657
+      InkSilhouette_185: 8135118331195979164
+      InkSilhouette_186: -6190965119408967252
+      InkSilhouette_187: -274684961752983101
+      InkSilhouette_188: -1893110777061488838
+      InkSilhouette_189: 3940135946896507520
+      InkSilhouette_19: 6981955072183548494
+      InkSilhouette_190: 5189748231525138868
+      InkSilhouette_191: -8193887900376089452
+      InkSilhouette_192: -246251819515451587
+      InkSilhouette_193: 5898667295233341358
+      InkSilhouette_194: 8523381170312325555
+      InkSilhouette_195: -3227088850195105836
+      InkSilhouette_196: -7049169521006718427
+      InkSilhouette_197: 6340656787251271833
+      InkSilhouette_198: -2658290214731003359
+      InkSilhouette_199: 2394938260915559178
+      InkSilhouette_2: 1082166695796044090
+      InkSilhouette_20: 6056043074224345185
+      InkSilhouette_200: 7109801076803202747
+      InkSilhouette_201: 49130839878128066
+      InkSilhouette_202: -8335329164089657548
+      InkSilhouette_203: -2591663102058235323
+      InkSilhouette_204: -770339247233692402
+      InkSilhouette_205: 5856485507063527279
+      InkSilhouette_206: -3390831880515804906
+      InkSilhouette_207: 3957660664014926488
+      InkSilhouette_208: 137776926974627058
+      InkSilhouette_209: -4156781029487284636
+      InkSilhouette_21: 3556468136038222742
+      InkSilhouette_210: -1181095710437501387
+      InkSilhouette_211: -4339618990694609732
+      InkSilhouette_22: 7818389679751592056
+      InkSilhouette_23: -8486702948619472839
+      InkSilhouette_24: -6270866815027066336
+      InkSilhouette_25: -4740818658707789620
+      InkSilhouette_26: 2697436296689419975
+      InkSilhouette_27: -8338223601408578532
+      InkSilhouette_28: -8224449679511357039
+      InkSilhouette_29: 2618168525822042223
+      InkSilhouette_3: -8589446214360876458
+      InkSilhouette_30: -8492512531113929865
+      InkSilhouette_31: 4219824920536065650
+      InkSilhouette_32: -2962477577977707939
+      InkSilhouette_33: -7720019776003505556
+      InkSilhouette_34: 8596608516602839634
+      InkSilhouette_35: -8195879221180610042
+      InkSilhouette_36: 6251958407596318366
+      InkSilhouette_37: -314340041505889342
+      InkSilhouette_38: 6990079314996443553
+      InkSilhouette_39: -2617894843780123196
+      InkSilhouette_4: -6089571003646413661
+      InkSilhouette_40: 137775780800991478
+      InkSilhouette_41: 4923082451240166325
+      InkSilhouette_42: -3490265763456749450
+      InkSilhouette_43: 8656882378771584467
+      InkSilhouette_44: 7046292893449763164
+      InkSilhouette_45: -159332560322585719
+      InkSilhouette_46: 1158023964960765895
+      InkSilhouette_47: -4637583759859195058
+      InkSilhouette_48: 1527472706954872016
+      InkSilhouette_49: 3670476476495859884
+      InkSilhouette_5: -1914997210583566461
+      InkSilhouette_50: -1860915265589028589
+      InkSilhouette_51: 8488628222773651094
+      InkSilhouette_52: -3673632819067355175
+      InkSilhouette_53: -762771705706632832
+      InkSilhouette_54: -3029467818336032437
+      InkSilhouette_55: -7850173062951586514
+      InkSilhouette_56: -8852190180226942376
+      InkSilhouette_57: 5841250632792927808
+      InkSilhouette_58: 3282317948404093581
+      InkSilhouette_59: 6297286900816303378
+      InkSilhouette_6: -945433169917500557
+      InkSilhouette_60: -5247815938405764499
+      InkSilhouette_61: -5680927197278683136
+      InkSilhouette_62: 3735698524942562850
+      InkSilhouette_63: -3155128790973900046
+      InkSilhouette_64: 3233956821144632609
+      InkSilhouette_65: -978664904529127756
+      InkSilhouette_66: -7701478787037761227
+      InkSilhouette_67: -4803787633898555637
+      InkSilhouette_68: -4260941903313544006
+      InkSilhouette_69: 271211175808740431
+      InkSilhouette_7: 3578465039605498738
+      InkSilhouette_70: -4342122251847690265
+      InkSilhouette_71: 1834296634833663945
+      InkSilhouette_72: 8593952396891835920
+      InkSilhouette_73: 5245026667575766439
+      InkSilhouette_74: 8282975483436839779
+      InkSilhouette_75: 6759333320865744304
+      InkSilhouette_76: 7641107547659888727
+      InkSilhouette_77: 7371811627612577830
+      InkSilhouette_78: 8592785574343989543
+      InkSilhouette_79: -2325302011643543461
+      InkSilhouette_8: -240632550922390712
+      InkSilhouette_80: 5900879036963680397
+      InkSilhouette_81: 4253373797597915280
+      InkSilhouette_82: 3333091264452216096
+      InkSilhouette_83: 2340589422170549514
+      InkSilhouette_84: 8558162719611623124
+      InkSilhouette_85: -4583668728326503094
+      InkSilhouette_86: 357932552626253172
+      InkSilhouette_87: 8132977394081113824
+      InkSilhouette_88: 3432616349949691158
+      InkSilhouette_89: -8063311889457790124
+      InkSilhouette_9: 4726849735534457488
+      InkSilhouette_90: 2010738938142479219
+      InkSilhouette_91: 5308676752146501020
+      InkSilhouette_92: -7692365599966740111
+      InkSilhouette_93: 4970967721528061444
+      InkSilhouette_94: 2169262513355712908
+      InkSilhouette_95: 979584112791769252
+      InkSilhouette_96: 4785430629526664881
+      InkSilhouette_97: -3417490927672216266
+      InkSilhouette_98: 3785758109681434722
+      InkSilhouette_99: -6622914696530206198
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,4 +1,4 @@
-# AINPC — 귀환자의 수련록
+﻿# AINPC — 귀환자의 수련록
 
 천마를 쓰러뜨린 뒤 고향과 동료를 잃은 검객이 수십 년 후 다시 강호로 돌아오는 **2D 탑뷰 무협 액션 RPG 프로토타입**입니다. 플레이어와 내면의 존재가 몸의 조작권을 공유하고, 로컬 LLM 대화가 Mood와 조작권에 영향을 줍니다.
 
@@ -28,8 +28,23 @@
 
 ## 현재 구현
 
+- 일반 검격·돌진·무공의 명중 효과와 액터 국소 정지, 벽을 통과하지 않는 적 밀림. 플레이어 피격 후 0.35초 무적·점멸, 공격 출처와 방향, 적 공격 위험 안내와 사망 원인을 표시한다.
+
+- 오른쪽 위에 북쪽 고정 주변 미니맵과 금색 플레이어 위치 표시. 의뢰 목록은 지도 아래에 배치한다.
+
+- 실제 Stage1 화면을 기준으로 한 먹색 소형 HUD. 체력·내력·경험치, Q·R·F·Z 무공 슬롯, 의뢰, 기록과 내면 대화 단축 버튼.
+
+- 내면 대화 콘텐츠에 먹빛 실루엣 8프레임 반복 애니메이션을 표시한다. 플레이어의 보이는 키와 발 위치를 기준으로 오른쪽에 배치하고 먹 연기를 흘린다. 게임 시간이 멈춘 동안에도 재생하며 대화 오버레이와 함께 숨긴다.
+- 내면 대화는 일반 맵을 가리는 불투명 먹회색 안개 배경과 하단 대화 띠에 어둠 초상·대사·입력창을 배치한다. InnerSilhouetteVerification.Run으로 중복 생성 방지, 시간 정지 중 재생, 오버레이 종료 시 숨김을 검사한다.
+
+- 타이틀에서 빈 기록을 선택하면 8컷 그림과 한국어 회고 음성·자막이 재생된 뒤 동굴에서 시작한다. 클릭·Enter로 다음, Esc로 건너뛰기.
+
+- 심마록 도트풍 타이틀 화면의 게임시작·설정·나가기. 게임시작은 기록 3칸을 표시한다. 게임 안에서도 저장 칸을 선택하며 사용 중인 칸은 덮어쓰기 확인을 거친다.
+
+- 무료 에셋 Path of Adventure, SwordSoundPack, RPG Essentials의 BGM과 전투·무공·조작권 전환·메뉴 효과음을 연결했다. 음량은 기존 전체 소리 설정을 따른다. [사운드 구성과 남은 작업](docs/GAME_AUDIO.md).
+
 - Stage1 마을은 MapGen_Village의 61채 건물·지형·소품을 사용하고, 기존 NPC·사냥터·보스·다음 지역 입구를 새 길 위에 연결한다.
-- Summer Village 노인 12명·상인 4명으로 일반 주민 16명을 배치하고 대기 모션을 연결했다. 가까이서 E로 마을 상황에 관한 짧은 대화를 할 수 있다. NPC art: **schwarnhild**, [Summer Village](https://schwarnhild.itch.io/summer-village).
+- VillageCast 외형 20종으로 일반 주민 16명과 주요 NPC를 구분한다. 발이 고정된 12단계 호흡 대기 모션을 Stage1~4의 NPC에 직접 연결했으며 가까이서 E로 대화할 수 있다. 기존 Summer Village 에셋은 보존한다.
 
 - 이동, 일반 공격, 충전 대시, 몬스터 전투.
 - 체력·공격력·방어력·내력 투자, 레벨업, 성장 저장과 이전 저장 마이그레이션.
@@ -40,7 +55,7 @@
 - 액티브 무공의 검 휘두르기·호신·회복 시전 모션과 방향 검기·금빛 호신·옥색 회복 효과.
 - 궁극기 이기어검: 검 5자루가 8초간 주변 적에게 고속 연격. Z 키와 별도 궁극기 슬롯.
 - Mood와 전투 상태에 따른 플레이어/AI 조작권 전환.
-- NPC/내면 대화, 로컬 LLM 스트리밍, 기억 검색을 위한 연결 코드.
+- NPC/내면 대화, 로컬 LLM 스트리밍, 기억 검색. 첫 섬의 기억 파편 보고 뒤, 소윤 구조 결정 직전, 야영지 보고 뒤에 퀘스트 상황에 맞춘 내면 대화가 열린다.
 - 첫 섬 퀘스트 데이터 9개와 진행·저장 시스템. 일부 완료 조건은 임시 트리거입니다.
 - Main 마을의 현묵·하연과 별도 사냥터 4개를 잇는 의뢰 6개. 대화 확인, 토벌, 기억 파편 조사, 주민 구조, 복귀 보고와 통합 저장.
 - 소윤 앞의 "구한다 / 두고 떠난다" 선택. 선택에 따라 대사·감정 수치·2~4지역 동행, 그리고 어둠이 몸을 잡았을 때의 전투 성향(구조 → 보호형, 외면 → 공격형)이 달라진다.
@@ -62,7 +77,7 @@
 GGUF는 Git에서 제외됩니다. 저장소만 내려받아서는 LLM 준비가 완료되지 않습니다.
 
 - LLM 서버는 씬이 아니라 `Assets/Resources/LLMServices.prefab`에 있고, 게임 시작 때 한 번 떠서 씬이 바뀌어도 유지됩니다.
-- 대화·내면 서버(`InnerVoice_LLM_Server`): `Assets/StreamingAssets/Models/AINPC-Qwen3-4B-Q4_K_M.gguf`(2.5GB, Qwen3-4B-Instruct-2507 을 `Training/data/train_data.jsonl` 로 파인튜닝). NPC 대화와 내면 대화가 같은 에이전트를 쓰고, 성격은 요청마다 바꾸는 시스템 프롬프트로 나눕니다.
+- 대화·내면 서버(`InnerVoice_LLM_Server`): `Assets/StreamingAssets/Models/AINPC-Qwen3-4B-emo-intent-Q4_K_M.gguf`(의도 분류 형식, 학습 데이터 `Training/data/train_intent.jsonl`). NPC 대화와 내면 대화가 같은 에이전트를 쓰고, 성격은 요청마다 바꾸는 시스템 프롬프트로 나눕니다.
 - 임베딩 서버(`Embedding_Server`): `Assets/StreamingAssets/Models/all-MiniLM-L12-v2.Q4_K_M.gguf`. 기억 저장·검색을 확인했습니다(2026-10-12).
 - 응답은 JSON grammar(`LLMServices`의 `useJsonGrammar`)로 형식을 강제합니다.
 
@@ -95,9 +110,9 @@ UI 기본 글꼴은 `NeoDunggeunmoPro-Regular.ttf`입니다. TextMeshPro용 동�
 
 게임 코드는 `Assets/Game/Scripts/Runtime`에 역할별로 분리되어 있습니다. `Player/PlayerStats.cs`는 성장 데이터, `Presentation/RpgUI.cs`는 표시와 투자 API 호출, `Progression/RpgSkillCatalog.cs`는 정의, `Progression/RpgSkillController.cs`는 비용·쿨타임·효과를 담당합니다. 편집기 도구와 검증 코드는 `Assets/Game/Scripts/Editor`에 있습니다. 자세한 경계와 주의점은 [프로젝트 구조](docs/PROJECT_STRUCTURE.md)를 참고하세요.
 
-`MoodSystem`이 전환 조건을 판단하고 `ControlManager`가 중계합니다. `AIController`는 가까운 적을 추적·공격하며, 소윤 선택(기억)에 따라 기본/보호형/공격형으로 싸웁니다. 이 구성은 모든 씬의 `Player.prefab`에 있습니다.
+`EmotionSystem`이 여섯 감정과 전환 조건을 관리하고 `ControlManager`가 중계합니다. HUD에는 개입 상태를 표시합니다. 세부 규칙은 [감정 시스템 설계](docs/superpowers/specs/2026-11-14-emotion-hexagon-design.md)를 참고하세요.
 
-`DialogueManager`와 `InnerVoiceManager`가 대화를 처리하고 `LLMResponseParser`가 대사와 변화량을 읽습니다(NPC 대화는 그 NPC 의 호감도, 내면 대화는 감정 수치). 모든 턴과 강탈은 `ResearchLog`가 `research_log.csv`에 남깁니다.
+`DialogueManager`와 `InnerVoiceManager`가 대화를 처리하고 `LLMResponseParser`가 NPC 대화의 호감도 변화량과 내면 대화의 의도를 읽습니다. 내면의 감정 변화는 게임 규칙으로 계산합니다. 모든 턴과 강탈은 `ResearchLog`가 `research_log.csv`에 남깁니다.
 
 `QuestManager`는 게임 이벤트로 목표 진행도를 갱신합니다. `Resources/Quests`에 첫 섬 정의가 있습니다. LLM의 말이 아니라 게임 로직이 퀘스트 완료·보상을 판정하도록 유지해야 합니다.
 
@@ -149,3 +164,17 @@ UI 기본 글꼴은 `NeoDunggeunmoPro-Regular.ttf`입니다. TextMeshPro용 동�
 - 사냥터별 지형·공격 패턴: [HUNTING_REGIONS](docs/HUNTING_REGIONS.md)
 
 
+
+### 적 반응 개선
+
+일반 적의 발견 지연·방향 고정 공격 예고·피격 경직과 개체별 이동 속도 차이, 주변 적 분리 이동을 적용했다. 지역 적은 기존 공격 예고를 유지하면서 피격 시 예고와 돌진을 취소한다. 자세한 동작과 검증 범위는 [사냥터 밸런스](docs/HUNTING_BALANCE.md)의 적 반응 항목을 따른다.
+
+### 전투 카메라
+
+카메라가 진행 방향을 조금 앞서 추적하고 화면 크기를 고려해 맵 경계를 제한한다. 보스전에는 플레이어·보스·공격 예고를 함께 담는 자동 줌을 적용한다. 흔들림 강도를 조절할 수 있고 예고 중에는 흔들림이 줄어든다. 세부 설정과 검증 범위는 [보스 문서](docs/ASH_KING_BOSS.md)의 카메라 항목을 따른다.
+
+### 외부 스킬 이펙트
+
+Q·R·F에 PVFX Foundry의 검기·금빛 진법·회복 기운 스프라이트 애니메이션을 적용했다. 출처, 재생 방식과 검증 범위는 [RPG UI 문서](docs/RPG_UI.md)의 외부 스킬 이펙트 항목을 따른다.
+
+마을 NPC 외형: VillageCast 스프라이트 20종으로 일반 주민 16명과 주요 인물 4명을 구분하며, 주인공의 실제 그림 높이에 맞춰 크기를 조정한다. 상세 기준은 `docs/NPC_SOCIAL_PERSONA.md`를 참고한다.

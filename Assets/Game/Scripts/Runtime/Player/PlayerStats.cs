@@ -13,6 +13,8 @@ public class PlayerStats : MonoBehaviour, IDamageable
     public event Action OnDied;
     public event Action OnRespawned;
     float protectedUntil;
+    public float InvulnerabilityRemaining => Mathf.Max(0,protectedUntil-Time.time);
+    public string LastDamageCause { get; private set; } = "";
     [Header("Level")]
     public int Level = 1;
 
@@ -71,9 +73,13 @@ public class PlayerStats : MonoBehaviour, IDamageable
         Load();
         if (GetComponent<RpgSkillController>() == null) gameObject.AddComponent<RpgSkillController>();
         if (GetComponent<RpgUI>() == null) gameObject.AddComponent<RpgUI>();
+        if (GetComponent<CombatReadability>() == null) gameObject.AddComponent<CombatReadability>();
     }
 
     public void TakeDamage(int damage)
+        => TakeDamage(damage,transform.position,"공격");
+
+    public void TakeDamage(int damage, Vector2 sourcePosition, string source)
     {
         if (damage <= 0 || !IsAlive || Time.time < protectedUntil) return;
         if (playerAttack != null && playerAttack.IsInvincible) return;
@@ -82,6 +88,10 @@ public class PlayerStats : MonoBehaviour, IDamageable
         float reduction = skills != null ? skills.DamageMultiplier : 1f;
         int received = Mathf.Max(1, Mathf.RoundToInt(damage * 100f / (100f + Defense * 4f) * reduction));
         HP = Mathf.Max(0f, HP - received);
+        if(Application.isPlaying)protectedUntil=Time.time+.35f;
+        LastDamageCause=string.IsNullOrEmpty(source)?"공격":source;
+        if(Application.isPlaying)GetComponent<CombatReadability>()?.Hit(sourcePosition,received,LastDamageCause);
+        GameAudio.Play(HP <= 0f ? "death" : "hurt");
         OnStatsChanged?.Invoke();
 
         if (HP <= 0f) OnDeath();
@@ -90,7 +100,7 @@ public class PlayerStats : MonoBehaviour, IDamageable
     /// <summary>
     /// 플레이어가 주는 모든 피해가 거치는 곳. 치명타·보스 피해·흡혈을 적용해 대상에게 주고, 준 피해를 돌려준다.
     /// </summary>
-    public int DealDamage(IDamageable target, int baseDamage)
+    public int DealDamage(IDamageable target, int baseDamage, float impactWeight = 1f)
     {
         if (target == null || baseDamage <= 0) return 0;
         float damage = baseDamage;
@@ -103,6 +113,13 @@ public class PlayerStats : MonoBehaviour, IDamageable
         target.TakeDamage(dealt);
         // 흡혈은 실제로 깎은 체력만큼. 넘친 피해, 이미 쓰러졌거나 피해를 무시한 몬스터는 회복하지 않는다.
         float removed = monster != null ? hpBefore - monster.CurrentHP : dealt;
+        if (removed > 0 && target is Component victim && Application.isPlaying)
+        {
+            bool boss=victim.GetComponent<StageBoss>()!=null || victim is AshKingBoss;
+            CombatReaction.Get(victim).Impact(transform.position,impactWeight,boss);
+            if(impactWeight>=.75f && (playerAttack==null || !playerAttack.IsInvincible))
+                CombatReaction.Get(this).Pause(Mathf.Clamp(.04f*impactWeight/AttackSpeed,.02f,.065f));
+        }
         if (Gear[ItemStat.LifeSteal] > 0f && removed > 0f) Heal(removed * Gear[ItemStat.LifeSteal]);
         return dealt;
     }
@@ -170,6 +187,7 @@ public class PlayerStats : MonoBehaviour, IDamageable
 
     void LevelUp()
     {
+        GameAudio.Play("level");
         Level++;
         StatPoints += 3;
         SkillPoints++;
@@ -225,6 +243,7 @@ public class PlayerStats : MonoBehaviour, IDamageable
         GetComponent<ControlManager>()?.RestoreForRecovery();
         GetComponent<RpgSkillController>()?.ResetForRecovery();
         HP = MaxHP; Mana = MaxMana;
+        LastDamageCause="";
         protectedUntil = Time.time + 2f;
         State = LifeState.Alive;
         Physics2D.SyncTransforms();

@@ -38,7 +38,7 @@ public class MonsterProjectile : MonoBehaviour
         if (!collision.TryGetComponent<PlayerStats>(out PlayerStats playerStats))
             return;
 
-        playerStats.TakeDamage(damage);
+        playerStats.TakeDamage(damage,(Vector2)transform.position-direction,"원거리 투사체");
         Destroy(gameObject);
     }
 }

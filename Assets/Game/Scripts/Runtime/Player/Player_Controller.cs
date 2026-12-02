@@ -30,6 +30,7 @@ public class Player_Controller : MonoBehaviour
     {
         bool isAIControlled = controlManager != null && !controlManager.IsPlayerControlled;
         bool blocked =
+            CombatReaction.Frozen(this) ||
             (playerAttack != null && playerAttack.IsInvincible) ||
             DialogueManager.IsDialogueOpen || PauseMenuUI.IsOpen || RpgUI.IsOpen || InventoryWindow.IsOpen || (stats != null && stats.HP <= 0f);
 
@@ -63,7 +64,7 @@ public class Player_Controller : MonoBehaviour
     void FixedUpdate()
     {
         bool isAIControlled = controlManager != null && !controlManager.IsPlayerControlled;
-        if ((playerAttack != null && playerAttack.IsInvincible) ||
+        if (CombatReaction.Frozen(this) || (playerAttack != null && playerAttack.IsInvincible) ||
             DialogueManager.IsDialogueOpen || PauseMenuUI.IsOpen || RpgUI.IsOpen || InventoryWindow.IsOpen || (stats != null && stats.HP <= 0f))
         {
             rb.linearVelocity = Vector2.zero;

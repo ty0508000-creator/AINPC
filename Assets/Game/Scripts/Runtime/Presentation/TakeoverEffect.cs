@@ -89,6 +89,7 @@ public class TakeoverEffect : MonoBehaviour
 
     void HandleTakeover()
     {
+        if (takeoverSfx == null) GameAudio.Play("takeover");
         Play(takeoverColor, flashAlpha, residualAlpha, Pick(takeoverLines), takeoverSfx);
         PlayGlitch();
         if (cameraFollow != null) cameraFollow.Shake(shakeDuration, shakeMagnitude);
@@ -96,6 +97,7 @@ public class TakeoverEffect : MonoBehaviour
 
     void HandleRestored()
     {
+        if (restoreSfx == null) GameAudio.Play("restore");
         if (glitchRoutine != null) StopCoroutine(glitchRoutine);
         HideGlitch();
         glitchRoutine = null;

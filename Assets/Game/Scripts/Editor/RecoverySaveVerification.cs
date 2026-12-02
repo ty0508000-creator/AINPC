@@ -12,6 +12,8 @@ public static class RecoverySaveVerification
     static int count;
     public static void Run()
     {
+        int originalSlot = SaveSystem.ActiveSlot;
+        SaveSystem.SelectSlot(1);
         string output = Path.GetFullPath("VerificationResults/RecoverySaveVerification");
         string slot = Path.Combine(output, Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(slot);
@@ -223,6 +225,36 @@ public static class RecoverySaveVerification
             mood.ApplyRevenge();
             Check(mood.Anger == Mathf.Min(100f, beforeAnger + 10f), "boss revenge raises anger by 10");
 
+            string emotionMigrationSlot = Path.Combine(output, Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(emotionMigrationSlot);
+            SaveSystem.VerificationDirectory = emotionMigrationSlot;
+            region.hasEmotions = false;
+            region.emotions = null;
+            region.innerEmotions = new InnerEmotionSaveData { version = 1, anger = 21, grief = 32, fear = 43, trust = 54 };
+            File.WriteAllText(Path.Combine(emotionMigrationSlot, "player_save.json"), JsonUtility.ToJson(region));
+            var migratedEmotions = SaveSystem.LoadPlayer();
+            Check(migratedEmotions != null && migratedEmotions.hasEmotions &&
+                migratedEmotions.emotions.SequenceEqual(new[] { 21f, 43f, 54f, EmotionRules.StartCalm, 32f }),
+                "local four-emotion snapshot migrates into the new emotion system");
+
+            string originalSnapshot = File.ReadAllText(Path.Combine(emotionMigrationSlot, "player_save.json"));
+            Check(SaveSystem.SaveToSlot(2, stats, false) && SaveSystem.ActiveSlot == 2,
+                "save to empty slot switches active slot only on success");
+            Check(File.ReadAllText(Path.Combine(emotionMigrationSlot, "player_save.json")) == originalSnapshot,
+                "saving to another slot preserves source snapshot");
+            Check(SaveSystem.TryReadSlot(1, out var slotOne, out bool occupiedOne) && occupiedOne &&
+                SaveSystem.ActiveSlot == 2 && slotOne != null, "slot inspection preserves active slot");
+            Check(!SaveSystem.SaveToSlot(2, stats, false), "occupied slot requires explicit overwrite");
+            Check(SaveSystem.SaveToSlot(2, stats, true), "confirmed overwrite commits");
+            SaveSystem.VerificationBeforeCommit = () => throw new IOException("injected slot commit failure");
+            Check(!SaveSystem.SaveToSlot(3, stats, false) && SaveSystem.ActiveSlot == 2,
+                "failed cross-slot commit preserves active slot");
+            SaveSystem.VerificationBeforeCommit = null;
+            string damagedSlot = Path.Combine(emotionMigrationSlot, "Slot3", "player_save.json");
+            File.WriteAllText(damagedSlot, "broken");
+            Check(!SaveSystem.SaveToSlot(3, stats, true) && File.ReadAllText(damagedSlot) == "broken" &&
+                SaveSystem.ActiveSlot == 2, "unreadable slot is not overwritten");
+
             File.WriteAllText(Path.Combine(output, "result.txt"), $"PASS: {count} recovery/save assertions\n");
             Debug.Log($"RECOVERY_SAVE_VERIFY_PASS: {count}");
         }
@@ -233,7 +265,7 @@ public static class RecoverySaveVerification
             // 명령줄 일괄 실행일 때만 실패 코드로 종료한다. 열려 있는 에디터에서 돌리면 에디터를 끄지 않는다.
             if (Application.isBatchMode) EditorApplication.Exit(1);
         }
-        finally { SaveSystem.VerificationBeforeCommit = null; SaveSystem.VerificationDirectory = null; }
+        finally { SaveSystem.VerificationBeforeCommit = null; SaveSystem.VerificationDirectory = null; SaveSystem.SelectSlot(originalSlot); }
     }
     static void Check(bool value, string name)
     {

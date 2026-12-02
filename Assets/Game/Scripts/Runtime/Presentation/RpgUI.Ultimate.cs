@@ -37,9 +37,9 @@ public partial class RpgUI
         bool learned = stats.SkillRanks[id] > 0;
         float cooldown = skills != null ? skills.Remaining(id) : 0;
         float active = skills != null ? skills.UltimateRemaining : 0;
-        ultimateState.text = !learned ? "미습득" : active > 0 ? $"연격 {active:0.0}초" : cooldown > 0 ? $"{cooldown:0.0}초" : "내력 40";
+        ultimateState.text = !learned ? "잠김" : active > 0 ? $"{active:0}" : cooldown > 0 ? $"{cooldown:0}" : "";
         ultimateLabel.text = $"이기어검\n<size=13>{(learned ? "습득 완료 · Z" : stats.SkillLockReason(id))}</size>";
-        ultimateButton.image.color = active > 0 ? new Color(0.32f, 0.42f, 0.5f) : InkUiTheme.Card;
+        ultimateButton.image.color = active > 0 ? new Color(.20f,.27f,.30f,.95f) : CompactPanel;
         SetBar(ultimateCooldown, cooldown / RpgSkillCatalog.All[id].Cooldown);
     }
 

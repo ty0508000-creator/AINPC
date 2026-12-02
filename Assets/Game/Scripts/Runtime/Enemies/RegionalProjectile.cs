@@ -12,7 +12,7 @@ public sealed class RegionalProjectile : MonoBehaviour
     {
         if(hit)return;
         var player=other.GetComponentInParent<PlayerStats>();
-        if(player!=null){hit=true;if(volleyTargets==null||volleyTargets.Add(player))player.TakeDamage(damage);Destroy(gameObject);}
+        if(player!=null){hit=true;if(volleyTargets==null||volleyTargets.Add(player))player.TakeDamage(damage,(Vector2)transform.position-body.linearVelocity.normalized,"박쥐 · 투사체");Destroy(gameObject);}
         else if(!other.isTrigger&&other.GetComponentInParent<MonsterBase>()==null){hit=true;Destroy(gameObject);}
     }
 }

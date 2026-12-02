@@ -15,9 +15,30 @@ public sealed class AshKingBoss : MonsterBase
     public bool Enraged => Health <= MaxHealth*.5f;
     public bool Fighting => Phase != CombatPhase.Waiting && Phase != CombatPhase.Defeated;
     public int AttackCount { get; private set; }
+    static readonly string[] PatternNames = { "검 휘두르기","재 폭발","찌르기","십자 검격","회전 베기","검의 비","돌진","충격파" };
     public float TelegraphRemaining => Phase == CombatPhase.Telegraph ? Mathf.Max(0, due-Time.time) : 0;
     public Vector2 LockedDirection { get; private set; }
     public Vector2 AttackOrigin => attackOrigin;
+    // The camera reads the same warning geometry used to present the attack.
+    public Bounds CameraFocusBounds
+    {
+        get
+        {
+            var bounds = new Bounds(transform.position, Vector3.one * 3f);
+            foreach (var line in warnings)
+            {
+                if (line == null || !line.gameObject.activeInHierarchy) continue;
+                for (int i = 0; i < line.positionCount; i++)
+                    bounds.Encapsulate(line.useWorldSpace ? line.GetPosition(i) : line.transform.TransformPoint(line.GetPosition(i)));
+            }
+            if (Phase == CombatPhase.Charging)
+            {
+                bounds.Encapsulate((Vector3)(attackOrigin + LockedDirection * 10f));
+                bounds.Encapsulate((Vector3)attackOrigin);
+            }
+            return bounds;
+        }
+    }
     public IReadOnlyList<Vector2> RainTargets => rainTargets;
     public Vector2 SafeLeft => arenaCenter + new Vector2(-6,0);
     public Vector2 SafeRight => arenaCenter + new Vector2(6,0);
@@ -87,6 +108,7 @@ public sealed class AshKingBoss : MonsterBase
         float windup=Pattern==AttackPattern.AshExplosion?3.2f:Pattern==AttackPattern.SwordRain?1.8f:Pattern==AttackPattern.RingBurst?1.6f:Pattern==AttackPattern.Spin?1.5f:1.2f;
         if(Pattern==AttackPattern.Cleave)windup=1;
         due=Time.time+windup*(Enraged?.85f:1);
+        player.GetComponent<CombatReadability>()?.Warn("재의 왕 · "+PatternNames[(int)Pattern]);
         ClearWarnings();
         if(Pattern==AttackPattern.Cleave){var line=Line("검격 예고",new Color(1,.38f,.15f,.9f),.065f);line.positionCount=34;float angle=Mathf.Atan2(LockedDirection.y,LockedDirection.x);for(int i=0;i<33;i++){float a=angle+Mathf.Lerp(-65,65,i/32f)*Mathf.Deg2Rad;line.SetPosition(i,attackOrigin+new Vector2(Mathf.Cos(a),Mathf.Sin(a))*Data.AttackRange);}line.SetPosition(33,attackOrigin);}
         else if(Pattern==AttackPattern.AshExplosion){var boundary=Line("재 폭발 범위",new Color(1,.28f,.08f,.9f),.1f);boundary.positionCount=4;boundary.SetPositions(new[]{(Vector3)(arenaCenter+new Vector2(-12,-9)),(Vector3)(arenaCenter+new Vector2(12,-9)),(Vector3)(arenaCenter+new Vector2(12,9)),(Vector3)(arenaCenter+new Vector2(-12,9))});Circle(SafeLeft,SafeRadius,true);Circle(SafeRight,SafeRadius,true);}
@@ -122,7 +144,7 @@ public sealed class AshKingBoss : MonsterBase
         if(Pattern==AttackPattern.SwordRain)foreach(var target in rainTargets){var slash=Line("낙하 검격",new Color(1,.85f,.4f),.12f);slash.loop=false;slash.positionCount=2;slash.SetPositions(new[]{(Vector3)(target+Vector2.up*1.6f),(Vector3)(target-Vector2.up*.4f)});Destroy(slash.gameObject,.3f);}
         Recover(Pattern==AttackPattern.AshExplosion?1.5f:1.1f);
     }
-    void DealDamage(float multiplier){player.TakeDamage(Mathf.RoundToInt(Data.AttackDamage*multiplier*(Enraged?1.2f:1)));}
+    void DealDamage(float multiplier){player.TakeDamage(Mathf.RoundToInt(Data.AttackDamage*multiplier*(Enraged?1.2f:1)),attackOrigin,"재의 왕 · "+PatternNames[(int)Pattern]);}
     void Recover(float duration){Phase=CombatPhase.Recovering;due=Time.time+duration;readyAt=due+Data.AttackCooldown*(Enraged?.85f:1);}
     protected override void Die()
     {if(IsDead)return;Phase=CombatPhase.Defeated;movement=Vector2.zero;ClearWarnings();SetSpeed(0);base.Die();Defeated?.Invoke();}

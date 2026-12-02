@@ -234,14 +234,25 @@ public class GameFlow : MonoBehaviour
     /// <summary>세이브를 지우고 처음부터 시작한다.</summary>
     public void NewGame(string firstScene)
     {
+        if (IsLoading || !Application.CanStreamedLevelBeLoaded(firstScene)) return;
         SaveSystem.DeleteSave();
         flags.Clear();
-        GoToSceneCore(firstScene, DefaultSpawn, saveOnArrival: true, saveBeforeDeparture: false);
+        pendingSpawn = DefaultSpawn;
+        StartCoroutine(StartNewGame(firstScene));
+    }
+
+    private IEnumerator StartNewGame(string firstScene)
+    {
+        IsLoading = true;
+        if (SceneManager.GetActiveScene().name == TitleScene)
+            yield return ProloguePlayer.Play();
+        yield return LoadRoutine(firstScene, null, saveOnArrival: true);
     }
 
     /// <summary>세이브에 적힌 씬과 위치로 돌아간다. 세이브가 없으면 false.</summary>
     public bool Continue()
     {
+        if (IsLoading) return false;
         PlayerSaveData data = SaveSystem.LoadPlayer();
         if (data == null)
             return false;

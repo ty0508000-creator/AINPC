@@ -67,6 +67,7 @@ public class InnerVoiceManager : MonoBehaviour
 
     // 퀘스트가 강제로 열 때 인격에게 넘길 상황 설명 (1회용)
     private string pendingStoryContext = "";
+    private Action onStoryDialogueClosed;
 
     private bool isActive = false;
     private int turnsTaken = 0;
@@ -116,7 +117,19 @@ public class InnerVoiceManager : MonoBehaviour
             BuildUI();
             BuildTriggerButton();
         }
+        InnerSilhouetteAnimation.Attach(contentRect, transform);
+        ApplyInkLayout();
         overlayRoot.SetActive(false);
+        var triggerRect = (RectTransform)triggerButton.transform;
+        triggerRect.sizeDelta = new Vector2(190,40);
+        triggerRect.anchoredPosition = new Vector2(-120,42);
+        triggerButton.image.sprite = null;
+        triggerButton.image.color = new Color(.075f,.08f,.095f,.9f);
+        var triggerLabel = triggerButton.GetComponentInChildren<TMP_Text>();
+        triggerLabel.font = Resources.Load<TMP_FontAsset>("Fonts/NeoDunggeunmoPro SDF");
+        triggerLabel.text = "내면 대화  P";
+        triggerLabel.fontSize = 22;
+        triggerLabel.color = new Color(.88f,.85f,.77f);
         inputField.onSubmit.AddListener(OnInputSubmit);
         sendButton.onClick.AddListener(OnSend);
         triggerButton.onClick.AddListener(() => { if (CanOpen()) _ = OpenDialogue(); });
@@ -125,6 +138,11 @@ public class InnerVoiceManager : MonoBehaviour
 
     void Update()
     {
+        if (isActive && Input.GetKeyDown(KeyCode.Escape))
+        {
+            EndDialogue();
+            return;
+        }
         if (testOpenKey != KeyCode.None && Input.GetKeyDown(testOpenKey) && CanOpen())
             _ = OpenDialogue();
     }
@@ -141,6 +159,18 @@ public class InnerVoiceManager : MonoBehaviour
     bool OtherDialogueBusy() =>
         DialogueManager.IsDialogueOpen || DialogueManager.IsRequestInFlight ||
         (StoryChoiceManager.Instance != null && StoryChoiceManager.Instance.IsChoosing);
+
+    internal bool TryOpenQuestDialogue(string context, Action onClosed = null)
+    {
+        if (!isActiveAndEnabled || overlayRoot == null || llmAgent == null || !CanOpen() ||
+            playerStats == null || !playerStats.IsAlive) return false;
+        if (!llmAgent.remote && (llmAgent.llm == null || !llmAgent.llm.started || llmAgent.llm.failed)) return false;
+
+        pendingStoryContext = context;
+        onStoryDialogueClosed = onClosed;
+        _ = OpenDialogue();
+        return true;
+    }
 
     // ── 트리거 루프 ──────────────────────────────────────────────
 
@@ -399,9 +429,6 @@ public class InnerVoiceManager : MonoBehaviour
         // 이번 협상을 기억으로 남김. 파싱 실패한 턴은 폴백 대사가 사실로 굳으므로 기록하지 않는다.
         if (memory != null && parsed.ParseOk)
             _ = memory.Remember(MemoryEntry(playerSpeech, dialogue, Judgement(parsed, change)), "inner");
-        string changeText = change.ToKorean();
-        moodDeltaText.text = string.IsNullOrEmpty(changeText) ? "감정 변화 없음" : changeText;
-        moodDeltaText.color = accentColor;
 
         statusText.text = "";
         isProcessing = false;
@@ -453,7 +480,12 @@ public class InnerVoiceManager : MonoBehaviour
         }
 
         acceptStream = false;
-        return await chatTask;
+        try { return await chatTask; }
+        catch (Exception error)
+        {
+            Debug.LogWarning($"[InnerVoice] 응답을 받지 못했습니다. {error.Message}");
+            return null;
+        }
     }
 
     // 누적 부분 응답 콜백 (메인 스레드) — JSON 중 dialogue 값만 타자기처럼 표시
@@ -515,6 +547,9 @@ public class InnerVoiceManager : MonoBehaviour
         {
             overlayRoot.SetActive(false);
             Time.timeScale = prevTimeScale;   // 바깥 시간 복귀
+            var continuation = onStoryDialogueClosed;
+            onStoryDialogueClosed = null;
+            continuation?.Invoke();
         }));
     }
 
@@ -522,6 +557,7 @@ public class InnerVoiceManager : MonoBehaviour
     {
         if (!isActive && !isTransitioning) return;
         StopAllCoroutines();
+        onStoryDialogueClosed = null;
         isActive = isTransitioning = isProcessing = acceptStream = false;
         if (overlayRoot != null) overlayRoot.SetActive(false);
         Time.timeScale = prevTimeScale;
@@ -604,6 +640,8 @@ public class InnerVoiceManager : MonoBehaviour
         if (overlayRoot != null) return;
         if (koreanFont == null) koreanFont = Resources.Load<TMP_FontAsset>("Fonts/NeoDunggeunmoPro SDF");
         BuildUI(); BuildTriggerButton();
+        InnerSilhouetteAnimation.Attach(contentRect, transform);
+        ApplyInkLayout();
     }
 #endif
     void BuildUI()
@@ -693,6 +731,80 @@ public class InnerVoiceManager : MonoBehaviour
     {
         if (inputField != null) inputField.interactable = on;
         if (sendButton != null) sendButton.interactable = on;
+    }
+
+    void ApplyInkLayout()
+    {
+        void Place(RectTransform rect, Vector2 anchor, Vector2 position, Vector2 size)
+        {
+            rect.anchorMin = rect.anchorMax = anchor;
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = position;
+            rect.sizeDelta = size;
+        }
+        void Panel(string name, Vector2 anchor, Vector2 position, Vector2 size, Color color)
+        {
+            var node = new GameObject(name, typeof(RectTransform), typeof(Image));
+            node.transform.SetParent(contentRect, false);
+            node.transform.SetAsFirstSibling();
+            var image = node.GetComponent<Image>();
+            image.color = color;
+            image.raycastTarget = false;
+            Place((RectTransform)node.transform, anchor, position, size);
+        }
+        voidColor = new Color(.23f, .25f, .25f, 1f);
+        if (background.GetComponent<InnerSpaceBackdrop>() == null)
+            background.gameObject.AddComponent<InnerSpaceBackdrop>();
+        background.color = voidColor;
+        EnsureExitButton();
+        if (contentRect.Find("Ink dialogue strip") != null) return;
+        foreach (var label in contentRect.GetComponentsInChildren<TMP_Text>(true))
+            if (label.text == "[ 내면의 공간 ]") label.gameObject.SetActive(false);
+        Panel("Ink dialogue strip", new Vector2(.5f, 0), new Vector2(0, 165),
+            new Vector2(1920, 330), new Color(.025f, .025f, .03f, .94f));
+        Panel("Ink top edge", new Vector2(.5f, 1), new Vector2(0, -30),
+            new Vector2(1920, 60), new Color(.015f, .015f, .02f, .65f));
+        var silhouette = contentRect.Find("Ink silhouette") as RectTransform;
+        if (silhouette != null)
+            Place(silhouette, new Vector2(.57f, .55f), Vector2.zero, new Vector2(340, 340));
+        var portrait = new GameObject("Ink portrait", typeof(RectTransform), typeof(Image));
+        portrait.transform.SetParent(contentRect, false);
+        Place((RectTransform)portrait.transform, new Vector2(0, 0), new Vector2(130, 190), new Vector2(200, 200));
+        portrait.GetComponent<Image>().raycastTarget = false;
+        portrait.AddComponent<InnerSilhouetteAnimation>();
+        var speaker = Label(contentRect, "어둠", Vector2.zero, 30,
+            new Color(.86f, .83f, .75f), 200);
+        Place(speaker.rectTransform, Vector2.zero, new Vector2(365, 260), new Vector2(200, 45));
+        speaker.alignment = TextAlignmentOptions.Left;
+        Place(aiText.rectTransform, new Vector2(.5f, 0), new Vector2(80, 195), new Vector2(1370, 100));
+        aiText.alignment = TextAlignmentOptions.TopLeft;
+        aiText.fontStyle = FontStyles.Normal;
+        aiText.fontSize = 30 * fontScale;
+        aiText.color = new Color(.92f, .9f, .83f);
+        Place(inputField.GetComponent<RectTransform>(), new Vector2(.5f, 0),
+            new Vector2(-10, 85), new Vector2(1120, 64));
+        inputField.GetComponent<Image>().color = new Color(.12f, .12f, .12f, .9f);
+        Place(sendButton.GetComponent<RectTransform>(), new Vector2(.5f, 0),
+            new Vector2(690, 85), new Vector2(200, 64));
+        sendButton.GetComponent<Image>().color = new Color(.28f, .27f, .24f);
+        Place(statusText.rectTransform, new Vector2(.5f, 0), new Vector2(0, 28), new Vector2(1100, 28));
+        statusText.fontSize = 18 * fontScale;
+        Place(moodDeltaText.rectTransform, new Vector2(.5f, 0), new Vector2(0, 335), new Vector2(1100, 40));
+    }
+
+    void EnsureExitButton()
+    {
+        var existing = contentRect.Find("Inner exit");
+        var button = existing != null ? existing.GetComponent<Button>() : null;
+        if (button == null)
+        {
+            button = CreateButton(contentRect, "나가기 · Esc", new Vector2(1f, 1f),
+                new Vector2(220f, 56f), new Vector2(-150f, -55f),
+                new Color(.18f, .20f, .20f, .95f));
+            button.name = "Inner exit";
+        }
+        button.onClick.RemoveListener(EndDialogue);
+        button.onClick.AddListener(EndDialogue);
     }
 
     // 화면에 항상 떠 있는 '내면 대화' 수동 트리거 버튼 (우하단)
@@ -837,7 +949,7 @@ public class InnerVoiceManager : MonoBehaviour
     void OnDestroy()
     {
         // 대화 중 파괴되면 시간 복구 보장
-        if (isActive) Time.timeScale = prevTimeScale;
+        if (isActive || isTransitioning) Time.timeScale = prevTimeScale;
         if (current == this) current = null;
     }
 }

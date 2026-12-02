@@ -41,7 +41,7 @@ public class Player_Attack : MonoBehaviour
     void Hit(IDamageable target, int damage)
     {
         var stats = GetComponent<PlayerStats>();
-        if (stats != null) stats.DealDamage(target, damage);
+        if (stats != null) stats.DealDamage(target, damage, damage>AttackPower?1.8f:1f);
         else target.TakeDamage(damage);
     }
 
@@ -150,7 +150,7 @@ public class Player_Attack : MonoBehaviour
         Vector2 boxSize = new Vector2(attackWidth * 1.5f, attackWidth * 2f);
 
         StartCoroutine(ShowAttackBox(center, boxSize, angle));
-        PlayClip(swingSfx);
+        if (swingSfx != null) PlayClip(swingSfx); else GameAudio.Play("swing");
 
         Collider2D[] hits = Physics2D.OverlapBoxAll(center, boxSize, angle, enemyLayer);
         var damaged = new HashSet<IDamageable>();
@@ -164,7 +164,7 @@ public class Player_Attack : MonoBehaviour
                 hitAny = true;
             }
         }
-        if (hitAny) PlayClip(hitSfx);
+        if (hitAny) { if (hitSfx != null) PlayClip(hitSfx); else GameAudio.Play("hit"); }
     }
 
     IEnumerator ShowAttackBox(Vector2 center, Vector2 size, float angle)
@@ -231,7 +231,7 @@ public class Player_Attack : MonoBehaviour
     {
         IsInvincible = true;
         TrySetTrigger("Dash");
-        PlayClip(dashSfx);
+        if (dashSfx != null) PlayClip(dashSfx); else GameAudio.Play("dash");
 
         float dashDistance = Mathf.Lerp(minDashDistance, maxDashDistance, ratio);
         // 전투터의 벽이나 닫힌 문 앞에서 대시를 멈춘다.
@@ -264,7 +264,7 @@ public class Player_Attack : MonoBehaviour
                 hitAny = true;
             }
         }
-        if (hitAny) PlayClip(hitSfx);
+        if (hitAny) { if (hitSfx != null) PlayClip(hitSfx); else GameAudio.Play("hit"); }
 
         Vector2 destination = rb.position + dir * dashDistance;
         float finishBy = Time.time + dashDistance / Mathf.Max(1f,dashSpeed) + .35f;
@@ -314,7 +314,7 @@ public class Player_Attack : MonoBehaviour
         Vector2 boxSize = new Vector2(attackWidth * 1.5f, attackWidth * 2f);
 
         StartCoroutine(ShowAttackBox(center, boxSize, angle));
-        PlayClip(swingSfx);
+        if (swingSfx != null) PlayClip(swingSfx); else GameAudio.Play("swing");
 
         Collider2D[] hits = Physics2D.OverlapBoxAll(center, boxSize, angle, enemyLayer);
         var damaged = new HashSet<IDamageable>();
@@ -328,7 +328,7 @@ public class Player_Attack : MonoBehaviour
                 hitAny = true;
             }
         }
-        if (hitAny) PlayClip(hitSfx);
+        if (hitAny) { if (hitSfx != null) PlayClip(hitSfx); else GameAudio.Play("hit"); }
     }
 
     void TrySetTrigger(string triggerName)

@@ -5,7 +5,7 @@ using UnityEngine;
 public sealed class RegionalMonster : MonsterBase
 {
     public enum Style { Spores, Volley, Cleave, Rush }
-    public enum Phase { Walking, Windup, Striking, Recovering }
+    public enum Phase { Walking, Windup, Striking, Recovering, Staggered }
     [SerializeField] Style style;
     [SerializeField, Min(.2f)] float windup = .8f;
     [SerializeField, Min(.1f)] float recoveryDuration = .55f;
@@ -14,12 +14,24 @@ public sealed class RegionalMonster : MonsterBase
     public Phase CurrentPhase { get; private set; }
     public int AttackCount { get; private set; }
     public bool TelegraphVisible => warning != null && warning.gameObject.activeSelf;
+    public Bounds CameraFocusBounds
+    {
+        get
+        {
+            var bounds = new Bounds(transform.position, Vector3.one * 3f);
+            if (TelegraphVisible)
+                for (int i = 0; i < warning.positionCount; i++) bounds.Encapsulate(warning.GetPosition(i));
+            return bounds;
+        }
+    }
     Rigidbody2D body;
     SpriteRenderer renderer;
     PlayerStats player;
     Vector2 home, direction, lockedOrigin, lockedDirection;
     float due, readyAt, rushRemaining;
     bool rushHit;
+    bool noticed;
+    float noticeReadyAt;
     LineRenderer warning;
     Material material;
     readonly List<RegionalProjectile> projectiles = new List<RegionalProjectile>();
@@ -32,8 +44,18 @@ public sealed class RegionalMonster : MonsterBase
     public override void Initialize(MonsterData data, MonsterSpawnPoint ownerPoint)
     {
         base.Initialize(data, ownerPoint); home = transform.position; CurrentPhase = Phase.Walking;
-        readyAt = Time.time + .7f; AttackCount = 0; player = FindFirstObjectByType<PlayerStats>(); initialized = true;
+        noticed = false; readyAt = Time.time + .7f; AttackCount = 0; player = FindFirstObjectByType<PlayerStats>(); initialized = true;
     }
+    public override void TakeDamage(int damage)
+    {
+        base.TakeDamage(damage);
+        if (damage <= 0 || IsDead || Data == null) return;
+        ResetAttack();
+        CurrentPhase = Phase.Staggered;
+        direction = Vector2.zero;
+        readyAt = Mathf.Max(readyAt, Time.time + recoveryDuration);
+    }
+
     bool initialized;
     // 씬에 직접 놓인 몬스터(지역 보스)는 출현 지점이 Initialize 를 불러 주지 않는다. 안 부르면 귀환 위치가 원점이 된다.
     protected override void Start()
@@ -47,10 +69,19 @@ public sealed class RegionalMonster : MonsterBase
         projectiles.RemoveAll(p => p == null);
         if (player == null) player = FindFirstObjectByType<PlayerStats>();
         if (player == null || !player.IsAlive) { ResetAttack(); direction = Vector2.zero; return; }
+        if (IsStaggered)
+        {
+            ResetAttack();
+            CurrentPhase = Phase.Staggered;
+            direction = Vector2.zero;
+            readyAt = Mathf.Max(readyAt, Time.time + recoveryDuration);
+            return;
+        }
+        if (CurrentPhase == Phase.Staggered) CurrentPhase = Phase.Walking;
         Vector2 delta = (Vector2)player.transform.position - body.position;
         if (Vector2.Distance(home, body.position) > leashDistance || Vector2.Distance(home, player.transform.position) > leashDistance + 3)
         {
-            ResetAttack(); direction = Vector2.Distance(body.position, home) > .3f ? (home - body.position).normalized : Vector2.zero; return;
+            noticed = false; ResetAttack(); direction = Vector2.Distance(body.position, home) > .3f ? (home - body.position).normalized : Vector2.zero; return;
         }
         if (CurrentPhase == Phase.Windup)
         {
@@ -63,7 +94,10 @@ public sealed class RegionalMonster : MonsterBase
             direction = Vector2.zero;
             if (Time.time >= due) CurrentPhase = Phase.Walking; return;
         }
-        if (delta.magnitude > Data.AggroRange) { direction = Vector2.zero; return; }
+        if (delta.magnitude > Data.AggroRange * (noticed ? 1.2f : 1f))
+        { noticed = false; direction = Vector2.zero; return; }
+        if (!noticed) { noticed = true; noticeReadyAt = Time.time + NoticeDelay; }
+        if (Time.time < noticeReadyAt) { direction = Vector2.zero; return; }
         if (Time.time >= readyAt && delta.magnitude <= Data.AttackRange) { BeginAttack(delta); return; }
         // 강가의 박쥐는 근접 플레이어에게서 거리를 벌리며 다음 사격을 준비한다.
         direction = style == Style.Volley && delta.magnitude < 3.5f ? -delta.normalized :
@@ -72,29 +106,31 @@ public sealed class RegionalMonster : MonsterBase
     }
     protected override void FixedUpdate()
     {
-        if (IsDead || Data == null || player == null || !player.IsAlive) return;
+        if (!IsDead && CombatReaction.ConsumeMovement(this)) return;
+        if (IsDead || Data == null || IsStaggered || player == null || !player.IsAlive) return;
         if (CurrentPhase == Phase.Striking)
         {
             float distance = Mathf.Min(rushRemaining, 9 * Time.fixedDeltaTime);
             float allowed = FreeDistance(lockedDirection, distance);
             Vector2 start = body.position, finish = start + lockedDirection * allowed;
             if (!rushHit && SegmentDistance(player.transform.position, start, finish) <= .85f)
-            { player.TakeDamage(Data.AttackDamage); rushHit = true; }
+            { player.TakeDamage(Data.AttackDamage,transform.position,Data.MonsterName+" · 돌진"); rushHit = true; }
             body.MovePosition(finish); rushRemaining -= allowed;
             if (allowed < distance - .001f || rushRemaining <= .001f) Recover();
             return;
         }
         if (direction == Vector2.zero) return;
-        Vector2 move = Steer(direction);
-        float step = Data.MoveSpeed * Time.fixedDeltaTime;
+        Vector2 move = Steer(SeparateFromNeighbours(direction));
+        float step = Data.MoveSpeed * ApproachSpeedMultiplier * Time.fixedDeltaTime;
         body.MovePosition(body.position + move * FreeDistance(move, step));
     }
     void BeginAttack(Vector2 delta)
     {
-        CurrentPhase = Phase.Windup; direction = Vector2.zero; due = Time.time + windup;
+        CurrentPhase = Phase.Windup; direction = Vector2.zero; due = Time.time + windup / ApproachSpeedMultiplier;
         lockedOrigin = body.position; lockedDirection = delta.sqrMagnitude > .001f ? delta.normalized : Vector2.right;
-        readyAt = Time.time + windup + Data.AttackCooldown;
+        readyAt = due + Data.AttackCooldown;
         ShowWarning();
+        if(player!=null)player.GetComponent<CombatReadability>()?.Warn(Data.MonsterName);
     }
     void Strike()
     {
@@ -111,7 +147,7 @@ public sealed class RegionalMonster : MonsterBase
             Vector2 offset = (Vector2)player.transform.position - lockedOrigin;
             bool inRange = offset.magnitude <= Data.AttackRange;
             bool inArc = style == Style.Spores || offset.sqrMagnitude < .001f || Vector2.Dot(offset.normalized,lockedDirection) >= Mathf.Cos(55*Mathf.Deg2Rad);
-            if (inRange && inArc) player.TakeDamage(Data.AttackDamage);
+            if (inRange && inArc) player.TakeDamage(Data.AttackDamage,lockedOrigin,Data.MonsterName+(style==Style.Spores?" · 포자":" · 휘두르기"));
         }
         Recover();
     }
@@ -126,7 +162,9 @@ public sealed class RegionalMonster : MonsterBase
         for (int i = 0; i < count; i++)
         {
             var collider = hits[i].collider;
-            if (collider == null || collider.GetComponentInParent<MonsterBase>() != null || collider.GetComponentInParent<PlayerStats>() != null) continue;
+            if (collider == null || collider.GetComponentInParent<PlayerStats>() != null) continue;
+            var other = collider.GetComponentInParent<MonsterBase>();
+            if (other != null && Vector2.Dot(body.position - (Vector2)other.transform.position, vector) > 0f) continue;
             free = Mathf.Min(free, Mathf.Max(0,hits[i].distance - .04f));
         }
         return free;
@@ -184,8 +222,10 @@ public sealed class RegionalMonster : MonsterBase
         var collider=go.AddComponent<CircleCollider2D>();collider.isTrigger=true;collider.radius=.15f;
         var projectile=go.AddComponent<RegionalProjectile>();projectile.Initialize(vector,Data.AttackDamage,5.5f,(Data.AttackRange+1)/5.5f,volleyTargets);projectiles.Add(projectile);
     }
-    void OnDisable()
+    protected override void OnDisable()
     {
+        base.OnDisable();
+        noticed = false;
         direction=Vector2.zero;CurrentPhase=Phase.Walking;HideWarning();
         foreach(var projectile in projectiles)if(projectile!=null){projectile.gameObject.SetActive(false);Destroy(projectile.gameObject);}projectiles.Clear();
         if(warning!=null){warning.gameObject.SetActive(false);Destroy(warning.gameObject);warning=null;}

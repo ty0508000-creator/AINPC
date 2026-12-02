@@ -27,6 +27,7 @@ public class QuestLogUI : MonoBehaviour
     void Start()
     {
         if (panelRoot == null) { enabled = false; return; }
+        ApplyCompactStyle();
 
         manager = QuestManager.Instance;
         if (manager == null)
@@ -107,6 +108,28 @@ public class QuestLogUI : MonoBehaviour
         }
 
         bodyText.text = shown == 0 ? $"<color=#{ColorUtility.ToHtmlStringRGB(subColor)}>진행 중인 퀘스트 없음</color>" : sb.ToString();
+        var panelRect = (RectTransform)panelRoot.transform;
+        panelRect.sizeDelta = new Vector2(panelRect.sizeDelta.x, Mathf.Clamp(bodyText.preferredHeight + 48,100,400));
+    }
+
+    public void ApplyCompactStyle()
+    {
+        if (panelRoot == null || bodyText == null) return;
+        var rect = (RectTransform)panelRoot.transform;
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(1,1);
+        rect.anchoredPosition = new Vector2(-24,-340);
+        rect.sizeDelta = new Vector2(390,165);
+        var image = panelRoot.GetComponent<Image>();
+        image.sprite = null; image.color = new Color(.075f,.08f,.095f,.78f);
+        koreanFont = Resources.Load<TMP_FontAsset>("Fonts/NeoDunggeunmoPro SDF");
+        var header = panelRoot.transform.Find("Header")?.GetComponent<TMP_Text>();
+        if (header != null)
+        {
+            header.font = koreanFont; header.text = "의뢰  J"; header.fontSize = 15;
+            header.color = new Color(.72f,.70f,.64f);
+        }
+        bodyText.font = koreanFont; bodyText.fontSize = 20;
+        bodyText.lineSpacing = 3;
     }
 
     // ── UI 생성 ─────────────────────────────────────────────────

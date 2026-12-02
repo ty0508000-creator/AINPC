@@ -211,7 +211,7 @@ public class AIController : MonoBehaviour
             {
                 // 냉정할수록 덜 다친다 (×1.5 ~ ×0.5)
                 float scale = emotions != null ? EmotionRules.RecklessScale(emotions.Calm) : 1f;
-                playerStats.TakeDamage(Mathf.Max(1, Mathf.RoundToInt(recklessDamage * scale)));
+                playerStats.TakeDamage(Mathf.Max(1, Mathf.RoundToInt(recklessDamage * scale)),transform.position,"내면의 무리한 전투");
                 StartCoroutine(HitFlash());
             }
         }

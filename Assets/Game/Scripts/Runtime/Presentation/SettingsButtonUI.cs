@@ -13,6 +13,10 @@ public class SettingsButtonUI : MonoBehaviour
     void Start()
     {
         if (button == null || group == null) { enabled = false; return; }
+        var rect = (RectTransform)button.transform;
+        rect.anchoredPosition = new Vector2(-24,-24);
+        rect.sizeDelta = new Vector2(38,38);
+        button.image.color = new Color(.70f,.70f,.65f);
         button.onClick.AddListener(Open);
     }
 

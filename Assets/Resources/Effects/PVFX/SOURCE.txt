@@ -1,0 +1,7 @@
+PVFX Foundry 1.2.0 by nerijs
+https://nerijs.itch.io/pvfx-foundry
+CC0 1.0 for sprite-sheet.png and manifest.json (see LICENSE.txt).
+MoonSlash: effects/melee/quickdraw-slash/lit/grid
+GuardAura: effects/holy/sanctuary/lit/grid
+RecoveryAura: effects/holy/regen-aura/lit/grid
+Original PNG and manifest bytes retained. Unity imports point-filtered sprite frames.

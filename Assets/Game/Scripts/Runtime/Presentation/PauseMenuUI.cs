@@ -63,6 +63,7 @@ public class PauseMenuUI : MonoBehaviour
 
     private void HandleToggleKey()
     {
+        if (SaveSlotPanel.IsOpen || SaveSlotPanel.LastClosedFrame == Time.frameCount) return;
         if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame)
             return;
 
@@ -91,6 +92,7 @@ public class PauseMenuUI : MonoBehaviour
 
     public void Open()
     {
+        GameAudio.Play("confirm");
         // 타이틀 화면이나 죽어 있을 때는 열지 않는다
         if (GameFlow.Instance.IsLoading)
             return;
@@ -114,6 +116,7 @@ public class PauseMenuUI : MonoBehaviour
 
     public void Close()
     {
+        GameAudio.Play("decline");
         IsOpen = false;
 
         if (group != null)
@@ -130,8 +133,7 @@ public class PauseMenuUI : MonoBehaviour
 
     private void SaveGame()
     {
-        GameFlow.Instance.SaveNow();
-        ShowToast("저장했습니다");
+        SaveSlotPanel.OpenSave(FindFirstObjectByType<PlayerStats>(), () => ShowToast("저장했습니다"));
     }
 
     private void GoToTitle()

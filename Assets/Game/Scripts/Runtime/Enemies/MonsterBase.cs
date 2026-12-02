@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -7,6 +8,59 @@ public abstract class MonsterBase : MonoBehaviour, IDamageable
     [SerializeField] private MonsterData monsterData;
     [SerializeField] private Color hitFlashColor = Color.red;
     [SerializeField, Min(0.01f)] private float hitFlashDuration = 0.12f;
+
+    [SerializeField, Min(0f)] private float noticeDuration = 0.25f;
+    [SerializeField, Min(0.05f)] private float attackWindup = 0.45f;
+    [SerializeField, Min(0f)] private float hitStunDuration = 0.18f;
+    [SerializeField, Min(0.1f)] private float separationRadius = 0.9f;
+    private static readonly HashSet<MonsterBase> activeMonsters = new HashSet<MonsterBase>();
+    private readonly RaycastHit2D[] movementHits = new RaycastHit2D[16];
+    private float noticedAt = -1f;
+    private float attackDue = -1f;
+    private float stunnedUntil;
+    private Vector2 attackDirection;
+    protected float ApproachSpeedMultiplier { get; private set; } = 1f;
+    protected bool IsStaggered => Time.time < stunnedUntil;
+    protected float NoticeDelay => noticeDuration;
+    public bool IsWindingUp => attackDue >= 0f;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetActiveMonsters() => activeMonsters.Clear();
+
+    protected virtual void OnEnable()
+    {
+        activeMonsters.Add(this);
+        ApproachSpeedMultiplier = 0.88f + Mathf.Abs(GetInstanceID() % 25) * 0.01f;
+        noticedAt = attackDue = -1f;
+        stunnedUntil = 0f;
+    }
+
+    protected virtual void OnDisable()
+    {
+        activeMonsters.Remove(this);
+        moveDirection = Vector2.zero;
+        attackDue = noticedAt = -1f;
+        if (hitFlashCoroutine != null) StopCoroutine(hitFlashCoroutine);
+        hitFlashCoroutine = null;
+        if (spriteRenderer != null) spriteRenderer.color = baseColor;
+    }
+
+    // Separation is applied before the body cast, so crowd steering cannot bypass walls.
+    protected Vector2 SeparateFromNeighbours(Vector2 desired)
+    {
+        Vector2 separation = Vector2.zero;
+        foreach (var other in activeMonsters)
+        {
+            if (other == null || other == this || other.IsDead) continue;
+            Vector2 offset = (Vector2)transform.position - (Vector2)other.transform.position;
+            float distance = offset.magnitude;
+            if (distance >= separationRadius) continue;
+            Vector2 away = distance > 0.001f ? offset / distance :
+                (GetInstanceID() < other.GetInstanceID() ? Vector2.left : Vector2.right);
+            separation += away * (1f - distance / separationRadius);
+        }
+        return Vector2.ClampMagnitude(desired + separation * 1.4f, 1f);
+    }
 
     public MonsterData Data => monsterData;
     public bool IsDead { get; private set; }
@@ -54,38 +108,64 @@ public abstract class MonsterBase : MonoBehaviour, IDamageable
         if (targetStats == null)
             FindPlayer();
 
-        if (targetStats == null)
+        moveDirection = Vector2.zero;
+        if (targetStats == null || !targetStats.IsAlive)
         {
-            moveDirection = Vector2.zero;
+            attackDue = noticedAt = -1f;
             return;
         }
+        if (IsStaggered) return;
 
         Vector2 toPlayer = targetStats.transform.position - transform.position;
         float distance = toPlayer.magnitude;
-
-        if (distance > monsterData.AggroRange)
+        if (distance > monsterData.AggroRange * (noticedAt >= 0f ? 1.2f : 1f))
         {
-            moveDirection = Vector2.zero;
+            attackDue = noticedAt = -1f;
             return;
         }
+        if (noticedAt < 0f) noticedAt = Time.time;
+        if (Time.time < noticedAt + noticeDuration) return;
 
+        if (attackDue >= 0f)
+        {
+            if (Time.time < attackDue) return;
+            attackDue = -1f;
+            lastAttackTime = Time.time;
+            // A sidestep or leaving the range during anticipation avoids the melee hit.
+            if (distance <= monsterData.AttackRange &&
+                (distance < 0.001f || Vector2.Dot(toPlayer.normalized, attackDirection) >= 0.5f))
+                Attack(targetStats);
+            if (spriteRenderer != null) spriteRenderer.color = baseColor;
+            return;
+        }
         if (distance <= monsterData.AttackRange)
         {
-            moveDirection = Vector2.zero;
             TryAttack();
             return;
         }
-
         moveDirection = toPlayer.normalized;
         UpdateFacing(moveDirection);
     }
 
     protected virtual void FixedUpdate()
     {
-        if (IsDead || monsterData == null || moveDirection == Vector2.zero)
+        if (!IsDead && CombatReaction.ConsumeMovement(this)) return;
+        if (IsDead || monsterData == null || IsStaggered || targetStats == null || !targetStats.IsAlive)
             return;
-
-        rb.MovePosition(rb.position + moveDirection * monsterData.MoveSpeed * Time.fixedDeltaTime);
+        Vector2 movement = SeparateFromNeighbours(moveDirection);
+        if (noticedAt < 0f || Time.time < noticedAt + noticeDuration || IsWindingUp) movement = Vector2.zero;
+        if (movement.sqrMagnitude < 0.0001f) return;
+        float step = monsterData.MoveSpeed * ApproachSpeedMultiplier * Time.fixedDeltaTime;
+        var filter = new ContactFilter2D { useTriggers = false };
+        int count = rb.Cast(movement.normalized, filter, movementHits, step + 0.03f);
+        for (int i = 0; i < count; i++)
+        {
+            var other = movementHits[i].collider.GetComponentInParent<MonsterBase>();
+            if (other != null && Vector2.Dot(rb.position - (Vector2)other.transform.position, movement) > 0f)
+                continue;
+            step = Mathf.Min(step, Mathf.Max(0f, movementHits[i].distance - 0.03f));
+        }
+        rb.MovePosition(rb.position + movement * step);
     }
 
     public virtual void Initialize(MonsterData data, MonsterSpawnPoint ownerPoint)
@@ -93,6 +173,9 @@ public abstract class MonsterBase : MonoBehaviour, IDamageable
         monsterData = data;
         spawnPoint = ownerPoint;
         IsDead = false;
+        noticedAt = attackDue = -1f;
+        stunnedUntil = 0f;
+        lastAttackTime = -999f;
         ResetHP();
         FindPlayer();
     }
@@ -104,6 +187,13 @@ public abstract class MonsterBase : MonoBehaviour, IDamageable
 
         currentHP = Mathf.Max(0f, currentHP - damage);
         PlayHitFlash();
+        if (!(this is AshKingBoss))
+        {
+            stunnedUntil = Time.time + hitStunDuration;
+            attackDue = -1f;
+            lastAttackTime = Time.time;
+            moveDirection = Vector2.zero;
+        }
 
         if (currentHP <= 0f)
         {
@@ -114,7 +204,7 @@ public abstract class MonsterBase : MonoBehaviour, IDamageable
 
     protected virtual void Attack(PlayerStats player)
     {
-        player.TakeDamage(monsterData.AttackDamage);
+        player.TakeDamage(monsterData.AttackDamage,transform.position,monsterData.MonsterName);
     }
 
     protected virtual void Die()
@@ -123,6 +213,9 @@ public abstract class MonsterBase : MonoBehaviour, IDamageable
             return;
 
         IsDead = true;
+        activeMonsters.Remove(this);
+        attackDue = -1f;
+        foreach (var collider in GetComponentsInChildren<Collider2D>()) collider.enabled = false;
         moveDirection = Vector2.zero;
 
         if (targetStats == null)
@@ -158,7 +251,11 @@ public abstract class MonsterBase : MonoBehaviour, IDamageable
             return;
 
         lastAttackTime = Time.time;
-        Attack(targetStats);
+        attackDirection = ((Vector2)targetStats.transform.position - rb.position).normalized;
+        attackDue = Time.time + attackWindup;
+        targetStats.GetComponent<CombatReadability>()?.Warn(monsterData.MonsterName+" · 근접 공격");
+        UpdateFacing(attackDirection);
+        if (spriteRenderer != null) spriteRenderer.color = new Color(1f, 0.65f, 0.2f);
     }
 
     private void ResetHP()
@@ -205,7 +302,7 @@ public abstract class MonsterBase : MonoBehaviour, IDamageable
         yield return new WaitForSeconds(hitFlashDuration);
 
         if (spriteRenderer != null)
-            spriteRenderer.color = baseColor;
+            spriteRenderer.color = IsWindingUp ? new Color(1f, 0.65f, 0.2f) : baseColor;
 
         hitFlashCoroutine = null;
     }

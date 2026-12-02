@@ -1,0 +1,741 @@
+fileFormatVersion: 2
+guid: fc36bfa221c424847965a714f08d0771
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1979058251007902988
+    second: MoonSlash_0
+  - first:
+      213: -5192981637456959579
+    second: MoonSlash_1
+  - first:
+      213: -7535827805478365300
+    second: MoonSlash_2
+  - first:
+      213: -898778843444915370
+    second: MoonSlash_3
+  - first:
+      213: 4758971716181183180
+    second: MoonSlash_4
+  - first:
+      213: 5362855983000165166
+    second: MoonSlash_5
+  - first:
+      213: 4304829500287747826
+    second: MoonSlash_6
+  - first:
+      213: 3161793923172642494
+    second: MoonSlash_7
+  - first:
+      213: 4105519080512210008
+    second: MoonSlash_8
+  - first:
+      213: -3464080840429945893
+    second: MoonSlash_9
+  - first:
+      213: 648375519161799359
+    second: MoonSlash_10
+  - first:
+      213: 8752709428275965613
+    second: MoonSlash_11
+  - first:
+      213: 3467977500875423330
+    second: MoonSlash_12
+  - first:
+      213: -2768161126482455036
+    second: MoonSlash_13
+  - first:
+      213: 7095827464319221899
+    second: MoonSlash_14
+  - first:
+      213: -6874307094590056139
+    second: MoonSlash_15
+  - first:
+      213: 2593872035801335393
+    second: MoonSlash_16
+  - first:
+      213: -7867861251158162475
+    second: MoonSlash_17
+  - first:
+      213: -6421367911953357931
+    second: MoonSlash_18
+  - first:
+      213: 6646853590463986725
+    second: MoonSlash_19
+  - first:
+      213: -680398349456715427
+    second: MoonSlash_20
+  - first:
+      213: -668637109100228842
+    second: MoonSlash_21
+  - first:
+      213: 3932277663464875996
+    second: MoonSlash_22
+  - first:
+      213: -1036552411175244734
+    second: MoonSlash_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MoonSlash_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 18
+        width: 96
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c05c1296ef6077b10800000000000000
+      internalID: 1979058251007902988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoonSlash_1
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 18
+        width: 96
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a7604ed6b2dee7b0800000000000000
+      internalID: -5192981637456959579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoonSlash_2
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 83
+        width: 96
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8753f5998c5b6790800000000000000
+      internalID: -7535827805478365300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoonSlash_3
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 77
+        width: 100
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65354d06765e683f0800000000000000
+      internalID: -898778843444915370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoonSlash_4
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 79
+        width: 96
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cca4c1fcf834b0240800000000000000
+      internalID: 4758971716181183180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoonSlash_5
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 78
+        width: 92
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2b9d485a11bc6a40800000000000000
+      internalID: 5362855983000165166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoonSlash_6
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 98
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f6064f5f93ddbb30800000000000000
+      internalID: 4304829500287747826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoonSlash_7
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 103
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebea1bb32d2f0eb20800000000000000
+      internalID: 3161793923172642494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoonSlash_8
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 106
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 854c48c0adbb9f830800000000000000
+      internalID: 4105519080512210008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoonSlash_9
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 104
+        width: 41
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdbbfe044dc1defc0800000000000000
+      internalID: -3464080840429945893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoonSlash_10
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 102
+        width: 48
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb2d2b4791e7ff800800000000000000
+      internalID: 648375519161799359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoonSlash_11
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 76
+        width: 24
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daee996e9ded77970800000000000000
+      internalID: 8752709428275965613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoonSlash_12
+      rect:
+        serializedVersion: 2
+        x: 642
+        y: 94
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26ef9b4b92bb02030800000000000000
+      internalID: 3467977500875423330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoonSlash_13
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 94
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 406d7fe2f148599d0800000000000000
+      internalID: -2768161126482455036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoonSlash_14
+      rect:
+        serializedVersion: 2
+        x: 712
+        y: 99
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b804536cb71797260800000000000000
+      internalID: 7095827464319221899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoonSlash_15
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 84
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 539130e7e1e8990a0800000000000000
+      internalID: -6874307094590056139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoonSlash_16
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 98
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16602c6afd84ff320800000000000000
+      internalID: 2593872035801335393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoonSlash_17
+      rect:
+        serializedVersion: 2
+        x: 634
+        y: 85
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d348a6b0edbfc290800000000000000
+      internalID: -7867861251158162475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoonSlash_18
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 75
+        width: 38
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 593adebe7e7b2e6a0800000000000000
+      internalID: -6421367911953357931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoonSlash_19
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 86
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52cb2adbf1e5e3c50800000000000000
+      internalID: 6646853590463986725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoonSlash_20
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 78
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d51deda5e4dbe86f0800000000000000
+      internalID: -680398349456715427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoonSlash_21
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 72
+        width: 37
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61fcf64871688b6f0800000000000000
+      internalID: -668637109100228842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoonSlash_22
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 87
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd7e60963b1429630800000000000000
+      internalID: 3932277663464875996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoonSlash_23
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 90
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24c23dce21d6d91f0800000000000000
+      internalID: -1036552411175244734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      MoonSlash_0: 1979058251007902988
+      MoonSlash_1: -5192981637456959579
+      MoonSlash_10: 648375519161799359
+      MoonSlash_11: 8752709428275965613
+      MoonSlash_12: 3467977500875423330
+      MoonSlash_13: -2768161126482455036
+      MoonSlash_14: 7095827464319221899
+      MoonSlash_15: -6874307094590056139
+      MoonSlash_16: 2593872035801335393
+      MoonSlash_17: -7867861251158162475
+      MoonSlash_18: -6421367911953357931
+      MoonSlash_19: 6646853590463986725
+      MoonSlash_2: -7535827805478365300
+      MoonSlash_20: -680398349456715427
+      MoonSlash_21: -668637109100228842
+      MoonSlash_22: 3932277663464875996
+      MoonSlash_23: -1036552411175244734
+      MoonSlash_3: -898778843444915370
+      MoonSlash_4: 4758971716181183180
+      MoonSlash_5: 5362855983000165166
+      MoonSlash_6: 4304829500287747826
+      MoonSlash_7: 3161793923172642494
+      MoonSlash_8: 4105519080512210008
+      MoonSlash_9: -3464080840429945893
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

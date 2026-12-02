@@ -22,17 +22,35 @@ public class TitleScreenUI : MonoBehaviour
     [SerializeField] private Button continueButton, newGameButton, quitButton;
     [SerializeField] private TMP_Text noSaveText;
     [SerializeField] private GameObject canvasRoot;
+    [SerializeField] private Button settingsButton, closeSettingsButton;
+    [SerializeField] private GameObject settingsRoot;
 
     void Start()
     {
         if (canvasRoot == null) { enabled = false; return; }
-        newGameButton.onClick.AddListener(NewGame);
+        newGameButton.onClick.AddListener(StartGame);
         continueButton.onClick.AddListener(ContinueGame);
         quitButton.onClick.AddListener(QuitGame);
         bool hasSave = SaveSystem.LoadPlayer() != null;
         continueButton.interactable = hasSave;
         continueButton.GetComponentInChildren<TMP_Text>().color = hasSave ? Color.white : new Color(0.45f, 0.45f, 0.5f);
-        noSaveText.gameObject.SetActive(!hasSave);
+        noSaveText.gameObject.SetActive(!hasSave && settingsButton == null);
+        if (settingsButton != null) settingsButton.onClick.AddListener(() => settingsRoot.SetActive(true));
+        if (closeSettingsButton != null) closeSettingsButton.onClick.AddListener(() => settingsRoot.SetActive(false));
+        if (settingsRoot != null) settingsRoot.SetActive(false);
+    }
+
+    void Update()
+    {
+        if (settingsRoot != null && settingsRoot.activeSelf && UnityEngine.InputSystem.Keyboard.current != null &&
+            UnityEngine.InputSystem.Keyboard.current.escapeKey.wasPressedThisFrame)
+            settingsRoot.SetActive(false);
+    }
+
+    void StartGame()
+    {
+        if (GameFlow.Instance.IsLoading) return;
+        SaveSlotPanel.OpenLoad(firstScene);
     }
 
 #if UNITY_EDITOR

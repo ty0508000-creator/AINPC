@@ -180,7 +180,9 @@ public partial class RpgUI
         {
             int id = RpgSkillCatalog.Hotbar[i];
             float remaining = skills != null ? skills.Remaining(id) : 0;
-            hotLabels[i].text = stats.SkillRanks[id] == 0 ? "미습득" : remaining > 0 ? $"{remaining:0.0}초" : $"내력 {RpgSkillCatalog.All[id].ManaCost:0}";
+            hotLabels[i].text = stats.SkillRanks[id] == 0 ? "잠김" : remaining > 0 ? $"{remaining:0}" : "";
+            var icon = hotButtons[i].transform.Find("Skill icon")?.GetComponent<Image>();
+            if (icon != null) icon.color = stats.SkillRanks[id] == 0 ? new Color(.55f,.55f,.55f) : Color.white;
         }
     }
 }

@@ -72,7 +72,10 @@ public static class RpgPlayVerification
         animator.Update(0.02f);
         animator.Update(0.02f);
         Check(animator.GetCurrentAnimatorStateInfo(0).IsName(state), state + " animation plays on successful cast");
-        Check(stats.transform.Find("Skill ripple") != null, state + " visual effect is owned by player");
+        string effectName = state == "MoonSlash" ? "MoonSlash" : state == "GuardCast" ? "GuardAura" : "RecoveryAura";
+        var effect = stats.transform.Find("Skill effect " + effectName);
+        Check(effect != null && effect.GetComponent<SpriteRenderer>() != null &&
+            effect.GetComponent<SpriteRenderer>().sprite != null, state + " imported sprite effect is owned by player");
     }
 
     static void Tick()
@@ -103,6 +106,10 @@ public static class RpgPlayVerification
             lifecycleAI.enabled = true;
             Check(stats.LearnSkill(0) && stats.LearnSkill(3) && stats.LearnSkill(6), "learn active skills");
             stats.TakeDamage(40);
+            float protectedHp=stats.HP;
+            stats.TakeDamage(40,Vector2.left,"검증 연속타");
+            Check(stats.HP==protectedHp && stats.InvulnerabilityRemaining>0,
+                "hit invulnerability blocks overlapping damage");
             float hp = stats.HP, mana = stats.Mana;
             Check(skills.TryCast(6), "healing skill casts");
             CheckMotion("RecoverCast");
@@ -114,7 +121,9 @@ public static class RpgPlayVerification
             Check(skills.Remaining(6) > 9, "cooldown timer starts");
             Check(skills.TryCast(3), "guard casts");
             CheckMotion("GuardCast");
-            hp = stats.HP; stats.TakeDamage(20);
+            Set(stats,"protectedUntil",0f);
+            hp = stats.HP; stats.TakeDamage(20,Vector2.left,"검증 방어 공격");
+            Check(stats.LastDamageCause=="검증 방어 공격","accepted hit records the damage source");
             Check(hp - stats.HP < 20 && hp - stats.HP > 0, "guard mitigates actual damage");
             stats.RestoreMana(100);
             var data = ScriptableObject.CreateInstance<MonsterData>();
@@ -148,7 +157,9 @@ public static class RpgPlayVerification
             var reckless = (System.Collections.IEnumerator)typeof(AIController).GetMethod("RecklessLoop", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(ai, null);
             reckless.MoveNext(); // first iteration waits; step the real damage path without waiting a second
             reckless.MoveNext();
-            stats.TakeDamage(100000);
+            Set(stats,"protectedUntil",0f);
+            stats.TakeDamage(100000,Vector2.right,"검증 치명타");
+            Check(stats.LastDamageCause=="검증 치명타","lethal hit retains death cause");
             Check(deaths == 1 && stats.State == PlayerStats.LifeState.Dead, "lethal damage during AI control emits one death");
             Check(stats.GetComponent<Rigidbody2D>().linearVelocity == Vector2.zero, "death immediately stops movement");
             Check(!skills.TryCast(6), "dead player cannot cast healing");
@@ -162,7 +173,9 @@ public static class RpgPlayVerification
             Check(mood.Trust == preservedTrust, "retry preserves trust (relationship layer)");
             Check(skills.Remaining(0) == 0 && skills.Remaining(6) == 0 && skills.GuardRemaining == 0, "retry resets cooldowns and guard");
             Check(stats.GetComponent<SpriteRenderer>().color == Color.white &&
-                System.Array.TrueForAll(stats.GetComponentsInChildren<LineRenderer>(), line => !line.gameObject.activeInHierarchy),
+                System.Array.TrueForAll(stats.GetComponentsInChildren<LineRenderer>(), line => !line.gameObject.activeInHierarchy) &&
+                System.Array.TrueForAll(stats.GetComponentsInChildren<SpriteRenderer>(true), sprite =>
+                    !sprite.name.StartsWith("Skill effect ") || !sprite.gameObject.activeSelf),
                 "retry clears skill effects and restores sprite tint");
             stats.TakeDamage(100000);
             Check(stats.IsAlive && stats.HP == stats.MaxHP, "respawn protection blocks immediate damage");
