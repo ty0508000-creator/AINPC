@@ -12,6 +12,7 @@ public sealed class QuestNavigationHUD : MonoBehaviour
     Transform target;
     string objective;
     bool viaPortal;
+    bool findingFirstSword;
     float nextRefresh;
     Player_Attack attack;
 
@@ -69,7 +70,10 @@ public sealed class QuestNavigationHUD : MonoBehaviour
         {
             nextRefresh = Time.unscaledTime + .35f;
             target = null; objective = "";
-            if (attack != null && !attack.HasWeapon)
+            findingFirstSword = attack != null && !attack.HasWeapon &&
+                gameObject.scene.name == GameFlow.TutorialScene &&
+                !GameFlow.Instance.HasFlag(GameFlow.TutorialClearedFlag);
+            if (findingFirstSword)
             {
                 objective = "무기를 주워 장착하세요 · [Ctrl] 줍기 · [I] 아이템";
                 foreach (var pickup in FindObjectsByType<ItemPickup>(FindObjectsSortMode.None))
@@ -89,7 +93,8 @@ public sealed class QuestNavigationHUD : MonoBehaviour
             if (target != null)
             {
                 var routed = Route(transform.position, target);
-                viaPortal = routed != target;
+                viaPortal = routed != null && (routed.GetComponent<ZonePortal>() != null ||
+                    routed.GetComponent<ScenePortal>() != null);
                 target = routed;
             }
         }
@@ -106,7 +111,7 @@ public sealed class QuestNavigationHUD : MonoBehaviour
         string direction = Mathf.Abs(delta.x) > Mathf.Abs(delta.y) ? (delta.x > 0 ? "→" : "←") : (delta.y > 0 ? "↑" : "↓");
         string label = viaPortal ? "이동 입구" : "목표";
         marker.text = delta.magnitude <= 1.8f ? $"◆ {label} 지점" : $"{direction} {label} {delta.magnitude:0}칸";
-        if (attack != null && !attack.HasWeapon && delta.magnitude <= 1.8f) marker.text = "◆ 낡은 검\n[Ctrl] 줍기";
+        if (findingFirstSword && delta.magnitude <= 1.8f) marker.text = "◆ 낡은 검\n[Ctrl] 줍기";
     }
 
     public static bool TryResolve(QuestRuntime quest, Vector2 player, out Transform destination, out string description)
@@ -148,17 +153,27 @@ public sealed class QuestNavigationHUD : MonoBehaviour
 
     public static Transform Route(Vector2 player, Transform destination)
     {
-        Transform next = destination;
-        float best = Vector2.Distance(player, destination.position);
-        var spawns = FindObjectsByType<SpawnPoint>(FindObjectsSortMode.None);
+        if (destination.gameObject.scene.name != GameFlow.FirstStageScene) return destination;
+        int from = 0, to = 0;
+        foreach (var area in FindObjectsByType<HubAreaEntry>(FindObjectsSortMode.None))
+        {
+            if (area.gameObject.scene != destination.gameObject.scene ||
+                !area.TryGetComponent<Collider2D>(out var boundary)) continue;
+            for (int hunt = 1; hunt <= 4; hunt++)
+            {
+                if (area.areaId != HubStoryIds.Area(hunt)) continue;
+                if (boundary.OverlapPoint(player)) from = hunt;
+                if (boundary.OverlapPoint(destination.position) || destination == area.transform) to = hunt;
+                break;
+            }
+        }
+        if (from == to) return destination;
+        string nextSpawn = from != 0 ? HubStoryIds.ReturnSpawn(from) : HubStoryIds.HuntSpawn(to);
         foreach (var portal in FindObjectsByType<ZonePortal>(FindObjectsSortMode.None))
-            foreach (var spawn in spawns)
-                if (spawn.id == portal.DestinationSpawn)
-                {
-                    float cost = Vector2.Distance(player, portal.transform.position) + Vector2.Distance(spawn.transform.position, destination.position) + 8f;
-                    if (cost < best) { best = cost; next = portal.transform; }
-                }
-        return next;
+            if (portal.gameObject.scene == destination.gameObject.scene &&
+                portal.DestinationSpawn == nextSpawn && portal.IsUnlocked)
+                return portal.transform;
+        return null;
     }
 
     static void Nearest(Transform candidate, Vector2 player, ref Transform best)

@@ -20,7 +20,7 @@ public static class CaveSceneBuilder
     const string SwordItemPath = ItemDir + "/CaveSword.asset";
 
     const string SwordSprite = "Assets/Sprites/UI/CaveSword.png";
-    const string ExitSprite = "Assets/Sprites/UI/CaveExit.png";
+    const string ExitSprite = "Assets/Resources/CaveExitPortal.png";
 
     /// <summary>동굴에서 마을로 나왔을 때 설 자리의 이름.</summary>
     const string MainSpawnId = "cave_exit";

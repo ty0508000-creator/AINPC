@@ -87,13 +87,20 @@ public class Player_Attack : MonoBehaviour
 
     void Update()
     {
-        if (!HasWeapon) { CancelCharge(); return; }
         if (DialogueManager.IsDialogueOpen || PauseMenuUI.IsOpen || RpgUI.IsOpen || InventoryWindow.IsOpen || Time.timeScale == 0f ||
             (GetComponent<PlayerStats>() != null && GetComponent<PlayerStats>().HP <= 0f) ||
             Mouse.current == null || (GetComponent<ControlManager>() != null && !GetComponent<ControlManager>().IsPlayerControlled) ||
             (UnityEngine.EventSystems.EventSystem.current != null && UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject()))
         {
             CancelCharge();
+            return;
+        }
+
+        if (!HasWeapon)
+        {
+            CancelCharge();
+            if (Mouse.current.leftButton.wasPressedThisFrame || Mouse.current.rightButton.wasPressedThisFrame)
+                GameFlow.Instance.ShowNotice("무기를 장착하세요. [I] 아이템");
             return;
         }
 

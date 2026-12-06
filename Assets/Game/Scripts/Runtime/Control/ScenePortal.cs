@@ -21,6 +21,17 @@ public class ScenePortal : MonoBehaviour
     [Tooltip("잠겨 있을 때 띄울 말")]
     [SerializeField] private string lockedMessage = "아직 갈 수 없다.";
 
+    public bool IsUnlocked =>
+        (string.IsNullOrEmpty(requiredQuestId) || QuestManager.Instance?.IsCompleted(requiredQuestId) == true) &&
+        (string.IsNullOrEmpty(requiredFlag) || GameFlow.Instance.HasFlag(requiredFlag));
+
+    void Start()
+    {
+        if (string.IsNullOrEmpty(targetScene)) return;
+        PortalSign.Attach(this, PortalSign.RegionName(targetScene, true), () => IsUnlocked);
+        CavePortalEffect.Attach(this, () => IsUnlocked);
+    }
+
     void Reset()
     {
         var collider = GetComponent<Collider2D>();
