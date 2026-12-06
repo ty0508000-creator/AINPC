@@ -8,17 +8,17 @@ using UnityEngine.SceneManagement;
 /// <summary>
 /// 연구용 통합 로그. NPC 대화·내면 대화의 LLM 한 턴, 어둠의 강탈(AI 전투) 한 번, 감정 변화 사건을 같은 CSV 에 한 줄씩 남긴다.
 /// 모든 줄에 기억 조건(소윤 구조/외면/없음), JSON grammar 사용 여부, 그 순간의 여섯 감정·압박·제어 주체가 붙는다.
-/// 파일은 세이브와 같은 폴더(SaveSystem.DirectoryPath)의 research_log_v2.csv 다.
-/// 감정 수치 하나이던 시절의 research_log.csv 와 열이 달라 파일을 나눴다.
+/// 파일은 세이브와 같은 폴더(SaveSystem.DirectoryPath)의 research_log_v3.csv 다.
+/// v2 파일을 보존하고 명중·실제 피해량을 v3에 기록한다.
 /// </summary>
 public static class ResearchLog
 {
-    public const string FileName = "research_log_v2.csv";
+    public const string FileName = "research_log_v3.csv";
     const string Header =
         "timestamp,scene,event,speaker,memory,grammar,warmup,response_s,parse,failure," +
         "intent,intensity,delta_raw,delta_applied,emotion_change,prompt_chars,response_chars," +
         "anger,revenge,sorrow,fear,trust,calm,pressure,control,affinity," +
-        "style,takeover,duration_s,distance,attacks,dashes,retreats,hp_start,hp_end,first_token_s,dialogue";
+        "style,takeover,duration_s,distance,attacks,dashes,retreats,hp_start,hp_end,first_token_s,dialogue,hits,damage_dealt";
 
     static bool anyTurnLogged;
 
@@ -57,13 +57,13 @@ public static class ResearchLog
     }
 
     /// <summary>강탈 한 번(AI 가 몸을 잡은 동안)의 행동 지표. forced 는 요청 수락이 아니라 강제 탈취였는가.</summary>
-    public static void AiSession(CombatStyle style, bool forced, float duration, float distance, int attacks, int dashes, int retreats, float hpStart, float hpEnd)
+    public static void AiSession(CombatStyle style, bool forced, float duration, float distance, int attacks, int dashes, int retreats, float hpStart, float hpEnd, int hits, float damageDealt)
     {
         Write(new Row
         {
             evt = "ai_session", speaker = "어둠", style = style.ToString(), takeover = forced ? "forced" : "request",
             duration = F(duration), distance = F(distance), attacks = I(attacks), dashes = I(dashes), retreats = I(retreats),
-            hpStart = F(hpStart), hpEnd = F(hpEnd),
+            hpStart = F(hpStart), hpEnd = F(hpEnd), hits = I(hits), damageDealt = F(damageDealt),
         });
     }
 
@@ -78,7 +78,7 @@ public static class ResearchLog
         public string evt = "", speaker = "", warmup = "", seconds = "", parse = "", failure = "", intent = "", intensity = "",
             deltaRaw = "", deltaApplied = "", emotionChange = "", promptChars = "", responseChars = "", affinity = "",
             style = "", takeover = "", duration = "", distance = "", attacks = "", dashes = "", retreats = "", hpStart = "", hpEnd = "",
-            firstToken = "", dialogue = "";
+            firstToken = "", dialogue = "", hits = "", damageDealt = "";
     }
 
     static void Write(Row r)
@@ -94,7 +94,7 @@ public static class ResearchLog
             Em(x => x.Anger), Em(x => x.Revenge), Em(x => x.Sorrow), Em(x => x.Fear), Em(x => x.Trust), Em(x => x.Calm),
             Em(x => x.Pressure), control, r.affinity,
             r.style, r.takeover, r.duration, r.distance, r.attacks, r.dashes, r.retreats, r.hpStart, r.hpEnd,
-            r.firstToken, r.dialogue);
+            r.firstToken, r.dialogue, r.hits, r.damageDealt);
         try
         {
             Directory.CreateDirectory(SaveSystem.DirectoryPath);

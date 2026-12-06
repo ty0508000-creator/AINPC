@@ -25,9 +25,9 @@ public static class EmotionVerification
 
         // 압박과 제어권 표
         Check(Near(EmotionRules.Pressure(72f, 30f, 50f), 82f), "압박 = max(분노, 두려움) + 0.2 × 슬픔");
-        Check(EmotionRules.Decide(69f, 90f) == ControlDecision.Player, "압박 70 미만이면 플레이어");
-        Check(EmotionRules.Decide(70f, 50f) == ControlDecision.Request, "신뢰 50 이상이면 요청");
-        Check(EmotionRules.Decide(70f, 49f) == ControlDecision.Force, "신뢰 50 미만이면 강제");
+        Check(EmotionRules.Decide(59f, 90f) == ControlDecision.Player, "압박 60 미만이면 플레이어");
+        Check(EmotionRules.Decide(60f, 50f) == ControlDecision.Request, "신뢰 50 이상이면 요청");
+        Check(EmotionRules.Decide(60f, 49f) == ControlDecision.Force, "신뢰 50 미만이면 강제");
         Check(EmotionRules.ShouldRelease(false, 90f) && EmotionRules.ShouldRelease(true, 40f) && !EmotionRules.ShouldRelease(true, 41f), "반환 조건");
 
         // 스타일 흔들림 방지와 어조
@@ -113,6 +113,19 @@ public static class EmotionVerification
             e.SetAll(30f, 20f, 42f, 50f, 40f);
             Check(!e.IsAIControlled && restores == 1, "압박 40 이하 → 반환");
             Check(e.Capture().Length == 5 && Near(e.Capture()[2], 42f), "저장값 5개");
+
+            float originalTrust = e.Trust;
+            Check(e.BeginIntroductoryTakeover(6f) && e.IsAIControlled && e.IsIntroductoryTakeover,
+                "첫 전투 연출은 낮은 압박에서도 명시적으로 강탈");
+            Check(Near(e.Trust, originalTrust), "튜토리얼 강탈은 신뢰 벌점 없음");
+            e.SetAll(30f, 20f, originalTrust, 50f, 40f);
+            Check(e.IsAIControlled, "튜토리얼 동안 낮은 압박만으로 즉시 반환하지 않음");
+            e.EndIntroductoryTakeover();
+            Check(!e.IsAIControlled && !e.IsIntroductoryTakeover, "튜토리얼 종료는 조작권 반환");
+            Check(e.BeginIntroductoryTakeover(6f), "반환 조건 검증용 강탈 시작");
+            e.ReleaseControlForRecovery();
+            Check(!e.IsAIControlled && !e.IsIntroductoryTakeover, "사망 복귀는 튜토리얼도 해제");
+            Check(!e.BeginIntroductoryTakeover(6f), "전투 밖에서 튜토리얼 강탈 거부");
         }
         finally
         {

@@ -1,6 +1,7 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
@@ -14,14 +15,29 @@ public sealed class SaveSlotPanel : MonoBehaviour
     string firstScene;
     PlayerStats player;
     Action saved;
+    Action closed;
     float previousTimeScale;
     Transform window;
     TMP_FontAsset font;
     TMP_Text message;
     GameObject confirmation;
     Button[] slots = new Button[SaveSystem.SlotCount];
+    TMP_Text[] slotTitles = new TMP_Text[SaveSystem.SlotCount];
+    TMP_Text[] slotMarkers = new TMP_Text[SaveSystem.SlotCount];
+    static readonly Color Ivory = new(.87f, .83f, .74f);
 
-    public static void OpenLoad(string firstScene) => Open(false, firstScene, null, null);
+    public static void OpenLoad(string firstScene, RectTransform titleCanvas, Action closed)
+    {
+        if (current != null) return;
+        var owner = new GameObject("Save slot selection", typeof(RectTransform));
+        owner.transform.SetParent(titleCanvas, false);
+        var panel = owner.AddComponent<SaveSlotPanel>();
+        current = panel;
+        panel.firstScene = firstScene;
+        panel.closed = closed;
+        panel.previousTimeScale = Time.timeScale;
+        panel.BuildTitleRecords();
+    }
     public static void OpenSave(PlayerStats player, Action saved) => Open(true, null, player, saved);
 
     static void Open(bool saving, string firstScene, PlayerStats player, Action saved)
@@ -66,6 +82,107 @@ public sealed class SaveSlotPanel : MonoBehaviour
         Button(window, "돌아가기", new Vector2(0,-292), new Vector2(280,60), Close);
         confirmation = Box(window, "Overwrite confirmation", new Vector2(920,520), Vector2.zero, new Color(.12f,.13f,.18f)).gameObject;
         confirmation.SetActive(false);
+    }
+
+    void BuildTitleRecords()
+    {
+        var root = (RectTransform)transform;
+        Place(root, Vector2.zero, Vector2.one);
+        font = Resources.Load<TMP_FontAsset>("Fonts/NeoDunggeunmoPro SDF");
+        TitleText(root, "기록 선택", .595f, .650f, 46);
+
+        Button first = null, active = null;
+        for (int i = 0; i < slots.Length; i++)
+        {
+            int slot = i + 1;
+            bool readable = SaveSystem.TryReadSlot(slot, out var data, out bool occupied);
+            float top = .572f - i * .115f;
+            var button = TitleButton($"기록 {slot}", top - .100f, top, () => Select(slot));
+            slots[i] = button;
+            button.interactable = readable;
+            string title = !readable ? "읽을 수 없는 기록" : occupied ? TitleSceneName(data) : "새 여정 시작";
+            slotTitles[i] = TitleText(button.transform, title, .46f, 1f, 43, readable ? Ivory : new Color(.6f, .57f, .54f));
+            string details = occupied && readable ? $"기록 {slot} · Lv. {data.level}" : $"기록 {slot}";
+            if (occupied && readable && slot == SaveSystem.ActiveSlot) details += " · 현재 기록";
+            TitleText(button.transform, details, 0f, .48f, 28, new Color(.63f, .59f, .54f));
+            var marker = TitleText(button.transform, "▶", .46f, 1f, 27, new Color(.79f, .31f, .25f));
+            var markerRect = (RectTransform)marker.transform;
+            markerRect.anchorMin = new Vector2(0f, .46f);
+            markerRect.anchorMax = new Vector2(0f, 1f);
+            markerRect.offsetMin = new Vector2(-39f, 0f);
+            markerRect.offsetMax = Vector2.zero;
+            marker.gameObject.SetActive(false);
+            slotMarkers[i] = marker;
+            if (!readable) continue;
+            first ??= button;
+            if (slot == SaveSystem.ActiveSlot) active = button;
+        }
+
+        message = TitleText(root, "", .10f, .167f, 26, new Color(.94f, .60f, .52f));
+        var back = TitleButton("돌아가기", .190f, .245f, Close);
+        TitleText(back.transform, "Esc 돌아가기", 0f, 1f, 32);
+        (active ?? first ?? back).Select();
+        UpdateTitleFocus();
+    }
+
+    Button TitleButton(string name, float bottom, float top, UnityEngine.Events.UnityAction action)
+    {
+        var image = Box(transform, name, Vector2.zero, Vector2.zero, Color.clear);
+        Place((RectTransform)image.transform, new Vector2(.080f, bottom), new Vector2(.39f, top));
+        var button = image.gameObject.AddComponent<Button>();
+        button.transition = Selectable.Transition.None;
+        button.onClick.AddListener(action);
+        var hover = image.gameObject.AddComponent<EventTrigger>();
+        var entry = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
+        entry.callback.AddListener(_ => { if (button.interactable) button.Select(); });
+        hover.triggers.Add(entry);
+        return button;
+    }
+
+    TMP_Text TitleText(Transform parent, string value, float bottom, float top, float size, Color? tint = null)
+    {
+        var text = Text(parent, value, Vector2.zero, Vector2.zero, size);
+        bool onCanvas = parent == transform;
+        Place((RectTransform)text.transform, new Vector2(onCanvas ? .080f : 0f, bottom),
+            new Vector2(onCanvas ? .39f : 1f, top));
+        text.color = tint ?? Ivory;
+        text.alignment = TextAlignmentOptions.MidlineLeft;
+        return text;
+    }
+
+    static void Place(RectTransform rect, Vector2 min, Vector2 max)
+    {
+        rect.anchorMin = min;
+        rect.anchorMax = max;
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+    }
+
+    void UpdateTitleFocus()
+    {
+        var selected = EventSystem.current?.currentSelectedGameObject;
+        for (int i = 0; i < slots.Length; i++)
+        {
+            bool focused = slots[i].gameObject == selected;
+            if (slotMarkers[i].gameObject.activeSelf != focused) slotMarkers[i].gameObject.SetActive(focused);
+            if (slots[i].interactable) slotTitles[i].color = focused ? new Color(1f, .95f, .83f) : Ivory;
+        }
+    }
+
+    static string TitleSceneName(PlayerSaveData data)
+    {
+        string scene = data.hasProgress ? data.sceneName : data.checkpointScene;
+        if (string.IsNullOrEmpty(scene)) return "진행 기록";
+        return GameFlow.ResolveSavedScene(scene, out _).ToLowerInvariant() switch
+        {
+            "cave" => "튜토리얼 동굴",
+            "stage1" or "mapstory1" => "첫 번째 섬",
+            "stage2" => "두 번째 섬",
+            "stage3" => "세 번째 섬",
+            "stage4" => "네 번째 섬",
+            "ashkingarena" => "재의 왕 전투터",
+            "finalboss" => "최종 전투터",
+            _ => "진행 기록",
+        };
     }
 
     static string SceneName(PlayerSaveData data)
@@ -119,8 +236,9 @@ public sealed class SaveSlotPanel : MonoBehaviour
 
     void Update()
     {
+        if (!saving) UpdateTitleFocus();
         if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
-        if (confirmation.activeSelf) confirmation.SetActive(false);
+        if (confirmation != null && confirmation.activeSelf) confirmation.SetActive(false);
         else Close();
     }
 
@@ -131,6 +249,7 @@ public sealed class SaveSlotPanel : MonoBehaviour
         LastClosedFrame = Time.frameCount;
         Time.timeScale = previousTimeScale;
         gameObject.SetActive(false);
+        closed?.Invoke();
         Destroy(gameObject);
     }
 

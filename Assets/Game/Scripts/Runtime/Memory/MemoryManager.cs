@@ -44,8 +44,6 @@ public class MemoryManager : MonoBehaviour
         initializing = true;
         try
         {
-            if (rag == null) rag = GetComponent<RAG>();
-            if (rag == null) rag = gameObject.AddComponent<RAG>();
             if (llm == null) llm = FindEmbeddingLLM();
             llm?.RefreshModelMetadata();
 
@@ -68,6 +66,10 @@ public class MemoryManager : MonoBehaviour
                 return;
             }
 
+            // 서버 실패 전에 RAG를 만들면 자동 생성된 Embedder가 별도 초기화를
+            // 시작하여, 기억 비활성 처리 뒤에도 초기화 예외를 발생시킨다.
+            if (rag == null) rag = GetComponent<RAG>();
+            if (rag == null) rag = gameObject.AddComponent<RAG>();
             rag.Init(searchMethod, ChunkingMethods.NoChunking, llm);
             resolvedSavePath = MemoryPaths.Resolve(saveFileName);
             await rag.Load(resolvedSavePath);   // 파일 없으면 false, 무시

@@ -87,15 +87,16 @@ public static class PrologueVerification
             {
                 var picture = player.GetComponentInChildren<RawImage>().texture;
                 var voice = player.GetComponent<AudioSource>();
-                if (path == 1 && voice.isPlaying)
+                if (voice != null && voice.isPlaying) throw new Exception("Prologue dubbing must be disabled.");
+                if (path == 1)
                 {
                     player.transform.Find("Skip prologue").GetComponent<Button>().onClick.Invoke();
                     return;
                 }
-                if (path != 0 || !voice.isPlaying || !seen.Add(picture)) return;
+                if (path != 0 || !seen.Add(picture)) return;
                 var shot = Resources.Load<PrologueSequence>("Cinematics/Prologue").shots[nextIndex++];
                 var caption = player.transform.Find("Narration band/Narration").GetComponent<TMP_Text>();
-                if (picture != shot.image || voice.clip != shot.narration || caption.text != shot.caption ||
+                if (picture != shot.image || caption.text != shot.caption ||
                     string.IsNullOrWhiteSpace(caption.text)) throw new Exception("Incorrect media on shot " + nextIndex);
                 if (nextIndex == 4) ScreenCapture.CaptureScreenshot(Path.GetFullPath(Output + "/playmode.png"));
                 // Exercise manual advancement once; let the other recordings advance naturally.
@@ -105,7 +106,7 @@ public static class PrologueVerification
             {
                 if (player || nextIndex != 8 || SaveSystem.LoadPlayer() == null)
                     throw new Exception("Invalid tutorial arrival on path " + path);
-                if (++path == 3) { Finish(true,"PASS: eight images, captions and playing recordings; next, automatic ending, skip, saved-slot continue and Cave arrival."); return; }
+                if (++path == 3) { Finish(true,"PASS: eight images and captions without dubbing; next, automatic ending, skip, saved-slot continue and Cave arrival."); return; }
                 returning = true;
                 selected = false;
                 GameFlow.Instance.ReturnToTitle();

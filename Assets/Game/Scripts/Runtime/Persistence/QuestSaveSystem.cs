@@ -101,6 +101,7 @@ public static class QuestSaveSystem
                 for (int i = 0; i < Mathf.Min(e.progress.Length, r.Progress.Length); i++)
                     r.Progress[i] = Mathf.Clamp(e.progress[i], 0, r.Data.objectives[i].requiredCount);
             }
+            OpeningStoryRules.RestoreLegacyOpening(manager, data);
             return true;
         }
         catch (Exception e)

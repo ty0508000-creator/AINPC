@@ -8,13 +8,12 @@ using UnityEngine.UI;
 public sealed class ProloguePlayer : MonoBehaviour
 {
     const float FadeSeconds = .32f;
-    const float VoiceLead = .4f;
+    const float ReadingLead = .4f;
     const float EndHold = .65f;
     RawImage artwork;
     AspectRatioFitter framing;
     TMP_Text caption;
     Image curtain;
-    AudioSource voice;
     bool nextRequested, skipRequested;
     int shownFrame;
 
@@ -37,7 +36,6 @@ public sealed class ProloguePlayer : MonoBehaviour
             if (player.skipRequested) break;
         }
         player.curtain.color = Color.black;
-        player.voice.Stop();
     }
 
     void Build()
@@ -49,9 +47,6 @@ public sealed class ProloguePlayer : MonoBehaviour
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920, 1080);
         scaler.matchWidthOrHeight = .5f;
-        voice = gameObject.AddComponent<AudioSource>();
-        voice.playOnAwake = false;
-        voice.spatialBlend = 0;
 
         var background = Graphic<Image>("Screen", transform, Vector2.zero, Vector2.one);
         background.color = Color.black;
@@ -96,25 +91,18 @@ public sealed class ProloguePlayer : MonoBehaviour
         caption.text = shot.caption;
         nextRequested = false;
         shownFrame = Time.frameCount;
-        voice.clip = shot.narration;
-        float duration = VoiceLead + (voice.clip ? voice.clip.length : Mathf.Max(4, shot.caption.Length / 6f)) + EndHold;
+        // 자막을 읽을 시간을 기준으로 전환한다. 기존 더빙 에셋은 재생하지 않는다.
+        float duration = ReadingLead + Mathf.Max(4f, (shot.caption ?? "").Length / 6f) + EndHold;
         float elapsed = 0;
-        bool voiceStarted = false;
         float darkness = 1;
         while (elapsed < duration && !nextRequested && !skipRequested)
         {
             darkness = 1 - Mathf.Clamp01(elapsed / FadeSeconds);
             curtain.color = new Color(0,0,0,darkness);
             artwork.rectTransform.localScale = Vector3.one * Mathf.Lerp(1f, 1.025f, elapsed / duration);
-            if (!voiceStarted && elapsed >= VoiceLead && voice.clip)
-            {
-                voice.Play();
-                voiceStarted = true;
-            }
             yield return null;
             elapsed += Time.unscaledDeltaTime;
         }
-        voice.Stop();
         while (darkness < 1)
         {
             darkness = Mathf.MoveTowards(darkness, 1, Time.unscaledDeltaTime / FadeSeconds);

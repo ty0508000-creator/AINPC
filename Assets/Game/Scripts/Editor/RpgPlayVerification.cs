@@ -53,6 +53,14 @@ public static class RpgPlayVerification
             attack = player.AddComponent<Player_Attack>();
             Set(attack, "enemyLayer", (LayerMask)(1 << 8));
             stats = player.AddComponent<PlayerStats>(); skills = player.GetComponent<RpgSkillController>();
+            // Combat-formula fixture: an equipped zero-stat training weapon, not an unarmed tutorial player.
+            var trainingWeapon = ScriptableObject.CreateInstance<ItemDefinition>();
+            trainingWeapon.itemId = "verification_training_sword"; trainingWeapon.maxStack = 1;
+            trainingWeapon.category = ItemCategory.Weapon;
+            trainingWeapon.hideFlags = HideFlags.HideAndDontSave;
+            ItemDatabase.Instance.items.Add(trainingWeapon);
+            var inventory = player.GetComponent<PlayerInventory>();
+            inventory.TryAdd(trainingWeapon); inventory.Equip(inventory.Items[0].slotIndex);
             Set(player.GetComponent<RpgUI>(), "koreanFont", Resources.Load<TMPro.TMP_FontAsset>("Fonts/NeoDunggeunmoPro SDF"));
             player.GetComponent<RpgUI>().BakeSceneUI();
             due = Time.time + 0.75;
@@ -105,6 +113,17 @@ public static class RpgPlayVerification
             lifecycleMood.ReleaseControlForRecovery();
             lifecycleAI.enabled = true;
             Check(stats.LearnSkill(0) && stats.LearnSkill(3) && stats.LearnSkill(6), "learn active skills");
+            var weaponInventory = stats.GetComponent<PlayerInventory>();
+            Check(weaponInventory.Unequip(ItemCategory.Weapon) && !attack.HasWeapon, "unequipping weapon locks attacks");
+            float unarmedMana = stats.Mana;
+            Check(!skills.TryCast(0) && !skills.TryCast(RpgSkillCatalog.Ultimate) &&
+                stats.Mana == unarmedMana && skills.Remaining(0) == 0 && skills.UltimateRemaining == 0,
+                "unarmed offensive skills consume no mana or cooldown and create no ultimate");
+            float unarmedAttackTime = (float)typeof(Player_Attack).GetField("lastAttackTime", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(attack);
+            attack.ForceAttack(Vector2.right); attack.ForceDash(Vector2.right, 2);
+            Check(!attack.IsInvincible && (float)typeof(Player_Attack).GetField("lastAttackTime", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(attack) == unarmedAttackTime,
+                "unarmed AI attack and dash APIs are blocked");
+            Check(weaponInventory.Equip(weaponInventory.Items[0].slotIndex) && attack.HasWeapon, "re-equipping unlocks attacks");
             stats.TakeDamage(40);
             float protectedHp=stats.HP;
             stats.TakeDamage(40,Vector2.left,"검증 연속타");

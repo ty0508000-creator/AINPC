@@ -7,6 +7,7 @@ using UnityEngine;
 [RequireComponent(typeof(Collider2D))]
 public class ScenePortal : MonoBehaviour
 {
+    public string DestinationScene => targetScene;
     [Tooltip("넘어갈 씬 이름. Build Settings 에 들어 있어야 한다")]
     [SerializeField] private string targetScene;
     [SerializeField] private string requiredQuestId;

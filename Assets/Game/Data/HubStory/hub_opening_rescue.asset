@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3db1c08f823ba104da20d85a88ac6e67, type: 3}
+  m_Name: hub_opening_rescue
+  m_EditorClassIdentifier: Assembly-CSharp::QuestData
+  questId: hub_opening_rescue
+  title: "\uB3D9\uAD74 \uBC16\uC758 \uBAA9\uC18C\uB9AC"
+  summary: "\xB7 \uB3C4\uC6C0\uC744 \uCCAD\uD558\uB294 \uBAA9\uC18C\uB9AC\uB97C \uB530\uB77C
+    \uC0B0\uAE38\uB85C \uAC00\uAE30\n\xB7 \uC18C\uC724\uC744 \uC704\uD611\uD558\uB294
+    \uC694\uBB3C \uCC98\uCE58\n\xB7 \uC18C\uC724\uC758 \uC548\uC804 \uD655\uC778\uD558\uAE30
+    \xB7 E"
+  isleIndex: 1
+  isMainQuest: 1
+  isInnerVoiceDemand: 0
+  prerequisiteQuestIds: []
+  autoStart: 1
+  objectives:
+  - description: "\uB3C4\uC6C0\uC744 \uCCAD\uD558\uB294 \uBAA9\uC18C\uB9AC\uB97C
+      \uB530\uB77C \uC0B0\uAE38\uB85C \uAC00\uAE30"
+    type: 3
+    targetId: hub_mountain_rescue
+    requiredCount: 1
+    hidden: 0
+  - description: "\uC18C\uC724\uC744 \uC704\uD611\uD558\uB294 \uC694\uBB3C \uCC98\uCE58"
+    type: 0
+    targetId: hub_mountain_enemy
+    requiredCount: 3
+    hidden: 0
+  - description: "\uC5B4\uB460\uC5D0\uAC8C\uC11C \uBAB8\uC758 \uC870\uC791\uAD8C\uC744
+      \uB418\uCC3E\uAE30"
+    type: 3
+    targetId: tutorial.first_combat_takeover
+    requiredCount: 1
+    hidden: 1
+  - description: "\uC18C\uC724\uC758 \uC548\uC804 \uD655\uC778\uD558\uAE30 \xB7 E"
+    type: 1
+    targetId: hub_soyun
+    requiredCount: 1
+    hidden: 0
+  onComplete:
+    moodDelta: 0
+    emotion:
+      anger: 0
+      fear: 0
+      trust: 0
+      calm: 0
+      sorrow: 0
+    expReward: 0
+    memoryLine: "\uC0B0\uAE38\uC758 \uC694\uBB3C\uB4E4\uC744 \uBB3C\uB9AC\uCE58\uACE0
+      \uB3C4\uC6C0\uC744 \uCCAD\uD558\uB358 \uC18C\uC724\uC744 \uAD6C\uD588\uB2E4."
+    triggerInnerVoice: 0
+    innerVoiceContext:
+    unlockQuestIds: []
+  canFail: 0
+  timeLimit: 0
+  onFail:
+    moodDelta: 0
+    emotion:
+      anger: 0
+      fear: 0
+      trust: 0
+      calm: 0
+      sorrow: 0
+    expReward: 0
+    memoryLine:
+    triggerInnerVoice: 0
+    innerVoiceContext:
+    unlockQuestIds: []
+  startLine:
+  completeLine: "\uC0B0\uAE38\uC758 \uC694\uBB3C\uB4E4\uC744 \uBB3C\uB9AC\uCE58\uACE0
+    \uB3C4\uC6C0\uC744 \uCCAD\uD558\uB358 \uC18C\uC724\uC744 \uAD6C\uD588\uB2E4."
+  failLine:

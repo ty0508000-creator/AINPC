@@ -94,6 +94,8 @@ public class QuestManager : MonoBehaviour
 
         IsSaveReady = QuestSaveSystem.Load(this);
         if (!IsSaveReady) return;
+        // 자동 시작 저장 전에 기존 선택을 읽어야 과거 슬롯의 구조/외면 기록이 비지 않는다.
+        StoryChoiceManager.Instance?.EnsureLoaded();
         foreach (var r in table.Values)
             if (r.State == QuestState.Active && r.Data.canFail && r.Data.timeLimit > 0f)
                 StartCoroutine(TimeLimitWatch(r));

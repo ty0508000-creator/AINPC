@@ -17,6 +17,10 @@ public class LLMServices : MonoBehaviour
     public static bool GrammarOn => Instance != null && Instance.grammarOn;
 
     /// <summary>공용 LLMAgent 의 JSON grammar 를 켜고 끈다. 비교 실험에서 조건을 바꿀 때도 쓴다.</summary>
+    public static bool CanChat(LLMUnity.LLMAgent agent) =>
+        agent != null && agent.isActiveAndEnabled &&
+        (agent.remote || (agent.llm != null && agent.llm.started && !agent.llm.failed));
+
     public static void SetGrammar(bool on)
     {
         if (Instance == null) return;
@@ -54,7 +58,22 @@ public class LLMServices : MonoBehaviour
         // 원본: LLMUnitySetup.InitializeOnLoadCommon (PC 전용 프로젝트라 모바일 분기는 없다)
         UndreamAI.LlamaLib.LlamaLib.baseLibraryPath = System.IO.Path.Combine(
             LLMUnity.LLMUnitySetup.libraryPath, UndreamAI.LlamaLib.LlamaLib.GetPlatform(), "native");
-        Instantiate(prefab).name = prefab.name;
+        // Awake starts native services immediately. Configure the clone while inactive.
+        var staging = new GameObject("LLM service setup");
+        staging.SetActive(false);
+        var services = Instantiate(prefab, staging.transform);
+        services.name = prefab.name;
+        foreach (var server in services.GetComponentsInChildren<LLMUnity.LLM>(true))
+        {
+            if (System.IO.File.Exists(LLMUnity.LLM.GetLLMManagerAssetRuntime(server.model))) continue;
+            server.gameObject.SetActive(false);
+            Debug.LogWarning($"[LLMServices] {server.name} 비활성화 · 모델 파일 없음 ({server.model})");
+        }
+        foreach (var agent in services.GetComponentsInChildren<LLMUnity.LLMAgent>(true))
+            if (!agent.remote && (agent.llm == null || !agent.llm.gameObject.activeSelf))
+                agent.gameObject.SetActive(false);
+        services.transform.SetParent(null);
+        Destroy(staging);
     }
 
     void Awake()

@@ -20,8 +20,8 @@ public static class AshKingStoryVerification
     static void Enter(string target){var portal=UnityEngine.Object.FindObjectsByType<ScenePortal>(FindObjectsSortMode.None).Single(p=>(string)typeof(ScenePortal).GetField("targetScene",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(p)==target);Move(portal.transform.position);due=EditorApplication.timeSinceStartup+2;}
     static void Prepare()
     {
-        var q=QuestManager.Instance;q.ReportReach("hub_village");q.ReportTalk(HubStoryIds.Elder);
-        for(int n=1;n<=4;n++){q.StartQuest(HubStoryIds.Hunt(n));q.ReportReach(HubStoryIds.Area(n));if(n!=2)for(int i=0;i<(n==4?5:3);i++)q.ReportKill(HubStoryIds.Monster(n));if(n==2)foreach(string id in new[]{"hub_fragment_a","hub_fragment_b","hub_fragment_c"})q.ReportCollect(id);if(n==3)StoryChoiceManager.Instance.Choose(new StoryChoiceOption{choiceId=HubStoryIds.Rescue,moodDelta=8,memoryLine="보스 검증의 주민 구조"});if(n==4)q.ReportReach("hub_enemy_camp");q.ReportTalk(n==1||n==4?HubStoryIds.Elder:HubStoryIds.Hayeon);}
+        var q=QuestManager.Instance;OpeningStoryVerification.CompleteOpeningForFixture(q);q.ReportReach("hub_village");q.ReportTalk(HubStoryIds.Elder);
+        for(int n=1;n<=4;n++){q.StartQuest(HubStoryIds.Hunt(n));q.ReportReach(HubStoryIds.Area(n));if(n!=2)for(int i=0;i<(n==4?5:3);i++)q.ReportKill(HubStoryIds.Monster(n));if(n==2)foreach(string id in new[]{"hub_fragment_a","hub_fragment_b","hub_fragment_c"})q.ReportCollect(id);if(n==3)StoryChoiceManager.Instance.Choose(new StoryChoiceOption{choiceId=HubStoryIds.ResidentRescue,moodDelta=8,memoryLine="보스 검증의 주민 구조"});if(n==4)q.ReportReach("hub_enemy_camp");q.ReportTalk(n==1||n==4?HubStoryIds.Elder:HubStoryIds.Hayeon);}
     }
     static void Capture(AshKingBoss boss)
     {
@@ -55,7 +55,10 @@ public static class AshKingStoryVerification
         case 3:
             Check(SceneManager.GetActiveScene().name==HubStoryIds.BossScene,"physical portal enters boss map");player=UnityEngine.Object.FindFirstObjectByType<PlayerStats>();var arena=UnityEngine.Object.FindFirstObjectByType<AshKingArena>();Check(arena!=null&&arena.Boss!=null,"boss encounter exists");Check(Vector2.Distance(player.transform.position,new Vector2(0,-15))<1,"arrival outside combat gate");Check(Vector2.Distance(player.CheckpointPosition,new Vector2(0,-15))<1,"boss retry checkpoint");Check(arena.Boss.Phase==AshKingBoss.CombatPhase.Waiting,"boss waits for combat entry");Check(!q.IsCompleted(HubStoryIds.Boss),"arrival does not complete boss quest");Move(new Vector2(0,-7));due=EditorApplication.timeSinceStartup+.5;break;
         case 4:
-            arena=UnityEngine.Object.FindFirstObjectByType<AshKingArena>();original=arena.Boss;Check(original.Fighting,"crossing arena threshold starts fight");Capture(original);original.TakeDamage(Mathf.CeilToInt(original.MaxHealth*.51f));Check(original.Enraged,"actual fight enters second phase");player.TakeDamage(100000);Check(!player.IsAlive,"player can die in boss fight");Check(!original.gameObject.activeSelf,"death disables current fight");Check(player.Respawn(),"boss retry succeeds");due=EditorApplication.timeSinceStartup+.5;break;
+            arena=UnityEngine.Object.FindFirstObjectByType<AshKingArena>();original=arena.Boss;Check(original.Fighting,"crossing arena threshold starts fight");Capture(original);original.TakeDamage(Mathf.CeilToInt(original.MaxHealth*.51f));Check(original.Enraged,"actual fight enters second phase");player.TakeDamage(100000);Check(!player.IsAlive,"player can die in boss fight");Check(!original.gameObject.activeSelf,"death disables current fight");
+            var activeMonsters = (System.Collections.Generic.HashSet<MonsterBase>)typeof(MonsterBase)
+                .GetField("activeMonsters", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
+            Check(!activeMonsters.Contains(original),"disabled boss leaves monster registry");Check(player.Respawn(),"boss retry succeeds");due=EditorApplication.timeSinceStartup+.5;break;
         case 5:
             arena=UnityEngine.Object.FindFirstObjectByType<AshKingArena>();Check(arena.Boss!=null&&arena.Boss!=original,"retry creates fresh boss");Check(arena.Boss.Health==arena.Boss.MaxHealth&&!arena.Boss.Enraged,"retry restores full first-phase boss");Check(arena.Boss.Phase==AshKingBoss.CombatPhase.Waiting,"retry requires reentering arena");Check(!q.IsCompleted(HubStoryIds.Boss),"player death preserves active boss quest");Move(new Vector2(0,-7));due=EditorApplication.timeSinceStartup+.4;break;
         case 6:

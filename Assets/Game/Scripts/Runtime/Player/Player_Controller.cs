@@ -12,9 +12,26 @@ public class Player_Controller : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private Rigidbody2D rb;
     private Vector2 moveInput;
+    private InputAction moveAction;
+    private bool ownsMoveAction;
     private Player_Attack playerAttack;
     private ControlManager controlManager;
     private PlayerStats stats;
+
+    void OnEnable()
+    {
+        moveAction = InputSystem.actions?.FindAction("Player/Move");
+        ownsMoveAction = moveAction != null && !moveAction.enabled;
+        if (ownsMoveAction) moveAction.Enable();
+    }
+
+    void OnDisable()
+    {
+        if (ownsMoveAction) moveAction?.Disable();
+        ownsMoveAction = false;
+        moveAction = null;
+        moveInput = Vector2.zero;
+    }
 
     void Start()
     {
@@ -45,7 +62,7 @@ public class Player_Controller : MonoBehaviour
         }
         else
         {
-            moveInput = InputSystem.actions.FindAction("Move").ReadValue<Vector2>();
+            moveInput = moveAction?.ReadValue<Vector2>() ?? Vector2.zero;
             if (moveInput != Vector2.zero)
                 LastMoveDir = moveInput.normalized;
         }

@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class MonsterSpawnArea : MonoBehaviour
 {
+    public MonsterData Data => monsterData;
     [SerializeField] private MonsterBase monsterPrefab;
     [SerializeField] private MonsterData monsterData;
     [SerializeField, Min(0.1f)] private float spawnInterval = 10f;
@@ -55,6 +56,14 @@ public class MonsterSpawnArea : MonoBehaviour
     public void SpawnEmptyPoints()
     {
         SpawnNearbyPoints(false);
+    }
+
+    public MonsterBase SpawnReinforcement(Vector2 position)
+    {
+        if (!isActiveAndEnabled || monsterPrefab == null || monsterData == null) return null;
+        var monster = Instantiate(monsterPrefab, position, Quaternion.identity);
+        monster.Initialize(monsterData, null);
+        return monster;
     }
 
     private void SpawnNearbyPoints(bool onlyUnactivated)

@@ -13,6 +13,7 @@ public class RpgSkillController : MonoBehaviour
     ControlManager control;
     readonly float[] readyAt = new float[RpgSkillCatalog.All.Length];
     FlyingSwordUltimate ultimate;
+    SkillVfxAnchor visualAnchor;
     public float UltimateRemaining => ultimate != null ? ultimate.Remaining : 0f;
     float guardUntil;
     int recoveryFrame = -1;
@@ -74,6 +75,7 @@ public class RpgSkillController : MonoBehaviour
     void Start()
     {
         stats = GetComponent<PlayerStats>(); attack = GetComponent<Player_Attack>(); control = GetComponent<ControlManager>();
+        visualAnchor = SkillVfxAnchor.Get(transform);
     }
 
     void OnEnable()
@@ -97,6 +99,8 @@ public class RpgSkillController : MonoBehaviour
         if (stats == null || id < 0 || id >= RpgSkillCatalog.All.Length || !RpgSkillCatalog.All[id].Active) return false;
         if (RpgUI.IsOpen || InventoryWindow.IsOpen || DialogueManager.IsDialogueOpen || PauseMenuUI.IsOpen || Time.timeScale == 0f || stats.HP <= 0f) return false;
         if (control != null && !control.IsPlayerControlled) return Fail("지금은 몸을 제어할 수 없습니다.");
+        if ((id == 0 || id == RpgSkillCatalog.Ultimate) && attack != null && !attack.HasWeapon)
+            return Fail("먼저 무기를 주워 장착하세요. [Ctrl] 줍기 · [I] 아이템");
         if (stats.SkillRanks[id] == 0) return Fail("무공창 [K]에서 먼저 습득하세요.");
         if (Remaining(id) > 0f) return Fail("아직 재사용 대기 중입니다.");
         if (id == 0 && (attack == null || attack.IsInvincible)) return Fail("지금은 검술을 사용할 수 없습니다.");
@@ -195,7 +199,9 @@ public class RpgSkillController : MonoBehaviour
         }
         var effect = new GameObject("Skill effect " + name);
         effect.transform.SetParent(transform, true);
-        effect.transform.position = center;
+        if (visualAnchor == null) visualAnchor = SkillVfxAnchor.Get(transform);
+        Vector3 visualCenter = followPlayer ? visualAnchor.Feet : center + visualAnchor.BodyCenter - transform.position;
+        effect.transform.position = visualCenter;
         float scale = width / frames[0].bounds.size.x;
         effect.transform.localScale = new Vector3(scale / Mathf.Max(0.001f, Mathf.Abs(transform.lossyScale.x)),
             scale / Mathf.Max(0.001f, Mathf.Abs(transform.lossyScale.y)), 1f);
@@ -205,20 +211,24 @@ public class RpgSkillController : MonoBehaviour
         var renderer = effect.AddComponent<SpriteRenderer>();
         renderer.sprite = frames[0];
         var ownerSprite = GetComponent<SpriteRenderer>();
+        MartialSkillVfx.Attach(effect, name, ownerSprite, width, duration);
         try
         {
             float elapsed = 0f;
             while (elapsed < duration)
             {
                 if (effect == null) yield break;
-                if (!followPlayer) effect.transform.position = center;
+                effect.transform.position = followPlayer ? visualAnchor.Feet : visualCenter;
                 float progress = Mathf.Clamp01(elapsed / duration);
                 int frame = name == "MoonSlash" ? Mathf.Min(frames.Length - 1, (int)(progress * frames.Length)) :
                     (int)(elapsed / (name == "GuardAura" ? 0.06f : 0.08f)) % frames.Length;
                 renderer.sprite = frames[frame];
                 float fadeIn = Mathf.Clamp01(elapsed / 0.06f);
                 float fadeOut = Mathf.Clamp01((duration - elapsed) / (name == "GuardAura" ? 0.35f : 0.12f));
-                renderer.color = new Color(1f, 1f, 1f, (name == "GuardAura" ? 0.8f : 1f) * fadeIn * fadeOut);
+                Color tint = name == "GuardAura" ? new Color(1f, .88f, .58f) :
+                    name == "RecoveryAura" ? new Color(.65f, 1f, .83f) : new Color(.84f, .95f, 1f);
+                tint.a = (name == "GuardAura" ? .62f : .9f) * fadeIn * fadeOut;
+                renderer.color = tint;
                 renderer.sortingLayerID = ownerSprite != null ? ownerSprite.sortingLayerID : 0;
                 renderer.sortingOrder = ownerSprite != null ? ownerSprite.sortingOrder + 1 : 40;
                 elapsed += Time.deltaTime;

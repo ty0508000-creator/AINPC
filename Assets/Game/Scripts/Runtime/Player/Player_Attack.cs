@@ -5,12 +5,14 @@ using UnityEngine.InputSystem;
 
 public class Player_Attack : MonoBehaviour
 {
+    // A bare test actor has no inventory; real players must equip a weapon.
+    public bool HasWeapon => GetComponent<PlayerInventory>() is not PlayerInventory inventory ||
+        inventory.GetEquipped(ItemCategory.Weapon) != null;
     [Header("Normal Attack (LMB)")]
     [SerializeField] private int attackDamage = 6;   // 낡은 검(+4)을 끼면 장비 도입 전과 같은 10
     [SerializeField] private float attackRange = 1f;
     [SerializeField] private float attackWidth = 1f;
     [SerializeField] private float attackCooldown = 0.8f;
-    [SerializeField] private float attackBoxDuration = 0.15f;
     [SerializeField] private LayerMask enemyLayer;
 
     [Header("Dash Attack (RMB)")]
@@ -38,11 +40,18 @@ public class Player_Attack : MonoBehaviour
     public float DashInterval => dashCooldown / SpeedMultiplier;
 
     // 치명타·보스 피해·흡혈은 PlayerStats.DealDamage 가 처리한다.
-    void Hit(IDamageable target, int damage)
+    internal event System.Action<int, float> DamageBatchResolved;
+    internal bool ResolvingDamageBatch { get; private set; }
+
+    float Hit(IDamageable target, int damage)
     {
+        if (!HasWeapon) return 0f;
+        var monster = target as MonsterBase;
+        float hpBefore = monster != null ? monster.CurrentHP : 0f;
         var stats = GetComponent<PlayerStats>();
         if (stats != null) stats.DealDamage(target, damage, damage>AttackPower?1.8f:1f);
         else target.TakeDamage(damage);
+        return monster != null ? Mathf.Max(0f, hpBefore - monster.CurrentHP) : 0f;
     }
 
     private Player_Controller playerController;
@@ -57,11 +66,9 @@ public class Player_Attack : MonoBehaviour
     private float chargeTime = 0f;
     private Vector2 dashDir = Vector2.right;
 
-    private GameObject chargeIndicator;
-    private GameObject attackIndicator;
-
     void Start()
     {
+        if (GetComponent<QuestNavigationHUD>() == null) gameObject.AddComponent<QuestNavigationHUD>();
         playerController = GetComponent<Player_Controller>();
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
@@ -69,9 +76,6 @@ public class Player_Attack : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
         if (audioSource == null) audioSource = gameObject.AddComponent<AudioSource>();
         audioSource.playOnAwake = false;
-
-        CreateChargeIndicator();
-        CreateAttackIndicator();
     }
 
     void PlayClip(AudioClip clip)
@@ -81,40 +85,9 @@ public class Player_Attack : MonoBehaviour
         audioSource.PlayOneShot(clip);
     }
 
-    void CreateAttackIndicator()
-    {
-        attackIndicator = new GameObject("AttackIndicator");
-
-        Texture2D tex = new Texture2D(1, 1);
-        tex.SetPixel(0, 0, Color.white);
-        tex.Apply();
-
-        var sr = attackIndicator.AddComponent<SpriteRenderer>();
-        sr.sprite = Sprite.Create(tex, new Rect(0, 0, 1, 1), new Vector2(0.5f, 0.5f), 1f);
-        sr.color = new Color(1f, 0f, 0f, 0.5f);
-        sr.sortingOrder = YSortRenderer.WorldOverlayOrder;
-
-        attackIndicator.SetActive(false);
-    }
-
-    void CreateChargeIndicator()
-    {
-        chargeIndicator = new GameObject("ChargeIndicator");
-
-        Texture2D tex = new Texture2D(1, 1);
-        tex.SetPixel(0, 0, Color.white);
-        tex.Apply();
-
-        var sr = chargeIndicator.AddComponent<SpriteRenderer>();
-        sr.sprite = Sprite.Create(tex, new Rect(0, 0, 1, 1), new Vector2(0.5f, 0.5f), 1f);
-        sr.color = new Color(1f, 1f, 1f, 0.3f);
-        sr.sortingOrder = YSortRenderer.WorldOverlayOrder;
-
-        chargeIndicator.SetActive(false);
-    }
-
     void Update()
     {
+        if (!HasWeapon) { CancelCharge(); return; }
         if (DialogueManager.IsDialogueOpen || PauseMenuUI.IsOpen || RpgUI.IsOpen || InventoryWindow.IsOpen || Time.timeScale == 0f ||
             (GetComponent<PlayerStats>() != null && GetComponent<PlayerStats>().HP <= 0f) ||
             Mouse.current == null || (GetComponent<ControlManager>() != null && !GetComponent<ControlManager>().IsPlayerControlled) ||
@@ -130,13 +103,11 @@ public class Player_Attack : MonoBehaviour
             NormalAttack();
 
         HandleDashCharge();
-
-        if (isCharging)
-            UpdateChargeIndicator();
     }
 
     void NormalAttack()
     {
+        if (!HasWeapon) return;
         lastAttackTime = Time.time;
         TrySetTrigger("Attack");
 
@@ -149,7 +120,6 @@ public class Player_Attack : MonoBehaviour
         Vector2 center = rb.position + dir * attackRange;
         Vector2 boxSize = new Vector2(attackWidth * 1.5f, attackWidth * 2f);
 
-        StartCoroutine(ShowAttackBox(center, boxSize, angle));
         if (swingSfx != null) PlayClip(swingSfx); else GameAudio.Play("swing");
 
         Collider2D[] hits = Physics2D.OverlapBoxAll(center, boxSize, angle, enemyLayer);
@@ -165,16 +135,6 @@ public class Player_Attack : MonoBehaviour
             }
         }
         if (hitAny) { if (hitSfx != null) PlayClip(hitSfx); else GameAudio.Play("hit"); }
-    }
-
-    IEnumerator ShowAttackBox(Vector2 center, Vector2 size, float angle)
-    {
-        attackIndicator.transform.position = center;
-        attackIndicator.transform.rotation = Quaternion.Euler(0f, 0f, angle);
-        attackIndicator.transform.localScale = new Vector3(size.x, size.y, 1f);
-        attackIndicator.SetActive(true);
-        yield return new WaitForSeconds(attackBoxDuration);
-        attackIndicator.SetActive(false);
     }
 
     Vector2 GetMouseDirection()
@@ -198,7 +158,6 @@ public class Player_Attack : MonoBehaviour
         else if (isCharging)
         {
             float ratio = Mathf.Clamp01(chargeTime / maxChargeTime);
-            chargeIndicator.SetActive(false);
             isCharging = false;
             chargeTime = 0f;
             lastDashTime = Time.time;
@@ -212,23 +171,11 @@ public class Player_Attack : MonoBehaviour
 
         isCharging = false;
         chargeTime = 0f;
-        if (chargeIndicator != null)
-            chargeIndicator.SetActive(false);
-    }
-
-    void UpdateChargeIndicator()
-    {
-        float ratio = Mathf.Clamp01(chargeTime / maxChargeTime);
-        float dist = Mathf.Lerp(minDashDistance, maxDashDistance, ratio);
-
-        chargeIndicator.transform.position = rb.position + dashDir * (dist * 0.5f);
-        chargeIndicator.transform.rotation = Quaternion.Euler(0f, 0f, Vector2.SignedAngle(Vector2.up, dashDir));
-        chargeIndicator.transform.localScale = new Vector3(attackWidth, dist, 1f);
-        chargeIndicator.SetActive(true);
     }
 
     IEnumerator DashCoroutine(float ratio, Vector2 dir)
     {
+        if (!HasWeapon) yield break;
         IsInvincible = true;
         TrySetTrigger("Dash");
         if (dashSfx != null) PlayClip(dashSfx); else GameAudio.Play("dash");
@@ -255,15 +202,22 @@ public class Player_Attack : MonoBehaviour
 
         HashSet<IDamageable> hitSet = new HashSet<IDamageable>();
         bool hitAny = false;
+        int confirmedHits = 0;
+        float damageDealt = 0f;
+        ResolvingDamageBatch = true;
         foreach (var hit in hits)
         {
             var damageable = hit.collider.GetComponentInParent<IDamageable>();
             if (damageable != null && hitSet.Add(damageable))
             {
-                Hit(damageable, damage);
+                float removed = Hit(damageable, damage);
+                if (removed > 0f) confirmedHits++;
+                damageDealt += removed;
                 hitAny = true;
             }
         }
+        ResolvingDamageBatch = false;
+        DamageBatchResolved?.Invoke(confirmedHits, damageDealt);
         if (hitAny) { if (hitSfx != null) PlayClip(hitSfx); else GameAudio.Play("hit"); }
 
         Vector2 destination = rb.position + dir * dashDistance;
@@ -290,6 +244,7 @@ public class Player_Attack : MonoBehaviour
     // AI가 직접 호출하는 대시 공격. desiredDistance(적까지 거리)로 충전량을 맞춘다.
     public void ForceDash(Vector2 direction, float desiredDistance)
     {
+        if (!HasWeapon) return;
         if (GetComponent<PlayerStats>() is PlayerStats stats && !stats.IsAlive) return;
         if (DialogueManager.IsDialogueOpen) return;
         if (IsInvincible || Time.time - lastDashTime < DashInterval) return;
@@ -302,6 +257,7 @@ public class Player_Attack : MonoBehaviour
     // AI가 직접 호출하는 공격 메서드
     public void ForceAttack(Vector2 direction)
     {
+        if (!HasWeapon) return;
         if (GetComponent<PlayerStats>() is PlayerStats stats && !stats.IsAlive) return;
         if (DialogueManager.IsDialogueOpen) return;
         if (Time.time - lastAttackTime < AttackInterval) return;
@@ -313,21 +269,27 @@ public class Player_Attack : MonoBehaviour
         Vector2 center = rb.position + dir * attackRange;
         Vector2 boxSize = new Vector2(attackWidth * 1.5f, attackWidth * 2f);
 
-        StartCoroutine(ShowAttackBox(center, boxSize, angle));
         if (swingSfx != null) PlayClip(swingSfx); else GameAudio.Play("swing");
 
         Collider2D[] hits = Physics2D.OverlapBoxAll(center, boxSize, angle, enemyLayer);
         var damaged = new HashSet<IDamageable>();
         bool hitAny = false;
+        int confirmedHits = 0;
+        float damageDealt = 0f;
+        ResolvingDamageBatch = true;
         foreach (var hit in hits)
         {
             var damageable = hit.GetComponentInParent<IDamageable>();
             if (damageable != null && damaged.Add(damageable))
             {
-                Hit(damageable, AttackPower);
+                float removed = Hit(damageable, AttackPower);
+                if (removed > 0f) confirmedHits++;
+                damageDealt += removed;
                 hitAny = true;
             }
         }
+        ResolvingDamageBatch = false;
+        DamageBatchResolved?.Invoke(confirmedHits, damageDealt);
         if (hitAny) { if (hitSfx != null) PlayClip(hitSfx); else GameAudio.Play("hit"); }
     }
 
@@ -350,25 +312,6 @@ public class Player_Attack : MonoBehaviour
         CancelCharge();
         IsInvincible = false;
         lastAttackTime = lastDashTime = -99f;
-        if (attackIndicator != null) attackIndicator.SetActive(false);
-        if (chargeIndicator != null) chargeIndicator.SetActive(false);
         if (rb != null) rb.linearVelocity = Vector2.zero;
-    }
-
-    void OnDestroy()
-    {
-        if (chargeIndicator != null)
-            Destroy(chargeIndicator);
-        if (attackIndicator != null)
-            Destroy(attackIndicator);
-    }
-
-    void OnDrawGizmosSelected()
-    {
-        if (playerController == null) return;
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireCube(
-            (Vector2)transform.position + playerController.LastMoveDir * attackRange,
-            new Vector3(attackWidth, attackWidth, 0f));
     }
 }

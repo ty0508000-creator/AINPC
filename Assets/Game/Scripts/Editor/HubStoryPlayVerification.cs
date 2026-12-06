@@ -39,6 +39,7 @@ public static class HubStoryPlayVerification
         try {
             var qm=QuestManager.Instance;if(qm==null||!qm.IsSaveReady)return;
             if(stage==0) {
+                OpeningStoryVerification.CompleteOpeningForFixture(qm); qm.ReportReach("hub_village");
                 Check(qm.IsCompleted(HubStoryIds.Arrival),"Main village auto arrival");
                 var elder=UnityEngine.Object.FindObjectsByType<HubStoryActor>(FindObjectsSortMode.None).Single(a=>a.actorId==HubStoryIds.Elder);
                 var ui=UnityEngine.Object.FindFirstObjectByType<StoryConversationUI>();Check(elder.Interact(),"live elder interaction");ui.Confirm();Check(qm.IsCompleted(HubStoryIds.Testimony),"live confirmation advances story");

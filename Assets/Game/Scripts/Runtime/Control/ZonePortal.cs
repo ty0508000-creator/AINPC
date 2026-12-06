@@ -8,6 +8,7 @@ using UnityEngine;
 [RequireComponent(typeof(Collider2D))]
 public class ZonePortal : MonoBehaviour
 {
+    public string DestinationSpawn => targetSpawn;
     [Tooltip("이 씬에서 내릴 입구 이름")]
     [SerializeField] private string targetSpawn = GameFlow.DefaultSpawn;
 
@@ -41,6 +42,7 @@ public class ZonePortal : MonoBehaviour
 
         // 씬 이동 포탈(ScenePortal)과 같은 조건: 살아 있고 대화·창이 닫혀 있어야 한다.
         var player = other.GetComponentInParent<PlayerStats>();
+        if (player.GetComponent<EmotionSystem>()?.IsIntroductoryTakeover == true) return;
         if (!player.IsAlive || DialogueManager.IsDialogueOpen || RpgUI.IsOpen || InventoryWindow.IsOpen || PauseMenuUI.IsOpen) return;
 
         if (!string.IsNullOrEmpty(requiredQuestId) && (QuestManager.Instance == null || !QuestManager.Instance.IsCompleted(requiredQuestId)))

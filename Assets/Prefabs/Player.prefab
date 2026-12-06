@@ -270,7 +270,6 @@ MonoBehaviour:
   attackRange: 1
   attackWidth: 1
   attackCooldown: 0.8
-  attackBoxDuration: 0.15
   enemyLayer:
     serializedVersion: 2
     m_Bits: 64

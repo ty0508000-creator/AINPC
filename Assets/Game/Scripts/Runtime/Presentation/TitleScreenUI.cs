@@ -49,8 +49,27 @@ public class TitleScreenUI : MonoBehaviour
 
     void StartGame()
     {
-        if (GameFlow.Instance.IsLoading) return;
-        SaveSlotPanel.OpenLoad(firstScene);
+        if (GameFlow.Instance.IsLoading || SaveSlotPanel.IsOpen) return;
+        bool showContinue = continueButton.gameObject.activeSelf;
+        bool showNoSave = noSaveText.gameObject.activeSelf;
+        SetTitleMenuVisible(false);
+        continueButton.gameObject.SetActive(false);
+        noSaveText.gameObject.SetActive(false);
+        SaveSlotPanel.OpenLoad(firstScene, (RectTransform)canvasRoot.transform, () =>
+        {
+            if (this == null || GameFlow.Instance.IsLoading) return;
+            SetTitleMenuVisible(true);
+            continueButton.gameObject.SetActive(showContinue);
+            noSaveText.gameObject.SetActive(showNoSave);
+            newGameButton.Select();
+        });
+    }
+
+    void SetTitleMenuVisible(bool visible)
+    {
+        newGameButton.gameObject.SetActive(visible);
+        quitButton.gameObject.SetActive(visible);
+        if (settingsButton != null) settingsButton.gameObject.SetActive(visible);
     }
 
 #if UNITY_EDITOR

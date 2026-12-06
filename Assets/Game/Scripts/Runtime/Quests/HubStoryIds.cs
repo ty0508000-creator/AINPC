@@ -1,6 +1,11 @@
 public static class HubStoryIds
 {
     public const string Arrival = "hub_arrival", Testimony = "hub_testimony";
+    public const string OpeningRescue = "hub_opening_rescue", OpeningEscort = "hub_opening_escort";
+    public const string MountainArea = "hub_mountain_rescue", MountainEnemy = "hub_mountain_enemy";
+    public const string MountainZone = "OpeningMountainPath", VillageGate = "hub_village_gate";
+    public const string Soyun = "hub_soyun", Resident = "hub_refugee";
+    public const string ResidentRescue = "hub_resident_rescued", ResidentLeft = "hub_resident_left";
     public static string Hunt(int number) => "hub_hunt_" + number;
     public static string Area(int number) => "hub_area_" + number;
     public static string Monster(int number) => "hub_enemy_" + number;

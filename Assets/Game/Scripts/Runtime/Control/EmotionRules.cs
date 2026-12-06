@@ -61,10 +61,11 @@ public static class EmotionRules
     public const float StartAnger = 30f, StartFear = 20f, StartTrust = 30f, StartCalm = 50f, StartSorrow = 40f;
 
     /// <summary>전투 밖에서 초당 기준값으로 되돌아가는 양.</summary>
-    public const float AngerDecay = 1f, FearDecay = 1f, CalmDecay = 0.5f;
+    public const float AngerDecay = .18f, FearDecay = 1f, CalmDecay = 0.5f;
 
     // ── 제어권 ──
-    public const float TakeoverPressure = 70f, ReleasePressure = 40f, RequestTrust = 50f;
+    public const float TakeoverPressure = 60f, ReleasePressure = 40f, RequestTrust = 50f;
+    public const float NaturalControlSeconds = 12f, ReturnCooldown = 20f, ReturnRelief = 15f;
     public const float RequestSeconds = 5f, RequestCooldown = 10f;
 
     /// <summary>분노와 두려움의 차이가 이보다 작으면 직전 스타일을 유지한다.</summary>
@@ -77,7 +78,7 @@ public static class EmotionRules
     public const int DirectDeltaLimit = 20;
 
     // ── 코드 이벤트 ──
-    public static readonly EmotionDelta CombatEntered = new(anger: 5f);
+    public static readonly EmotionDelta CombatEntered = new(anger: 9f);
     public static readonly EmotionDelta PlayerLowHp = new(fear: 15f);
     public static readonly EmotionDelta EscortHit = new(fear: 3f);
     /// <summary>하연 피격으로 오르는 두려움의 한도(적이 한 번 붙었다 떨어질 때까지). 없으면 호위 중엔 늘 몸을 빼앗긴다.</summary>

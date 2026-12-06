@@ -18,7 +18,8 @@ MonoBehaviour:
   isleIndex: 1
   isMainQuest: 1
   isInnerVoiceDemand: 0
-  prerequisiteQuestIds: []
+  prerequisiteQuestIds:
+  - hub_opening_escort
   autoStart: 1
   objectives:
   - description: "\uB9C8\uC744\uC5D0 \uB3C4\uCC29\uD558\uAE30"
@@ -28,22 +29,35 @@ MonoBehaviour:
     hidden: 0
   onComplete:
     moodDelta: 0
+    emotion:
+      anger: 0
+      fear: 0
+      trust: 0
+      calm: 0
+      sorrow: 0
     expReward: 0
     memoryLine: "\uC775\uC219\uD55C \uB9C8\uC744\uC5D0 \uB0AF\uC120 \uC7AC \uB0C4\uC0C8\uAC00
       \uB0A8\uC544 \uC788\uB2E4."
     triggerInnerVoice: 0
-    innerVoiceContext: 
+    innerVoiceContext:
     unlockQuestIds: []
   canFail: 0
   timeLimit: 0
   onFail:
     moodDelta: 0
+    emotion:
+      anger: 0
+      fear: 0
+      trust: 0
+      calm: 0
+      sorrow: 0
     expReward: 0
-    memoryLine: 
+    memoryLine:
     triggerInnerVoice: 0
-    innerVoiceContext: 
+    innerVoiceContext:
     unlockQuestIds: []
-  startLine: 
-  completeLine: "\uC775\uC219\uD55C \uB9C8\uC744\uC5D0 \uB0AF\uC120 \uC7AC \uB0C4\uC0C8\uAC00
-    \uB0A8\uC544 \uC788\uB2E4."
-  failLine: 
+  startLine:
+  completeLine: "\uC18C\uC724\uC744 \uD558\uC5F0\uC5D0\uAC8C \uB9E1\uAE30\uACE0 \uB9C8\uC744
+    \uC548\uC73C\uB85C \uB4E4\uC5B4\uC654\uB2E4. \uD604\uBB35\uC5D0\uAC8C \uC774\uACF3\uC758
+    \uC0AC\uC815\uC744 \uBB3C\uC5B4\uBCF4\uC790."
+  failLine:

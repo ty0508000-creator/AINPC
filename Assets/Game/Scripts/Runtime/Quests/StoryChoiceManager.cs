@@ -47,6 +47,7 @@ public class StoryChoiceManager : MonoBehaviour
 
     readonly Dictionary<string, StoryChoiceEntry> choices = new(StringComparer.Ordinal);
     GameObject panel;
+    bool loaded;
     public bool IsChoosing => panel != null;
 
     void Awake()
@@ -56,11 +57,16 @@ public class StoryChoiceManager : MonoBehaviour
     }
 
     void Start()
+        => EnsureLoaded();
+
+    public void EnsureLoaded()
     {
+        if (loaded) return;
         if (moodSystem == null) moodSystem = FindFirstObjectByType<EmotionSystem>();
         if (questManager == null) questManager = QuestManager.Instance;
         if (koreanFont == null) koreanFont = Resources.Load<TMP_FontAsset>("Fonts/NeoDunggeunmoPro SDF");
         Load();
+        loaded = true;
     }
 
     public bool HasChoice(string choiceId) => !string.IsNullOrWhiteSpace(choiceId) && choices.ContainsKey(choiceId);
@@ -123,7 +129,14 @@ public class StoryChoiceManager : MonoBehaviour
 
     public void Close()
     {
-        if (panel != null) Destroy(panel);
+        if (panel != null)
+        {
+#if UNITY_EDITOR
+            if (!Application.isPlaying) DestroyImmediate(panel);
+            else
+#endif
+                Destroy(panel);
+        }
         panel = null;
     }
 

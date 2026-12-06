@@ -87,8 +87,13 @@ public class AIController : MonoBehaviour
     private Color baseColor = Color.white;
 
     // 이번 강탈 한 번의 행동 기록 (비교 실험용)
-    private bool sessionActive;
+    private bool sessionActive, sessionLogPending;
+    private int sessionHits;
+    private float sessionDamage;
     private float sessionStart, sessionHpStart, sessionDistance;
+    private float progressAt;
+    private Vector2 progressPosition;
+    private int progressAttacks;
     private int sessionAttacks, sessionDashes, sessionRetreats;
     private Vector2 lastPosition;
 
@@ -105,6 +110,7 @@ public class AIController : MonoBehaviour
         if (spriteRenderer != null) baseColor = spriteRenderer.color;
 
         if (controlManager == null) return;
+        playerAttack.DamageBatchResolved += RecordDamageBatch;
         controlManager.OnAITakeover += StartAI;
         controlManager.OnPlayerRestored += StopAI;
         if (!controlManager.IsPlayerControlled) StartAI();
@@ -128,9 +134,12 @@ public class AIController : MonoBehaviour
         sessionActive = true;
         sessionStart = Time.time;
         sessionHpStart = playerStats != null ? playerStats.HP : 0f;
-        sessionDistance = 0f;
+        sessionDistance = sessionDamage = 0f;
+        sessionHits = 0;
         sessionAttacks = sessionDashes = sessionRetreats = 0;
-        lastPosition = rb.position;
+        lastPosition = progressPosition = rb.position;
+        progressAt = Time.time;
+        progressAttacks = 0;
         behaviorCoroutine = StartCoroutine(BehaviorLoop());
         recklessCoroutine = StartCoroutine(RecklessLoop());
     }
@@ -146,17 +155,42 @@ public class AIController : MonoBehaviour
         if (!sessionActive || rb == null) return;
         sessionDistance += Vector2.Distance(lastPosition, rb.position);
         lastPosition = rb.position;
+
+        if (sessionAttacks != progressAttacks || Vector2.Distance(rb.position, progressPosition) >= .35f)
+        {
+            progressAt = Time.time;
+            progressPosition = rb.position;
+            progressAttacks = sessionAttacks;
+        }
+
+        if (Time.time - progressAt >= 2.5f)
+            emotions?.ReturnIfUnableToFight();
     }
 
     /// <summary>강탈 한 번이 끝날 때 성향별 행동 지표를 CSV 한 줄로 남긴다.</summary>
     void WriteSessionLog()
     {
         if (!sessionActive) return;
-        sessionActive = false;
+        // A boss kill can return control before the final hit is measured.
+        if (playerAttack != null && playerAttack.ResolvingDamageBatch)
+        {
+            sessionLogPending = true;
+            return;
+        }
+
+        sessionActive = sessionLogPending = false;
         float duration = Time.time - sessionStart;
         float hpEnd = playerStats != null ? playerStats.HP : 0f;
-        Debug.Log($"[AI] 강탈 종료 style={Style} {duration:F1}s 이동={sessionDistance:F1} 공격={sessionAttacks} 대시={sessionDashes} 후퇴={sessionRetreats} HP {sessionHpStart:F0}→{hpEnd:F0}");
-        ResearchLog.AiSession(Style, emotions != null && emotions.LastTakeoverForced, duration, sessionDistance, sessionAttacks, sessionDashes, sessionRetreats, sessionHpStart, hpEnd);
+        Debug.Log($"[AI] 강탈 종료 style={Style} {duration:F1}s 이동={sessionDistance:F1} 공격={sessionAttacks} 명중={sessionHits} 피해={sessionDamage:0.###} 대시={sessionDashes} 후퇴={sessionRetreats} HP {sessionHpStart:F0}→{hpEnd:F0}");
+        ResearchLog.AiSession(Style, emotions != null && emotions.LastTakeoverForced, duration, sessionDistance, sessionAttacks, sessionDashes, sessionRetreats, sessionHpStart, hpEnd, sessionHits, sessionDamage);
+    }
+
+    void RecordDamageBatch(int hits, float damage)
+    {
+        if (!sessionActive) return;
+        sessionHits += hits;
+        sessionDamage += damage;
+        if (sessionLogPending) WriteSessionLog();
     }
 
     void Attack(Vector2 dir)
@@ -202,7 +236,7 @@ public class AIController : MonoBehaviour
         {
             yield return wait;
 
-            if (playerStats == null || playerAttack.IsInvincible) continue;
+            if (playerStats == null || playerAttack.IsInvincible || emotions?.IsIntroductoryTakeover == true) continue;
 
             bool touchingEnemy =
                 Physics2D.OverlapCircle(rb.position, contactRange, enemyLayer) != null;
@@ -227,6 +261,7 @@ public class AIController : MonoBehaviour
 
     IEnumerator BehaviorLoop()
     {
+        yield return new WaitForFixedUpdate();
         while (true)
         {
             while (playerAttack.IsInvincible)
@@ -242,6 +277,11 @@ public class AIController : MonoBehaviour
             }
             else
             {
+                if (emotions != null && !emotions.IsIntroductoryTakeover)
+                {
+                    emotions.ReturnIfUnableToFight();
+                    yield break;
+                }
                 yield return Wander();
                 yield return new WaitForSeconds(actionInterval);
             }
@@ -257,24 +297,25 @@ public class AIController : MonoBehaviour
     /// </summary>
     Collider2D FindTarget()
     {
-        Collider2D[] cols = Physics2D.OverlapCircleAll(rb.position, detectionRadius, enemyLayer);
+        Collider2D[] cols = Physics2D.OverlapCircleAll(rb.position, TargetRadius, enemyLayer);
         if (cols.Length == 0) return null;
 
         if (emotions != null && useEmotionStyle && emotions.Revenge >= revengeBossThreshold)
             foreach (var c in cols)
-                if (c.GetComponentInParent<StageBoss>() != null || c.GetComponentInParent<AshKingBoss>() != null) return c;
+                if (IsEngageable(c) && (c.GetComponentInParent<StageBoss>() != null || c.GetComponentInParent<AshKingBoss>() != null)) return c;
 
         var escort = EscortCompanion.Current;
         Vector2 from = Style == CombatStyle.Guardian && escort != null ? (Vector2)escort.transform.position : rb.position;
         return Nearest(cols, from);
     }
 
-    static Collider2D Nearest(Collider2D[] cols, Vector2 from)
+    Collider2D Nearest(Collider2D[] cols, Vector2 from)
     {
         Collider2D nearest = null;
         float minDist = float.MaxValue;
         foreach (var c in cols)
         {
+            if (!IsEngageable(c)) continue;
             float d = Vector2.Distance(from, c.transform.position);
             if (d < minDist) { minDist = d; nearest = c; }
         }
@@ -412,12 +453,14 @@ public class AIController : MonoBehaviour
     }
 
     /// <summary>아직 이 적을 상대할 수 있는가 (살아 있고 감지 범위 안).</summary>
+    float TargetRadius => Mathf.Max(detectionRadius, emotions != null ? emotions.CombatRadius : 0f);
+
     bool IsEngageable(Collider2D target)
     {
-        if (target == null)
-            return false;
-
-        return Vector2.Distance(rb.position, target.transform.position) <= detectionRadius;
+        if (target == null || !target.isActiveAndEnabled) return false;
+        var enemy = target.GetComponentInParent<MonsterBase>();
+        return enemy != null && !enemy.IsDead && (enemy is not AshKingBoss boss || boss.Fighting) &&
+            ((Vector2)target.ClosestPoint(rb.position) - rb.position).sqrMagnitude <= TargetRadius * TargetRadius;
     }
 
     /// <summary>속도를 목표치로 서서히 옮긴다. acceleration 이 0 이면 즉시 바뀐다.</summary>
@@ -498,6 +541,7 @@ public class AIController : MonoBehaviour
             playerStats.OnDied -= HandleDeath;
 
         if (controlManager == null) return;
+        if (playerAttack != null) playerAttack.DamageBatchResolved -= RecordDamageBatch;
         controlManager.OnAITakeover -= StartAI;
         controlManager.OnPlayerRestored -= StopAI;
     }

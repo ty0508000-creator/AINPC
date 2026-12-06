@@ -267,7 +267,7 @@ public class GameFlow : MonoBehaviour
         // 튜토리얼을 마친 뒤로는 동굴로 돌아가지 않는다. 출구 직전에 저장됐어도 마을에서 이어간다.
         if (destination == TutorialScene && HasFlag(TutorialClearedFlag))
         {
-            pendingSpawn = DefaultSpawn;
+            pendingSpawn = "cave_exit";
             StartCoroutine(LoadRoutine(FirstStageScene, null, saveOnArrival: true));
             return true;
         }

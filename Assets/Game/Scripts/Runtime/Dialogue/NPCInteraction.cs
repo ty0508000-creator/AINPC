@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class NPCInteraction : MonoBehaviour
 {
@@ -95,9 +96,26 @@ public class NPCInteraction : MonoBehaviour
         }
     }
 
+    void Update()
+    {
+        if (openOnApproach || GetComponent<HubStoryActor>() != null || dialogueManager == null ||
+            Keyboard.current == null || !Keyboard.current.eKey.wasPressedThisFrame ||
+            DialogueManager.IsDialogueOpen || InnerVoiceManager.IsOpen) return;
+
+        var player = FindFirstObjectByType<PlayerStats>();
+        if (player == null || !player.IsAlive ||
+            Vector2.Distance(player.transform.position, transform.position) > 1.8f) return;
+        if (!dialogueManager.HasLLM)
+        {
+            GameFlow.Instance?.ShowNotice("대장장이와 자유 대화하려면 모델이 필요합니다.", 2f);
+            return;
+        }
+        dialogueManager.OpenDialogue(npcName, personality, this);
+    }
+
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (openOnApproach && IsPlayer(other))
+        if (openOnApproach && IsPlayer(other) && dialogueManager != null && dialogueManager.HasLLM)
         {
             if (dialogueManager != null)
             {

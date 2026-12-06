@@ -37,6 +37,7 @@ public class EmotionSystem : MonoBehaviour
         _ => calm,
     };
 
+    public float CombatRadius => combatRadius;
     public bool InCombat { get; private set; }
     public bool IsAIControlled { get; private set; }
     /// <summary>마지막 강탈이 강제였는가(요청 수락이 아니라). 연구 로그용.</summary>
@@ -52,9 +53,14 @@ public class EmotionSystem : MonoBehaviour
     public event Action OnTakeoverRequested, OnRequestClosed;
 
     float requestDeadline, requestCooldownUntil;
+    float naturalCooldownUntil, naturalEndAt;
+    float lastCombatExit = float.NegativeInfinity;
+    bool naturalUsedThisCombat;
     bool lowHpFearGiven;
     bool styleAnger = true;
     PlayerStats stats;
+    float introductoryTakeoverUntil = -1f;
+    public bool IsIntroductoryTakeover => introductoryTakeoverUntil >= 0f;
 
     void Awake()
     {
@@ -72,6 +78,7 @@ public class EmotionSystem : MonoBehaviour
             stats.OnRespawned += HandleRespawned;
         }
         if (GetComponent<TakeoverRequestPrompt>() == null) gameObject.AddComponent<TakeoverRequestPrompt>();
+        if (GetComponent<FirstCombatTakeover>() == null) gameObject.AddComponent<FirstCombatTakeover>();
         StartCoroutine(CombatWatch());
     }
 
@@ -85,6 +92,29 @@ public class EmotionSystem : MonoBehaviour
     void Update()
     {
         if (RequestPending && Time.time >= requestDeadline) AnswerRequest(null);
+        if (IsIntroductoryTakeover && Time.time >= introductoryTakeoverUntil)
+            EndIntroductoryTakeover();
+    }
+
+    /// <summary>첫 전투에서만 쓰는 명시적 튜토리얼 이벤트. 감정 수치를 조작하지 않는다.</summary>
+    public bool BeginIntroductoryTakeover(float seconds)
+    {
+        if (!InCombat || IsAIControlled || !float.IsFinite(seconds) || seconds <= 0f ||
+            (GetComponent<PlayerStats>() is PlayerStats player && !player.IsAlive)) return false;
+        CloseRequest();
+        introductoryTakeoverUntil = Time.time + seconds;
+        ResearchLog.EmotionEvent("tutorial_takeover", default);
+        TakeOver(forced: true, applyTrustPenalty: false);
+        OnEmotionChanged?.Invoke();
+        return true;
+    }
+
+    public void EndIntroductoryTakeover()
+    {
+        if (!IsIntroductoryTakeover) return;
+        introductoryTakeoverUntil = -1f;
+        naturalCooldownUntil = Time.time + EmotionRules.ReturnCooldown;
+        if (IsAIControlled) Restore();
     }
 
     // ── 저장 ──
@@ -144,7 +174,11 @@ public class EmotionSystem : MonoBehaviour
     }
 
     /// <summary>보스 처치(복수가 한 걸음 진행됨). 플래그 저장 전에 불러야 같은 스냅샷에 남는다.</summary>
-    public void ApplyRevenge() => Apply(EmotionRules.BossDefeated, "boss_defeated");
+    public void ApplyRevenge()
+    {
+        RefreshCombatPresence();
+        Apply(EmotionRules.BossDefeated, "boss_defeated");
+    }
 
     /// <summary>순간 감정(분노·두려움·냉정)을 기준값으로. 부활처럼 판을 리셋할 때.</summary>
     public void ResetMomentary()
@@ -168,14 +202,7 @@ public class EmotionSystem : MonoBehaviour
         var wait = new WaitForSeconds(combatCheckInterval);
         while (true)
         {
-            bool now = Physics2D.OverlapCircleAll((Vector2)transform.position, combatRadius, enemyLayer).Length > 0;
-            if (now != InCombat)
-            {
-                InCombat = now;
-                lowHpFearGiven = false;
-                if (now) ApplySilently(EmotionRules.CombatEntered);
-                if (now) ResearchLog.EmotionEvent("combat_entered", EmotionRules.CombatEntered);
-            }
+            RefreshCombatPresence();
 
             if (InCombat && !lowHpFearGiven && stats != null && stats.IsAlive && stats.MaxHP > 0f && stats.HP / stats.MaxHP <= 0.3f)
             {
@@ -187,6 +214,33 @@ public class EmotionSystem : MonoBehaviour
             if (!InCombat) Decay(combatCheckInterval);
             Notify();
             yield return wait;
+        }
+    }
+
+    void RefreshCombatPresence()
+    {
+        bool now = false;
+        foreach (var hit in Physics2D.OverlapCircleAll(transform.position, combatRadius, enemyLayer))
+        {
+            var enemy = hit.GetComponentInParent<MonsterBase>();
+            if (enemy == null || enemy.IsDead || enemy is AshKingBoss boss && !boss.Fighting) continue;
+            now = true;
+            break;
+        }
+        if (now != InCombat)
+        {
+            InCombat = now;
+            lowHpFearGiven = false;
+            if (!now) lastCombatExit = Time.time;
+            else if (Time.time - lastCombatExit >= 1f)
+            {
+                naturalUsedThisCombat = false;
+                if (!IsIntroductoryTakeover)
+                {
+                    ApplySilently(EmotionRules.CombatEntered);
+                    ResearchLog.EmotionEvent("combat_entered", EmotionRules.CombatEntered);
+                }
+            }
         }
     }
 
@@ -212,11 +266,17 @@ public class EmotionSystem : MonoBehaviour
 
         if (IsAIControlled)
         {
-            if (EmotionRules.ShouldRelease(InCombat, Pressure)) Restore();
+            if (IsIntroductoryTakeover)
+            {
+                if (Time.time >= introductoryTakeoverUntil) EndIntroductoryTakeover();
+                return;
+            }
+            if (EmotionRules.ShouldRelease(InCombat, Pressure) || Time.time >= naturalEndAt)
+                ReturnNaturalControl();
             return;
         }
 
-        var decision = InCombat ? EmotionRules.Decide(Pressure, trust) : ControlDecision.Player;
+        var decision = InCombat && !naturalUsedThisCombat && Time.time >= naturalCooldownUntil ? EmotionRules.Decide(Pressure, trust) : ControlDecision.Player;
         if (decision == ControlDecision.Force)
         {
             CloseRequest();
@@ -258,17 +318,37 @@ public class EmotionSystem : MonoBehaviour
         OnRequestClosed?.Invoke();
     }
 
-    void TakeOver(bool forced)
+    void TakeOver(bool forced, bool applyTrustPenalty = true)
     {
         if (IsAIControlled) return;
         LastTakeoverForced = forced;
-        if (forced)
+        if (!IsIntroductoryTakeover)
+        {
+            naturalUsedThisCombat = true;
+            naturalEndAt = Time.time + EmotionRules.NaturalControlSeconds;
+        }
+        if (forced && applyTrustPenalty)
         {
             ApplySilently(EmotionRules.ForcedTakeover);
             ResearchLog.EmotionEvent("forced_takeover", EmotionRules.ForcedTakeover);
         }
         IsAIControlled = true;
         OnAITakeover?.Invoke();
+    }
+
+    public void ReturnIfUnableToFight()
+    {
+        if (IsAIControlled && !IsIntroductoryTakeover) ReturnNaturalControl();
+    }
+
+    void ReturnNaturalControl()
+    {
+        naturalCooldownUntil = Time.time + EmotionRules.ReturnCooldown;
+        var relief = new EmotionDelta(anger: -Mathf.Clamp(anger - EmotionRules.StartAnger, 0f, EmotionRules.ReturnRelief),
+            fear: -Mathf.Clamp(fear - EmotionRules.StartFear, 0f, EmotionRules.ReturnRelief));
+        if (ApplySilently(relief)) ResearchLog.EmotionEvent("control_returned", relief);
+        Restore();
+        OnEmotionChanged?.Invoke();
     }
 
     void Restore()
@@ -279,6 +359,7 @@ public class EmotionSystem : MonoBehaviour
 
     public void ReleaseControlForRecovery()
     {
+        introductoryTakeoverUntil = -1f;
         InCombat = false;
         CloseRequest();
         if (IsAIControlled) Restore();

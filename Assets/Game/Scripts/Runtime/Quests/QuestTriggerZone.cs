@@ -9,6 +9,7 @@ using UnityEngine;
 [RequireComponent(typeof(Collider2D))]
 public class QuestTriggerZone : MonoBehaviour
 {
+    public string TargetId => targetId;
     public enum ZoneAction
     {
         StartQuest,     // 퀘스트 수락

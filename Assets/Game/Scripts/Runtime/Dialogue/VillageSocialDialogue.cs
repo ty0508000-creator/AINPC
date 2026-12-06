@@ -37,7 +37,10 @@ public static class VillageSocialDialogue
     {
         if (npc == null || npc.gameObject.scene.name != "Stage1") return "";
         var actor = npc.GetComponent<HubStoryActor>();
-        return AiContext(actor != null ? actor.actorId : null, HelpedChild, StoryChoiceManager.Remembers(HubStoryIds.RescueLeft));
+        string context = AiContext(actor != null ? actor.actorId : null, HelpedChild, StoryChoiceManager.Remembers(HubStoryIds.RescueLeft));
+        if (OpeningStoryRules.LeftResident) context += "\n[피난처의 별도 사건] 소윤은 구조했지만, 다른 다친 주민은 두고 떠났다. 그 주민과 소윤을 혼동하지 않는다.";
+        else if (StoryChoiceManager.Remembers(HubStoryIds.ResidentRescue)) context += "\n[피난처의 별도 사건] 소윤 외에 피난처의 다친 주민도 도왔다.";
+        return context;
     }
 
     /// <summary>1지역 NPC 의 대인 태도 블록. 학습 데이터 생성기가 선택 상태별 원문을 뽑을 수 있게 상태를 인자로 받는다.</summary>

@@ -165,5 +165,14 @@ public sealed class AshKingBoss : MonsterBase
         for(int i=0;i<=16;i++){float angle=heading-Mathf.PI*.5f+i*Mathf.PI/16;line.SetPosition(i,to+new Vector2(Mathf.Cos(angle),Mathf.Sin(angle))*width);angle=heading+Mathf.PI*.5f+i*Mathf.PI/16;line.SetPosition(17+i,from+new Vector2(Mathf.Cos(angle),Mathf.Sin(angle))*width);}
     }
     void ClearWarnings(){foreach(var line in warnings)if(line!=null){line.gameObject.SetActive(false);Destroy(line.gameObject);}warnings.Clear();}
-    void OnDisable(){movement=Vector2.zero;ClearWarnings();if(embers!=null){Destroy(embers.gameObject);embers=null;}if(material!=null){Destroy(material);material=null;}}
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+        movement = Vector2.zero;
+        ClearWarnings();
+        if (embers != null) Destroy(embers.gameObject);
+        if (material != null) Destroy(material);
+        embers = null;
+        material = null;
+    }
 }

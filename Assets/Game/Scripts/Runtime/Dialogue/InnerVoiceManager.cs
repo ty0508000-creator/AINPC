@@ -68,6 +68,67 @@ public class InnerVoiceManager : MonoBehaviour
     // 퀘스트가 강제로 열 때 인격에게 넘길 상황 설명 (1회용)
     private string pendingStoryContext = "";
     private Action onStoryDialogueClosed;
+    private bool introductoryDialogue;
+    private string[] introductoryLines;
+    private int introductoryLine;
+    private string previousSendLabel;
+    private bool previousInputVisible;
+
+    /// <summary>모델 호출 없이 순서대로 읽는 고정 내면 대화. 끝까지 읽어야 완료된다.</summary>
+    internal bool TryOpenIntroductoryDialogue(string[] lines, Action<bool> onClosed)
+    {
+        if (!isActiveAndEnabled || overlayRoot == null || !CanOpen() ||
+            playerStats == null || !playerStats.IsAlive || lines == null || lines.Length == 0) return false;
+        introductoryDialogue = true;
+        introductoryLines = lines;
+        introductoryLine = 0;
+        turnsTaken = 0;
+        sessionChange = default;
+        isActive = true;
+        prevTimeScale = Time.timeScale;
+        Time.timeScale = 0f;
+        moodDeltaText.text = "";
+        statusText.text = "";
+        aiText.text = lines[0];
+        inputField.text = "";
+        previousInputVisible = inputField.gameObject.activeSelf;
+        inputField.gameObject.SetActive(false);
+        var label = sendButton.GetComponentInChildren<TMP_Text>();
+        previousSendLabel = label != null ? label.text : "말하기";
+        if (label != null) label.text = "다음";
+        onStoryDialogueClosed = () =>
+        {
+            bool answered = turnsTaken > 0;
+            RestoreIntroductoryInput();
+            onClosed?.Invoke(answered);
+        };
+        overlayRoot.SetActive(true);
+        StartCoroutine(Transition(true, null));
+        SetInputInteractable(true);
+        return true;
+    }
+
+    void AdvanceIntroductoryDialogue()
+    {
+        if (isTransitioning) return;
+        if (++introductoryLine < introductoryLines.Length)
+        {
+            aiText.text = introductoryLines[introductoryLine];
+            return;
+        }
+        turnsTaken = 1;
+        EndDialogue();
+    }
+
+    void RestoreIntroductoryInput()
+    {
+        if (!introductoryDialogue) return;
+        introductoryDialogue = false;
+        introductoryLines = null;
+        inputField.gameObject.SetActive(previousInputVisible);
+        var label = sendButton.GetComponentInChildren<TMP_Text>();
+        if (label != null) label.text = previousSendLabel;
+    }
 
     private bool isActive = false;
     private int turnsTaken = 0;
@@ -220,7 +281,7 @@ public class InnerVoiceManager : MonoBehaviour
         {
             yield return new WaitForSeconds(checkInterval);
 
-            if (CanOpen() && UnityEngine.Random.value <= triggerChance)
+            if (LLMServices.CanChat(llmAgent) && CanOpen() && UnityEngine.Random.value <= triggerChance)
                 _ = OpenDialogue();
         }
     }
@@ -229,6 +290,11 @@ public class InnerVoiceManager : MonoBehaviour
 
     async Task OpenDialogue()
     {
+        if (!LLMServices.CanChat(llmAgent))
+        {
+            GameFlow.Instance?.ShowNotice("내면 대화 모델을 사용할 수 없습니다.", 2f);
+            return;
+        }
         if (GetComponent<PlayerStats>() is PlayerStats stats && !stats.IsAlive) return;
         isActive = true;
         turnsTaken = 0;
@@ -372,6 +438,7 @@ public class InnerVoiceManager : MonoBehaviour
     void OnSend()
     {
         if (isProcessing || !isActive) return;
+        if (introductoryDialogue) { AdvanceIntroductoryDialogue(); return; }
         string text = inputField.text;
         if (string.IsNullOrWhiteSpace(text)) return;
 
@@ -558,10 +625,11 @@ public class InnerVoiceManager : MonoBehaviour
         if (!isActive && !isTransitioning) return;
         StopAllCoroutines();
         onStoryDialogueClosed = null;
+        RestoreIntroductoryInput();
         isActive = isTransitioning = isProcessing = acceptStream = false;
         if (overlayRoot != null) overlayRoot.SetActive(false);
         Time.timeScale = prevTimeScale;
-        StartCoroutine(TriggerLoop());
+        if (isActiveAndEnabled) StartCoroutine(TriggerLoop());
     }
 
     // ── 전환 연출 (timeScale=0 이므로 unscaled 사용) ──────────────

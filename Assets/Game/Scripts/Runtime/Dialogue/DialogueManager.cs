@@ -105,7 +105,7 @@ public class DialogueManager : MonoBehaviour
     }
 
     /// <summary>LLM 대화에 쓸 LLMAgent 가 있는가 (LLMServices 가 떠 있는가).</summary>
-    public bool HasLLM { get { ResolveReferences(); return llmAgent != null; } }
+    public bool HasLLM { get { ResolveReferences(); return LLMServices.CanChat(llmAgent); } }
 
     /// <param name="opener">NPC 의 첫 대사. 비우면 기본 인사.</param>
     public void OpenDialogue(string name, string personality, NPCInteraction npc = null, string opener = null)
@@ -150,10 +150,10 @@ public class DialogueManager : MonoBehaviour
             return;
         }
 
-        if (llmAgent == null)
+        if (!LLMServices.CanChat(llmAgent))
         {
-            npcText.text = $"{name}: ...";
-            Debug.LogError("DialogueManager: LLMAgent를 찾을 수 없습니다.");
+            blocked = true;
+            npcText.text = $"{name}: 지금은 자유 대화 모델을 사용할 수 없습니다.";
             return;
         }
 

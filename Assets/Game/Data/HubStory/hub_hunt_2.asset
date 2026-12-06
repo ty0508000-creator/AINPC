@@ -52,28 +52,40 @@ MonoBehaviour:
     hidden: 0
   onComplete:
     moodDelta: 0
+    emotion:
+      anger: 0
+      fear: 0
+      trust: 0
+      calm: 0
+      sorrow: 0
     expReward: 150
     memoryLine: "\uD30C\uD3B8 \uC18D\uC5D0\uB294 \uBD88\uD0C0\uB294 \uB9C8\uC744\uACFC
-      \uB3C4\uB9DD\uCE58\uB294 \uC544\uC774\uC758 \uADF8\uB9BC\uC790\uAC00 \uC788\uC5C8\uB2E4.
-      \uD558\uC5F0\uC740 \uADF8 \uC544\uC774\uAC00 \uC544\uC9C1 \uC0B4\uC544 \uC788\uB2E4\uACE0
-      \uB9D0\uD588\uB2E4."
+      \uBB34\uB108\uC9C4 \uD53C\uB09C\uCC98\uC758 \uBAA8\uC2B5\uC774 \uB0A8\uC544
+      \uC788\uC5C8\uB2E4. \uD558\uC5F0\uC740 \uADF8\uACF3\uC5D0 \uB2E4\uB978 \uC8FC\uBBFC\uC774
+      \uB0A8\uC544 \uC788\uB2E4\uACE0 \uB9D0\uD588\uB2E4."
     triggerInnerVoice: 0
-    innerVoiceContext: 
+    innerVoiceContext:
     unlockQuestIds: []
   canFail: 0
   timeLimit: 0
   onFail:
     moodDelta: 0
+    emotion:
+      anger: 0
+      fear: 0
+      trust: 0
+      calm: 0
+      sorrow: 0
     expReward: 0
-    memoryLine: 
+    memoryLine:
     triggerInnerVoice: 0
-    innerVoiceContext: 
+    innerVoiceContext:
     unlockQuestIds: []
   startLine: "\uC800\uB294 \uBD84\uBA85 \uADF8 \uBD88\uC744 \uBD24\uC5B4\uC694. \uBD81\uB3D9\uCABD
     \uAC15\uAC00\uC5D0 \uB0A8\uC740 \uD30C\uD3B8\uC744 \uAC00\uC838\uC624\uBA74 \uB204\uAC00
     \uAC70\uC9D3\uB9D0\uC744 \uD558\uB294\uC9C0 \uC54C \uC218 \uC788\uC744 \uAC70\uC608\uC694."
   completeLine: "\uD30C\uD3B8 \uC18D\uC5D0\uB294 \uBD88\uD0C0\uB294 \uB9C8\uC744\uACFC
-    \uB3C4\uB9DD\uCE58\uB294 \uC544\uC774\uC758 \uADF8\uB9BC\uC790\uAC00 \uC788\uC5C8\uB2E4.
-    \uD558\uC5F0\uC740 \uADF8 \uC544\uC774\uAC00 \uC544\uC9C1 \uC0B4\uC544 \uC788\uB2E4\uACE0
-    \uB9D0\uD588\uB2E4."
-  failLine: 
+    \uBB34\uB108\uC9C4 \uD53C\uB09C\uCC98\uC758 \uBAA8\uC2B5\uC774 \uB0A8\uC544 \uC788\uC5C8\uB2E4.
+    \uD558\uC5F0\uC740 \uADF8\uACF3\uC5D0 \uB2E4\uB978 \uC8FC\uBBFC\uC774 \uB0A8\uC544
+    \uC788\uB2E4\uACE0 \uB9D0\uD588\uB2E4."
+  failLine:

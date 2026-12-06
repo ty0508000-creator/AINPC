@@ -9,6 +9,7 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Collider2D))]
 public sealed class ItemPickup : MonoBehaviour
 {
+    public string ItemId => instance != null ? instance.itemId : item != null ? item.itemId : "";
     [SerializeField] ItemDefinition item;
     [SerializeField, Min(1)] int quantity = 1;
 
