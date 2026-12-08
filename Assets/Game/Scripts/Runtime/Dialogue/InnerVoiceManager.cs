@@ -182,8 +182,10 @@ public class InnerVoiceManager : MonoBehaviour
         ApplyInkLayout();
         overlayRoot.SetActive(false);
         var triggerRect = (RectTransform)triggerButton.transform;
+        triggerRect.anchorMin = triggerRect.anchorMax = triggerRect.pivot = new Vector2(1f, 0f);
         triggerRect.sizeDelta = new Vector2(190,40);
-        triggerRect.anchoredPosition = new Vector2(-120,42);
+        // 아이템 버튼(y=28..72) 위에 12px 간격으로 배치한다.
+        triggerRect.anchoredPosition = new Vector2(-28,84);
         triggerButton.image.sprite = null;
         triggerButton.image.color = new Color(.075f,.08f,.095f,.9f);
         var triggerLabel = triggerButton.GetComponentInChildren<TMP_Text>();
@@ -890,8 +892,8 @@ public class InnerVoiceManager : MonoBehaviour
 
         var btn = CreateButton(canvasGO.transform, "내면 대화",
             new Vector2(1f, 0f),          // 우하단 기준
-            new Vector2(180f, 64f),
-            new Vector2(-110f, 70f),      // 가장자리에서 안쪽으로
+            new Vector2(190f, 40f),
+            new Vector2(-123f, 104f),     // 중앙 pivot 기준: 시작 시 우하단 pivot으로 정규화
             accentColor);
         triggerButton = btn;
     }

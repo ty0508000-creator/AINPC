@@ -60,6 +60,9 @@ public class TitleScreenUI : MonoBehaviour
             if (this == null || GameFlow.Instance.IsLoading) return;
             SetTitleMenuVisible(true);
             continueButton.gameObject.SetActive(showContinue);
+            bool hasSave = SaveSystem.HasSave;
+            continueButton.interactable = hasSave;
+            continueButton.GetComponentInChildren<TMP_Text>().color = hasSave ? Color.white : new Color(.45f,.45f,.5f);
             noSaveText.gameObject.SetActive(showNoSave);
             newGameButton.Select();
         });

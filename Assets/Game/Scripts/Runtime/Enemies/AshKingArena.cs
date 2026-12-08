@@ -42,7 +42,7 @@ public sealed class AshKingArena : MonoBehaviour
         if(Boss!=null&&Boss.Fighting)return;
         if(preparationPoint!=null&&Keyboard.current!=null&&Keyboard.current.eKey.wasPressedThisFrame&&Vector2.Distance(player.transform.position,preparationPoint.position)<=2&&!DialogueManager.IsDialogueOpen)
         {
-            FindFirstObjectByType<StoryConversationUI>()?.Open("불 꺼진 제단","체력과 내력을 정비한다. 재 폭발이 예고되면 옥색 원 두 곳 중 하나로 피하자.\n재의 왕의 체력이 절반 이하가 되면 추격이 빨라진다.","정비한다",()=>{player.Heal(player.MaxHP);player.RestoreMana(player.MaxMana);player.Save();});
+            FindFirstObjectByType<StoryConversationUI>()?.Open("불 꺼진 제단","체력과 내력을 정비한다. 검기는 옆으로 피하고, 연속 폭발은 여섯 붉은 원 밖으로 벗어나자. 폭발은 여섯 차례 이어진다.\n재의 왕의 체력이 절반 이하가 되면 추격이 빨라진다.","정비한다",()=>{player.Heal(player.MaxHP);player.RestoreMana(player.MaxMana);player.Save();});
         }
     }
     void OnDisable(){if(initialization!=null){StopCoroutine(initialization);initialization=null;}if(player!=null){player.OnDied-=PlayerDied;player.OnRespawned-=ResetFight;}if(Boss!=null){Boss.Defeated-=Victory;Boss.gameObject.SetActive(false);Destroy(Boss.gameObject);}Boss=null;}

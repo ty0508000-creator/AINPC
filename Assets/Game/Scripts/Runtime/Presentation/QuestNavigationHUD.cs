@@ -13,6 +13,7 @@ public sealed class QuestNavigationHUD : MonoBehaviour
     string objective;
     bool viaPortal;
     bool findingFirstSword;
+    string destinationName;
     float nextRefresh;
     Player_Attack attack;
 
@@ -64,30 +65,50 @@ public sealed class QuestNavigationHUD : MonoBehaviour
     void Update()
     {
         if (root == null) return;
-        bool hidden = DialogueManager.IsDialogueOpen || InventoryWindow.IsOpen || RpgUI.IsOpen || PauseMenuUI.IsOpen;
+        bool hidden = DialogueManager.IsDialogueOpen || StoryConversationUI.IsOpen || InnerVoiceManager.IsOpen ||
+            StoryChoiceManager.Instance?.IsChoosing == true || InventoryWindow.IsOpen || RpgUI.IsOpen || PauseMenuUI.IsOpen;
         instruction.enabled = marker.enabled = !hidden;
         if (Time.unscaledTime >= nextRefresh)
         {
             nextRefresh = Time.unscaledTime + .35f;
-            target = null; objective = "";
-            findingFirstSword = attack != null && !attack.HasWeapon &&
-                gameObject.scene.name == GameFlow.TutorialScene &&
-                !GameFlow.Instance.HasFlag(GameFlow.TutorialClearedFlag);
-            if (findingFirstSword)
+            target = null; objective = ""; destinationName = "";
+            bool inCave = gameObject.scene.name == GameFlow.TutorialScene;
+            findingFirstSword = inCave && attack != null && !attack.HasWeapon &&
+                GameFlow.Instance?.HasFlag(GameFlow.TutorialClearedFlag) != true;
+            if (inCave)
             {
-                objective = "무기를 주워 장착하세요 · [Ctrl] 줍기 · [I] 아이템";
-                foreach (var pickup in FindObjectsByType<ItemPickup>(FindObjectsSortMode.None))
-                    if (pickup.ItemId == "cave_sword") { target = pickup.transform; break; }
-            }
-            else if (QuestManager.Instance != null)
-            {
-                // Main story takes precedence, then optional quests in their existing order.
-                foreach (bool main in new[] { true, false })
+                if (findingFirstSword)
                 {
-                    foreach (var quest in QuestManager.Instance.ActiveQuests())
-                        if (quest.Data.isMainQuest == main && TryResolve(quest, transform.position, out target, out objective)) break;
-                    if (target != null || !string.IsNullOrEmpty(objective)) break;
+                    objective = "무기를 주워 장착하세요 · [Ctrl] 줍기 · [I] 아이템";
+                    destinationName = "낡은 검";
+                    foreach (var pickup in FindObjectsByType<ItemPickup>(FindObjectsSortMode.None))
+                        if (pickup.ItemId == "cave_sword") { target = pickup.transform; break; }
                 }
+                else
+                {
+                    target = OpenExit(GameFlow.FirstStageScene, transform.position);
+                    objective = "다음 목적지 · 동굴 출구";
+                    destinationName = "동굴 출구";
+                }
+            }
+            else if (QuestManager.Instance is QuestManager quests && quests.IsSaveReady)
+            {
+                Vector2 player = transform.position;
+                if (!TryNext(quests, player, true, out target, out objective))
+                {
+                    if (gameObject.scene.name == GameFlow.FirstStageScene && quests.IsCompleted(HubStoryIds.Ending))
+                    {
+                        target = OpenExit("Stage2", player);
+                        if (target != null)
+                        {
+                            objective = "다음 목적지 · 북쪽 문을 지나 2지역으로 이동";
+                            destinationName = "2지역 입구";
+                        }
+                    }
+                    if (target == null) TryNext(quests, player, false, out target, out objective);
+                }
+                if (target != null && target.TryGetComponent<HubStoryActor>(out var actor))
+                    destinationName = actor.displayName;
             }
             viaPortal = false;
             if (target != null)
@@ -109,9 +130,37 @@ public sealed class QuestNavigationHUD : MonoBehaviour
         position.y = Mathf.Clamp(position.y + 55, -rect.rect.height * .5f + 150, rect.rect.height * .5f - 160);
         markerRect.anchoredPosition = position;
         string direction = Mathf.Abs(delta.x) > Mathf.Abs(delta.y) ? (delta.x > 0 ? "→" : "←") : (delta.y > 0 ? "↑" : "↓");
-        string label = viaPortal ? "이동 입구" : "목표";
+        string label = !string.IsNullOrWhiteSpace(destinationName)
+            ? (viaPortal && target.GetComponent<ZonePortal>() != null ? destinationName + " 방향 문" : destinationName)
+            : viaPortal ? "이동 입구" : "목표";
         marker.text = delta.magnitude <= 1.8f ? $"◆ {label} 지점" : $"{direction} {label} {delta.magnitude:0}칸";
         if (findingFirstSword && delta.magnitude <= 1.8f) marker.text = "◆ 낡은 검\n[Ctrl] 줍기";
+    }
+
+    static bool TryNext(QuestManager quests, Vector2 player, bool main, out Transform destination, out string description)
+    {
+        foreach (var quest in quests.ActiveQuests())
+            if (quest.Data.isMainQuest == main && TryResolve(quest, player, out destination, out description))
+                return true;
+
+        destination = null;
+        description = "";
+        foreach (var actor in FindObjectsByType<HubStoryActor>(FindObjectsSortMode.None))
+        {
+            var offer = actor.AvailableOffer(quests, main);
+            if (offer == null || !Nearest(actor.transform, player, ref destination)) continue;
+            description = $"다음 의뢰 · {offer.Data.title} · {actor.displayName}에게 [E]";
+        }
+        return destination != null;
+    }
+
+    static Transform OpenExit(string scene, Vector2 player)
+    {
+        Transform destination = null;
+        foreach (var portal in FindObjectsByType<ScenePortal>(FindObjectsSortMode.None))
+            if (portal.DestinationScene == scene && portal.IsUnlocked)
+                Nearest(portal.transform, player, ref destination);
+        return destination;
     }
 
     public static bool TryResolve(QuestRuntime quest, Vector2 player, out Transform destination, out string description)
@@ -143,8 +192,9 @@ public sealed class QuestNavigationHUD : MonoBehaviour
                 foreach (var zone in FindObjectsByType<QuestTriggerZone>(FindObjectsSortMode.None))
                     if (zone.TargetId == obj.targetId) Nearest(zone.transform, player, ref destination);
             if (destination == null && (obj.targetId == "hub_boss_arena" || obj.targetId == "AshKing"))
-                foreach (var portal in FindObjectsByType<ScenePortal>(FindObjectsSortMode.None))
-                    if (portal.DestinationScene == HubStoryIds.BossScene) Nearest(portal.transform, player, ref destination);
+                destination = OpenExit(HubStoryIds.BossScene, player);
+            if (destination == null && obj.type == ObjectiveType.Talk && quest.Data.questId == HubStoryIds.Ending)
+                destination = OpenExit(GameFlow.FirstStageScene, player);
             // Never point to a later report while the current combat/collection is unfinished.
             return true;
         }
@@ -176,10 +226,12 @@ public sealed class QuestNavigationHUD : MonoBehaviour
         return null;
     }
 
-    static void Nearest(Transform candidate, Vector2 player, ref Transform best)
+    static bool Nearest(Transform candidate, Vector2 player, ref Transform best)
     {
-        if (best == null || Vector2.SqrMagnitude((Vector2)candidate.position - player) <
-            Vector2.SqrMagnitude((Vector2)best.position - player)) best = candidate;
+        if (best != null && Vector2.SqrMagnitude((Vector2)candidate.position - player) >=
+            Vector2.SqrMagnitude((Vector2)best.position - player)) return false;
+        best = candidate;
+        return true;
     }
 
     void OnEnable() { if (root != null) root.SetActive(true); nextRefresh = 0; }

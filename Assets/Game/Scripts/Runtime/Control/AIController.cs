@@ -466,6 +466,11 @@ public class AIController : MonoBehaviour
     /// <summary>속도를 목표치로 서서히 옮긴다. acceleration 이 0 이면 즉시 바뀐다.</summary>
     void Drive(Vector2 desiredVelocity)
     {
+        if (playerController?.IsActionLocked == true)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
         rb.linearVelocity = acceleration > 0f
             ? Vector2.MoveTowards(rb.linearVelocity, desiredVelocity, acceleration * Time.fixedDeltaTime)
             : desiredVelocity;
@@ -473,7 +478,7 @@ public class AIController : MonoBehaviour
 
     void FaceTo(Vector2 dir)
     {
-        if (spriteRenderer != null && Mathf.Abs(dir.x) > 0.01f)
+        if (playerController?.IsActionLocked != true && spriteRenderer != null && Mathf.Abs(dir.x) > 0.01f)
             spriteRenderer.flipX = dir.x < 0;
     }
 
@@ -525,9 +530,8 @@ public class AIController : MonoBehaviour
 
         while (timer < duration)
         {
-            rb.linearVelocity = dir * GetAIMoveSpeed();
-            if (spriteRenderer != null)
-                spriteRenderer.flipX = dir.x < 0;
+            rb.linearVelocity = playerController?.IsActionLocked == true ? Vector2.zero : dir * GetAIMoveSpeed();
+            FaceTo(dir);
             timer += Time.fixedDeltaTime;
             yield return new WaitForFixedUpdate();
         }

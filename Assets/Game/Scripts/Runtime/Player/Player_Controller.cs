@@ -7,6 +7,8 @@ public class Player_Controller : MonoBehaviour
 
     public float MoveSpeed => moveSpeed;
     public Vector2 LastMoveDir { get; private set; } = Vector2.right;
+    public bool IsActionLocked => Time.time < actionLockUntil || playerAttack?.IsSwinging == true;
+    private float actionLockUntil;
 
     private Animator animator;
     private SpriteRenderer spriteRenderer;
@@ -31,7 +33,36 @@ public class Player_Controller : MonoBehaviour
         ownsMoveAction = false;
         moveAction = null;
         moveInput = Vector2.zero;
+        ClearActionLock();
     }
+
+    public static Vector2 AimDirection(Vector3 origin, Vector2 fallback)
+    {
+        var camera = Camera.main;
+        if (camera == null || Mouse.current == null) return fallback;
+
+        var cursor = camera.ScreenPointToRay(Mouse.current.position.ReadValue());
+        var gameplayPlane = new Plane(Vector3.forward, origin);
+        if (!gameplayPlane.Raycast(cursor, out float distance)) return fallback;
+        Vector2 direction = cursor.GetPoint(distance) - origin;
+        return direction.sqrMagnitude > .001f ? direction.normalized : fallback;
+    }
+
+    public void FaceAction(Vector2 direction, float seconds)
+    {
+        if (direction.sqrMagnitude > .001f)
+        {
+            LastMoveDir = direction.normalized;
+            if (spriteRenderer != null && Mathf.Abs(direction.x) > .001f)
+                spriteRenderer.flipX = direction.x < 0f;
+        }
+        actionLockUntil = Mathf.Max(actionLockUntil, Time.time + seconds);
+        moveInput = Vector2.zero;
+        if (rb != null) rb.linearVelocity = Vector2.zero;
+        if (animator != null) animator.SetFloat("Speed", 0f);
+    }
+
+    public void ClearActionLock() => actionLockUntil = 0f;
 
     void Start()
     {
@@ -47,7 +78,7 @@ public class Player_Controller : MonoBehaviour
     {
         bool isAIControlled = controlManager != null && !controlManager.IsPlayerControlled;
         bool blocked =
-            CombatReaction.Frozen(this) ||
+            IsActionLocked || CombatReaction.Frozen(this) ||
             (playerAttack != null && playerAttack.IsInvincible) ||
             DialogueManager.IsDialogueOpen || PauseMenuUI.IsOpen || RpgUI.IsOpen || InventoryWindow.IsOpen || (stats != null && stats.HP <= 0f);
 
@@ -81,7 +112,7 @@ public class Player_Controller : MonoBehaviour
     void FixedUpdate()
     {
         bool isAIControlled = controlManager != null && !controlManager.IsPlayerControlled;
-        if (CombatReaction.Frozen(this) || (playerAttack != null && playerAttack.IsInvincible) ||
+        if (IsActionLocked || CombatReaction.Frozen(this) || (playerAttack != null && playerAttack.IsInvincible) ||
             DialogueManager.IsDialogueOpen || PauseMenuUI.IsOpen || RpgUI.IsOpen || InventoryWindow.IsOpen || (stats != null && stats.HP <= 0f))
         {
             rb.linearVelocity = Vector2.zero;

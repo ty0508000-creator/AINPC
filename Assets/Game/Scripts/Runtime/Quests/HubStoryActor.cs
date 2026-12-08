@@ -14,6 +14,7 @@ public sealed class HubStoryActor : MonoBehaviour
     [Tooltip("이 선택을 하지 않았으면 나타나지 않는다. 예: 소윤은 구했을 때만 따라온다.")]
     public string hideUnlessChoice;
     PlayerStats player;
+    QuestOfferMarker questMarker;
     System.Collections.IEnumerator Start()
     {
         player = FindFirstObjectByType<PlayerStats>(); YSortRenderer.Attach(gameObject);
@@ -25,10 +26,71 @@ public sealed class HubStoryActor : MonoBehaviour
     void Update()
     {
         if (!string.IsNullOrEmpty(collectId) && Collected()) { gameObject.SetActive(false); return; }
+        UpdateQuestMarker();
         // 잡담 입력창에 'e' 를 쳐도 다시 열리지 않게. 내면 세계가 열려 있을 때도 바깥 NPC 는 반응하지 않는다.
         if (DialogueManager.IsChatOpen || InnerVoiceManager.IsOpen) return;
         if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame && player != null &&
             Vector2.Distance(player.transform.position, transform.position) <= 1.8f) Interact();
+    }
+
+    void UpdateQuestMarker()
+    {
+        var quests = QuestManager.Instance;
+        bool visible = quests != null && quests.IsSaveReady &&
+            (string.IsNullOrEmpty(hideUnlessChoice) || StoryChoiceManager.Remembers(hideUnlessChoice)) &&
+            (AvailableOffer(quests, true) != null || AvailableOffer(quests, false) != null ||
+                CanReceiveReport(quests));
+        if (visible && questMarker == null)
+        {
+            var body = GetComponentInChildren<SpriteRenderer>();
+            if (body != null && body.sprite != null) questMarker = QuestOfferMarker.Create(transform, body);
+        }
+        if (questMarker != null) questMarker.gameObject.SetActive(visible);
+    }
+
+    bool OpeningBlocksOffers(QuestManager quests) =>
+        quests.Get(HubStoryIds.OpeningRescue) != null && !quests.IsCompleted(HubStoryIds.OpeningEscort) &&
+        (actorId == HubStoryIds.Elder || actorId == HubStoryIds.Soyun ||
+            (actorId == HubStoryIds.Hayeon && !quests.IsCompleted(HubStoryIds.OpeningRescue)));
+
+    public QuestRuntime AvailableOffer(QuestManager quests, bool main)
+    {
+        if (!isActiveAndEnabled || !string.IsNullOrEmpty(collectId) || OpeningBlocksOffers(quests) ||
+            (!string.IsNullOrEmpty(hideUnlessChoice) && !StoryChoiceManager.Remembers(hideUnlessChoice))) return null;
+        foreach (string id in offers)
+        {
+            var quest = quests.Get(id);
+            if (quest != null && quest.State == QuestState.Available && quest.Data.isMainQuest == main) return quest;
+        }
+        return null;
+    }
+
+    bool CanReceiveReport(QuestManager quests)
+    {
+        if (!string.IsNullOrEmpty(collectId)) return false;
+        if (OpeningBlocksOffers(quests) && actorId != HubStoryIds.Soyun) return false;
+        foreach (var quest in quests.ActiveQuests())
+            if (ReportStatus(quest, out bool ready) && ready) return true;
+        return false;
+    }
+
+    bool ReportStatus(QuestRuntime quest, out bool ready)
+    {
+        bool recipient = false;
+        ready = true;
+        for (int i = 0; i < quest.Data.objectives.Length; i++)
+        {
+            var objective = quest.Data.objectives[i];
+            if (quest.Progress[i] >= objective.requiredCount) continue;
+            if (objective.type == ObjectiveType.Talk) recipient |= objective.targetId == actorId;
+            else ready = false;
+        }
+        return recipient;
+    }
+
+    void OnDisable()
+    {
+        if (questMarker != null) questMarker.gameObject.SetActive(false);
     }
     public bool Collected()
     {
@@ -93,14 +155,7 @@ public sealed class HubStoryActor : MonoBehaviour
         }
         foreach (var quest in qm.ActiveQuests())
         {
-            bool isRecipient = false, ready = true;
-            for (int i = 0; i < quest.Data.objectives.Length; i++)
-            {
-                var objective = quest.Data.objectives[i];
-                if (objective.type == ObjectiveType.Talk && objective.targetId == actorId && quest.Progress[i] < objective.requiredCount) isRecipient = true;
-                else if (objective.type != ObjectiveType.Talk && quest.Progress[i] < objective.requiredCount) ready = false;
-            }
-            if (isRecipient)
+            if (ReportStatus(quest, out bool ready))
             {
                 string line = ready ? (quest.Data.questId == HubStoryIds.Testimony ? currentGreeting : CompleteLine(quest.Data)) : currentGreeting + "\n\n먼저 의뢰의 나머지 목표를 끝내고 돌아와 주세요.";
                 string questId = quest.Data.questId;

@@ -47,6 +47,7 @@ public static class RpgPlayVerification
             var animation = player.AddComponent<Animator>();
             animation.runtimeAnimatorController = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>("Assets/Art/Characters/Samurai/ElderSamurai.controller");
             var rb = player.AddComponent<Rigidbody2D>(); rb.gravityScale = 0;
+            player.AddComponent<Player_Controller>();
             player.AddComponent<EmotionSystem>();
             player.AddComponent<ControlManager>();
             player.AddComponent<AIController>();
@@ -124,6 +125,59 @@ public static class RpgPlayVerification
             Check(!attack.IsInvincible && (float)typeof(Player_Attack).GetField("lastAttackTime", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(attack) == unarmedAttackTime,
                 "unarmed AI attack and dash APIs are blocked");
             Check(weaponInventory.Equip(weaponInventory.Items[0].slotIndex) && attack.HasWeapon, "re-equipping unlocks attacks");
+            var mover = stats.GetComponent<Player_Controller>();
+            var body = stats.GetComponent<Rigidbody2D>();
+            var sprite = stats.GetComponent<SpriteRenderer>();
+            body.linearVelocity = Vector2.right * 4f;
+            attack.ForceAttack(Vector2.left);
+            Check(mover.IsActionLocked && sprite.flipX && body.linearVelocity == Vector2.zero,
+                "basic attack faces its target and stops existing movement");
+            Set(mover, "moveInput", Vector2.right);
+            mover.SendMessage("FixedUpdate");
+            Check(body.linearVelocity == Vector2.zero && sprite.flipX, "opposite movement cannot override the attack pose");
+            var animator = stats.GetComponent<Animator>();
+            animator.Update(.02f);
+            attack.SendMessage("LateUpdate");
+            animator.Update(.24f);
+            mover.SendMessage("FixedUpdate");
+            Check(animator.GetCurrentAnimatorStateInfo(0).IsName("Attack") && mover.IsActionLocked &&
+                body.linearVelocity == Vector2.zero && !skills.TryCast(0),
+                "basic attack still locks movement and skills past the old 0.18s limit");
+            Check(GameObject.Find("Dash range preview") == null, "AI basic attack displays no range box");
+            animator.Update(.4f);
+            animator.Update(.02f);
+            attack.SendMessage("LateUpdate");
+            mover.SendMessage("FixedUpdate");
+            Check(!mover.IsActionLocked && body.linearVelocity.x > 0f, "movement resumes when the attack animation exits");
+
+            attack.SendMessage("NormalAttack");
+            Check(GameObject.Find("Dash range preview") == null, "manual basic attack displays no range box");
+            attack.CancelActions();
+            animator.ResetTrigger("Attack");
+
+            Set(attack, "isCharging", true);
+            Set(attack, "chargeTime", .75f);
+            Set(attack, "dashDir", Vector2.left);
+            attack.SendMessage("ShowDashRange");
+            var range = GameObject.Find("Dash range preview")?.GetComponent<SpriteRenderer>();
+            Check(range != null && range.enabled && range.color == new Color(1f, 1f, 1f, .22f) &&
+                Vector2.Distance(range.transform.position, body.position + Vector2.left * 2f) < .001f &&
+                range.transform.localScale == new Vector3(1f, 4f, 1f) &&
+                Vector2.Distance(range.transform.up, Vector2.left) < .001f,
+                "half-charged dash previews a translucent white box four units in the aimed direction");
+            var wall = new GameObject("Dash preview verification wall");
+            wall.transform.position = body.position + Vector2.left * 3f;
+            wall.AddComponent<BoxCollider2D>();
+            Physics2D.SyncTransforms();
+            attack.SendMessage("ShowDashRange");
+            Check(Mathf.Abs(range.transform.localScale.y - 1.96f) < .01f,
+                "dash preview stops at the same wall clearance as the dash");
+            wall.SetActive(false);
+            UnityEngine.Object.Destroy(wall);
+            attack.SendMessage("ReleaseDashCharge");
+            Check(!range.enabled && attack.IsInvincible, "right-button release hides the box before dashing");
+            attack.CancelActions();
+            animator.ResetTrigger("Dash");
             stats.TakeDamage(40);
             float protectedHp=stats.HP;
             stats.TakeDamage(40,Vector2.left,"검증 연속타");
@@ -151,7 +205,12 @@ public static class RpgPlayVerification
             target.AddComponent<BoxCollider2D>(); target.AddComponent<CircleCollider2D>();
             var enemy = target.AddComponent<MushroomMonster>(); target.GetComponent<Rigidbody2D>().gravityScale = 0;
             enemy.Initialize(data, null); Physics2D.SyncTransforms();
+            mover.FaceAction(Vector2.right, 0f);
+            sprite.flipX = true;
+            body.linearVelocity = Vector2.left * 4f;
             Check(skills.TryCast(0), "offensive skill casts");
+            Check(mover.IsActionLocked && !sprite.flipX && body.linearVelocity == Vector2.zero,
+                "MoonSlash faces the damage direction and stops movement");
             CheckMotion("MoonSlash");
             float currentHP = (float)typeof(MonsterBase).GetField("currentHP", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(enemy);
             Check(Mathf.Approximately(currentHP, 100 - Mathf.RoundToInt(attack.AttackPower * 1.8f)), "MoonSlash damage applied once across multiple colliders");

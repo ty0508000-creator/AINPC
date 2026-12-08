@@ -5,6 +5,8 @@ using UnityEngine.InputSystem;
 
 public class Player_Attack : MonoBehaviour
 {
+    const float SwingStartTimeout = .5f;
+    static readonly int AttackState = Animator.StringToHash("Base Layer.Attack");
     // A bare test actor has no inventory; real players must equip a weapon.
     public bool HasWeapon => GetComponent<PlayerInventory>() is not PlayerInventory inventory ||
         inventory.GetEquipped(ItemCategory.Weapon) != null;
@@ -31,6 +33,7 @@ public class Player_Attack : MonoBehaviour
     [SerializeField] private float pitchVariation = 0.1f;
 
     public bool IsInvincible { get; private set; }
+    public bool IsSwinging => swingEntered ? IsAttackMotionPlaying() : Time.time < swingStartDeadline;
     public int AttackPower => attackDamage + (GetComponent<PlayerStats>()?.AttackBonus ?? 0);
     public LayerMask EnemyLayer => enemyLayer;
     float SpeedMultiplier => GetComponent<PlayerStats>()?.AttackSpeed ?? 1f;
@@ -58,6 +61,12 @@ public class Player_Attack : MonoBehaviour
     private Animator animator;
     private Rigidbody2D rb;
     private AudioSource audioSource;
+    private SpriteRenderer rangeDisplay;
+    private Sprite rangeSprite;
+    private readonly List<Collider2D> dashColliders = new();
+    private readonly List<RaycastHit2D> dashObstructions = new();
+    private bool swingEntered;
+    private float swingStartDeadline;
 
     private float lastAttackTime = -99f;
     private float lastDashTime = -99f;
@@ -104,10 +113,18 @@ public class Player_Attack : MonoBehaviour
             return;
         }
 
-        if (IsInvincible) return;
+        if (IsInvincible || IsSwinging || playerController?.IsActionLocked == true)
+        {
+            CancelCharge();
+            return;
+        }
 
         if (Mouse.current.leftButton.wasPressedThisFrame && Time.time - lastAttackTime >= AttackInterval)
+        {
             NormalAttack();
+            CancelCharge();
+            return;
+        }
 
         HandleDashCharge();
     }
@@ -116,12 +133,8 @@ public class Player_Attack : MonoBehaviour
     {
         if (!HasWeapon) return;
         lastAttackTime = Time.time;
-        TrySetTrigger("Attack");
-
-        Vector2 mouseWorld = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-        Vector2 dir = mouseWorld - rb.position;
-        if (dir.sqrMagnitude < 0.001f) dir = playerController.LastMoveDir;
-        dir = dir.normalized;
+        Vector2 dir = Player_Controller.AimDirection(transform.position, playerController?.LastMoveDir ?? Vector2.right);
+        BeginSwing(dir);
 
         float angle = Vector2.SignedAngle(Vector2.up, dir);
         Vector2 center = rb.position + dir * attackRange;
@@ -144,8 +157,66 @@ public class Player_Attack : MonoBehaviour
         if (hitAny) { if (hitSfx != null) PlayClip(hitSfx); else GameAudio.Play("hit"); }
     }
 
+    void BeginSwing(Vector2 direction)
+    {
+        playerController?.FaceAction(direction, 0f);
+        swingEntered = false;
+        swingStartDeadline = Time.time + SwingStartTimeout;
+        TrySetTrigger("Attack");
+    }
+
+    bool IsAttackMotionPlaying()
+    {
+        return animator != null && animator.isActiveAndEnabled && animator.runtimeAnimatorController != null &&
+            (animator.GetCurrentAnimatorStateInfo(0).fullPathHash == AttackState ||
+                (animator.IsInTransition(0) && animator.GetNextAnimatorStateInfo(0).fullPathHash == AttackState));
+    }
+
+    void LateUpdate()
+    {
+        if (!swingEntered && Time.time >= swingStartDeadline) return;
+
+        if (IsAttackMotionPlaying())
+        {
+            swingEntered = true;
+            swingStartDeadline = 0f;
+        }
+        else if (swingEntered)
+            swingEntered = false;
+    }
+
+    void ShowDashRange()
+    {
+        float distance = GetDashTravelDistance(Mathf.Clamp01(chargeTime / maxChargeTime), dashDir);
+        Vector2 center = rb.position + dashDir * (distance * .5f);
+        float angle = Vector2.SignedAngle(Vector2.up, dashDir);
+        if (rangeDisplay == null)
+        {
+            var display = new GameObject("Dash range preview");
+            UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(display, gameObject.scene);
+            rangeDisplay = display.AddComponent<SpriteRenderer>();
+            var texture = Texture2D.whiteTexture;
+            rangeSprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height),
+                new Vector2(.5f, .5f), texture.width);
+            rangeDisplay.sprite = rangeSprite;
+            rangeDisplay.sortingOrder = YSortRenderer.WorldOverlayOrder;
+            rangeDisplay.color = new Color(1f, 1f, 1f, .22f);
+        }
+
+        rangeDisplay.transform.SetPositionAndRotation(
+            new Vector3(center.x, center.y, transform.position.z), Quaternion.Euler(0f, 0f, angle));
+        rangeDisplay.transform.localScale = new Vector3(attackWidth, distance, 1f);
+        rangeDisplay.enabled = distance > 0f;
+    }
+
+    void HideDashRange()
+    {
+        if (rangeDisplay != null) rangeDisplay.enabled = false;
+    }
+
     Vector2 GetMouseDirection()
     {
+        if (Camera.main == null || Mouse.current == null) return dashDir;
         Vector2 mouseWorld = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
         Vector2 dir = mouseWorld - rb.position;
         return dir.sqrMagnitude > 0.001f ? dir.normalized : dashDir;
@@ -161,15 +232,18 @@ public class Player_Attack : MonoBehaviour
             isCharging = true;
             chargeTime = Mathf.Min(chargeTime + Time.deltaTime, maxChargeTime);
             dashDir = GetMouseDirection();
+            ShowDashRange();
         }
         else if (isCharging)
-        {
-            float ratio = Mathf.Clamp01(chargeTime / maxChargeTime);
-            isCharging = false;
-            chargeTime = 0f;
-            lastDashTime = Time.time;
-            StartCoroutine(DashCoroutine(ratio, dashDir));
-        }
+            ReleaseDashCharge();
+    }
+
+    void ReleaseDashCharge()
+    {
+        float ratio = Mathf.Clamp01(chargeTime / maxChargeTime);
+        CancelCharge();
+        lastDashTime = Time.time;
+        StartCoroutine(DashCoroutine(ratio, dashDir));
     }
 
     void CancelCharge()
@@ -178,6 +252,28 @@ public class Player_Attack : MonoBehaviour
 
         isCharging = false;
         chargeTime = 0f;
+        HideDashRange();
+    }
+
+    float GetDashTravelDistance(float ratio, Vector2 dir)
+    {
+        float dashDistance = Mathf.Lerp(minDashDistance, maxDashDistance, ratio);
+        // 전투터의 벽이나 닫힌 문 앞에서 대시를 멈춘다.
+        Collider2D shape = null;
+        GetComponents(dashColliders);
+        foreach (var candidate in dashColliders)
+            if (candidate.enabled && (shape == null || !candidate.isTrigger)) shape = candidate;
+        Vector2 castCenter = shape != null ? (Vector2)shape.bounds.center : rb.position;
+        Vector2 castSize = shape != null ? (Vector2)shape.bounds.size : Vector2.one * attackWidth;
+        var filter = new ContactFilter2D { useTriggers = false };
+        Physics2D.BoxCast(castCenter, castSize, 0f, dir, filter, dashObstructions, dashDistance + .04f);
+        foreach (var hit in dashObstructions)
+        {
+            var collider = hit.collider;
+            if (collider == null || collider.attachedRigidbody == rb || collider.GetComponentInParent<MonsterBase>() != null) continue;
+            dashDistance = Mathf.Min(dashDistance, Mathf.Max(0, hit.distance - .04f));
+        }
+        return dashDistance;
     }
 
     IEnumerator DashCoroutine(float ratio, Vector2 dir)
@@ -187,20 +283,7 @@ public class Player_Attack : MonoBehaviour
         TrySetTrigger("Dash");
         if (dashSfx != null) PlayClip(dashSfx); else GameAudio.Play("dash");
 
-        float dashDistance = Mathf.Lerp(minDashDistance, maxDashDistance, ratio);
-        // 전투터의 벽이나 닫힌 문 앞에서 대시를 멈춘다.
-        Collider2D shape = null;
-        foreach (var candidate in GetComponents<Collider2D>())
-            if (candidate.enabled && (shape == null || !candidate.isTrigger)) shape = candidate;
-        Vector2 castCenter = shape != null ? (Vector2)shape.bounds.center : rb.position;
-        Vector2 castSize = shape != null ? (Vector2)shape.bounds.size : Vector2.one * attackWidth;
-        var obstruction = Physics2D.BoxCastAll(castCenter, castSize, 0, dir, dashDistance + .04f);
-        for (int i = 0; i < obstruction.Length; i++)
-        {
-            var collider = obstruction[i].collider;
-            if (collider == null || collider.isTrigger || collider.attachedRigidbody == rb || collider.GetComponentInParent<MonsterBase>() != null) continue;
-            dashDistance = Mathf.Min(dashDistance, Mathf.Max(0, obstruction[i].distance - .04f));
-        }
+        float dashDistance = GetDashTravelDistance(ratio, dir);
         int damage = Mathf.RoundToInt(Mathf.Lerp(minDashDamage, maxDashDamage, ratio)) + (GetComponent<PlayerStats>()?.AttackBonus ?? 0);
 
         RaycastHit2D[] hits = Physics2D.BoxCastAll(
@@ -241,10 +324,11 @@ public class Player_Attack : MonoBehaviour
     }
 
     // ── AI용 인터페이스 ───────────────────────────────────────────
-    public bool DashReady => Time.time - lastDashTime >= DashInterval;
+    public bool DashReady => !IsSwinging && playerController?.IsActionLocked != true && Time.time - lastDashTime >= DashInterval;
 
     /// <summary>일반 공격 쿨타임이 돌았는가. AI 가 치고 빠지는 박자를 맞추는 데 쓴다.</summary>
-    public bool AttackReady => Time.time - lastAttackTime >= AttackInterval;
+    public bool AttackReady => !IsInvincible && !IsSwinging && playerController?.IsActionLocked != true &&
+        Time.time - lastAttackTime >= AttackInterval;
     public float MaxDashRange => maxDashDistance;
     public float NormalAttackRange => attackRange;
 
@@ -254,7 +338,7 @@ public class Player_Attack : MonoBehaviour
         if (!HasWeapon) return;
         if (GetComponent<PlayerStats>() is PlayerStats stats && !stats.IsAlive) return;
         if (DialogueManager.IsDialogueOpen) return;
-        if (IsInvincible || Time.time - lastDashTime < DashInterval) return;
+        if (IsInvincible || !DashReady) return;
 
         lastDashTime = Time.time;
         float ratio = Mathf.Clamp01(Mathf.InverseLerp(minDashDistance, maxDashDistance, desiredDistance));
@@ -267,11 +351,10 @@ public class Player_Attack : MonoBehaviour
         if (!HasWeapon) return;
         if (GetComponent<PlayerStats>() is PlayerStats stats && !stats.IsAlive) return;
         if (DialogueManager.IsDialogueOpen) return;
-        if (Time.time - lastAttackTime < AttackInterval) return;
+        if (!AttackReady) return;
         lastAttackTime = Time.time;
-        TrySetTrigger("Attack");
-
-        Vector2 dir = direction.normalized;
+        Vector2 dir = direction.sqrMagnitude > .001f ? direction.normalized : playerController?.LastMoveDir ?? Vector2.right;
+        BeginSwing(dir);
         float angle = Vector2.SignedAngle(Vector2.up, dir);
         Vector2 center = rb.position + dir * attackRange;
         Vector2 boxSize = new Vector2(attackWidth * 1.5f, attackWidth * 2f);
@@ -316,9 +399,29 @@ public class Player_Attack : MonoBehaviour
     public void CancelActions()
     {
         StopAllCoroutines();
+        ClearSwing();
         CancelCharge();
         IsInvincible = false;
+        playerController?.ClearActionLock();
         lastAttackTime = lastDashTime = -99f;
         if (rb != null) rb.linearVelocity = Vector2.zero;
+    }
+
+    void OnDisable()
+    {
+        ClearSwing();
+        CancelCharge();
+    }
+
+    void ClearSwing()
+    {
+        swingEntered = false;
+        swingStartDeadline = 0f;
+    }
+
+    void OnDestroy()
+    {
+        if (rangeSprite != null) Destroy(rangeSprite);
+        if (rangeDisplay != null) Destroy(rangeDisplay.gameObject);
     }
 }

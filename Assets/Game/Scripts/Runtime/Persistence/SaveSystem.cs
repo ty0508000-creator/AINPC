@@ -32,6 +32,55 @@ public static class SaveSystem
     }
     public static string DirectoryPath => ActiveSlot == 1 ? RootDirectory : Path.Combine(RootDirectory, "Slot" + ActiveSlot);
 
+    static string SlotDirectory(int slot)
+    {
+        if (slot < 1 || slot > SlotCount) throw new ArgumentOutOfRangeException(nameof(slot));
+        return slot == 1 ? RootDirectory : Path.Combine(RootDirectory, "Slot" + slot);
+    }
+
+    static IEnumerable<string> SlotFiles(int slot)
+    {
+        string directory = SlotDirectory(slot);
+        // 로그와 다른 칸의 폴더는 보존한다. 백업부터 지워 삭제한 기록이 복구되지 않게 한다.
+        foreach (string suffix in new[] { ".tmp", ".bak", "" })
+            foreach (string name in new[] { "player_save.json", "quest_save.json", "npc_memory.zip", "mr_smith_memory.zip" })
+                yield return Path.Combine(directory, name + suffix);
+    }
+
+    public static bool HasSlotData(int slot)
+    {
+        foreach (string path in SlotFiles(slot))
+            if (File.Exists(path)) return true;
+        return false;
+    }
+
+    /// <summary>명시적으로 확인한 한 칸만 삭제한다. 현재 자동 저장 칸은 바꾸지 않는다.</summary>
+    public static bool TryDeleteSlot(int slot)
+    {
+        try
+        {
+            // 잠긴 파일 때문에 중간에 멈추는 흔한 경우는 삭제 전에 감지한다.
+            // 여러 파일 삭제가 원자적이지는 않으므로 실제 삭제 오류도 아래에서 보고한다.
+            foreach (string path in SlotFiles(slot))
+            {
+                if (!File.Exists(path)) continue;
+                if ((File.GetAttributes(path) & FileAttributes.ReadOnly) != 0)
+                    throw new IOException("읽기 전용 기록 파일을 삭제할 수 없습니다.");
+                using (File.Open(path, FileMode.Open, FileAccess.Read, FileShare.None)) { }
+            }
+            foreach (string path in SlotFiles(slot))
+                if (File.Exists(path)) File.Delete(path);
+            LastError = null;
+            return true;
+        }
+        catch (Exception e)
+        {
+            LastError = e.Message;
+            Debug.LogWarning("[SaveSystem] 기록 삭제 실패: " + LastError);
+            return false;
+        }
+    }
+
     public static void SelectSlot(int slot)
     {
         if (slot < 1 || slot > SlotCount) throw new ArgumentOutOfRangeException(nameof(slot));

@@ -255,6 +255,26 @@ public static class RecoverySaveVerification
             Check(!SaveSystem.SaveToSlot(3, stats, true) && File.ReadAllText(damagedSlot) == "broken" &&
                 SaveSystem.ActiveSlot == 2, "unreadable slot is not overwritten");
 
+            string slotTwoBeforeDelete = File.ReadAllText(Path.Combine(emotionMigrationSlot, "Slot2", "player_save.json"));
+            foreach (string name in new[] { "player_save.json", "quest_save.json", "npc_memory.zip", "mr_smith_memory.zip" })
+                foreach (string suffix in new[] { "", ".bak", ".tmp" })
+                    File.WriteAllText(Path.Combine(emotionMigrationSlot, "Slot3", name + suffix), "deletion fixture");
+            Check(SaveSystem.HasSlotData(3), "corrupt slot is available for explicit deletion");
+            string lockedBackup = Path.Combine(emotionMigrationSlot, "Slot3", "player_save.json.bak");
+            using (File.Open(lockedBackup, FileMode.Open, FileAccess.Read, FileShare.None))
+                Check(!SaveSystem.TryDeleteSlot(3) && !string.IsNullOrEmpty(SaveSystem.LastError) && File.Exists(damagedSlot),
+                    "locked deletion reports failure before removing primary save");
+            Check(!SaveSystem.TryDeleteSlot(0) && SaveSystem.ActiveSlot == 2, "invalid delete slot preserves active slot");
+            Check(SaveSystem.TryDeleteSlot(3) && !SaveSystem.HasSlotData(3), "explicit deletion clears corrupt save backups temporary files and NPC memories");
+            Check(SaveSystem.ActiveSlot == 2 && File.ReadAllText(Path.Combine(emotionMigrationSlot, "Slot2", "player_save.json")) == slotTwoBeforeDelete &&
+                File.ReadAllText(Path.Combine(emotionMigrationSlot, "player_save.json")) == originalSnapshot, "deleting one slot preserves other slots and active selection");
+            Check(SaveSystem.TryReadSlot(3, out var deletedData, out bool deletedOccupied) && deletedData == null && !deletedOccupied,
+                "deleted slot reads as empty without backup resurrection");
+            Check(SaveSystem.TryDeleteSlot(1) && File.Exists(Path.Combine(emotionMigrationSlot, "Slot2", "player_save.json")),
+                "deleting root slot does not delete nested slots");
+            Check(SaveSystem.TryDeleteSlot(2) && SaveSystem.ActiveSlot == 2 && !SaveSystem.HasSlotData(2), "active slot deletion preserves slot number");
+            Check(SaveSystem.TryDeleteSlot(3), "deleting an empty slot is harmless");
+
             File.WriteAllText(Path.Combine(output, "result.txt"), $"PASS: {count} recovery/save assertions\n");
             Debug.Log($"RECOVERY_SAVE_VERIFY_PASS: {count}");
         }

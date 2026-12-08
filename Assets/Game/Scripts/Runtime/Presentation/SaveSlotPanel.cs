@@ -24,6 +24,10 @@ public sealed class SaveSlotPanel : MonoBehaviour
     Button[] slots = new Button[SaveSystem.SlotCount];
     TMP_Text[] slotTitles = new TMP_Text[SaveSystem.SlotCount];
     TMP_Text[] slotMarkers = new TMP_Text[SaveSystem.SlotCount];
+    TMP_Text[] slotDetails = new TMP_Text[SaveSystem.SlotCount];
+    Button[] deleteButtons = new Button[SaveSystem.SlotCount];
+    Button titleBack;
+    int deletingSlot;
     static readonly Color Ivory = new(.87f, .83f, .74f);
 
     public static void OpenLoad(string firstScene, RectTransform titleCanvas, Action closed)
@@ -98,13 +102,19 @@ public sealed class SaveSlotPanel : MonoBehaviour
             bool readable = SaveSystem.TryReadSlot(slot, out var data, out bool occupied);
             float top = .572f - i * .115f;
             var button = TitleButton($"기록 {slot}", top - .100f, top, () => Select(slot));
+            Place((RectTransform)button.transform, new Vector2(.080f, top - .100f), new Vector2(.315f, top));
             slots[i] = button;
             button.interactable = readable;
             string title = !readable ? "읽을 수 없는 기록" : occupied ? TitleSceneName(data) : "새 여정 시작";
             slotTitles[i] = TitleText(button.transform, title, .46f, 1f, 43, readable ? Ivory : new Color(.6f, .57f, .54f));
             string details = occupied && readable ? $"기록 {slot} · Lv. {data.level}" : $"기록 {slot}";
             if (occupied && readable && slot == SaveSystem.ActiveSlot) details += " · 현재 기록";
-            TitleText(button.transform, details, 0f, .48f, 28, new Color(.63f, .59f, .54f));
+            slotDetails[i] = TitleText(button.transform, details, 0f, .48f, 28, new Color(.63f, .59f, .54f));
+            var delete = TitleButton($"기록 {slot} 삭제", top - .085f, top - .015f, () => ConfirmDelete(slot));
+            Place((RectTransform)delete.transform, new Vector2(.325f, top - .085f), new Vector2(.39f, top - .015f));
+            TitleText(delete.transform, "삭제", 0f, 1f, 27, new Color(.85f, .47f, .40f));
+            delete.interactable = SaveSystem.HasSlotData(slot);
+            deleteButtons[i] = delete;
             var marker = TitleText(button.transform, "▶", .46f, 1f, 27, new Color(.79f, .31f, .25f));
             var markerRect = (RectTransform)marker.transform;
             markerRect.anchorMin = new Vector2(0f, .46f);
@@ -120,7 +130,11 @@ public sealed class SaveSlotPanel : MonoBehaviour
 
         message = TitleText(root, "", .10f, .167f, 26, new Color(.94f, .60f, .52f));
         var back = TitleButton("돌아가기", .190f, .245f, Close);
+        titleBack = back;
         TitleText(back.transform, "Esc 돌아가기", 0f, 1f, 32);
+        confirmation = Box(root, "Delete confirmation", Vector2.zero, Vector2.zero, new Color(.055f,.06f,.075f,.98f)).gameObject;
+        Place((RectTransform)confirmation.transform, new Vector2(.055f,.22f), new Vector2(.43f,.65f));
+        confirmation.SetActive(false);
         (active ?? first ?? back).Select();
         UpdateTitleFocus();
     }
@@ -162,9 +176,11 @@ public sealed class SaveSlotPanel : MonoBehaviour
         var selected = EventSystem.current?.currentSelectedGameObject;
         for (int i = 0; i < slots.Length; i++)
         {
-            bool focused = slots[i].gameObject == selected;
+            bool deleteFocused = deleteButtons[i] != null && deleteButtons[i].gameObject == selected;
+            bool focused = slots[i].gameObject == selected || deleteFocused;
             if (slotMarkers[i].gameObject.activeSelf != focused) slotMarkers[i].gameObject.SetActive(focused);
             if (slots[i].interactable) slotTitles[i].color = focused ? new Color(1f, .95f, .83f) : Ivory;
+            if (deleteButtons[i] != null) deleteButtons[i].GetComponent<Image>().color = deleteFocused ? new Color(.36f,.13f,.10f,.65f) : Color.clear;
         }
     }
 
@@ -195,6 +211,7 @@ public sealed class SaveSlotPanel : MonoBehaviour
 
     void Select(int slot)
     {
+        if (confirmation != null && confirmation.activeSelf) return;
         if (!SaveSystem.TryReadSlot(slot, out var data, out bool occupied))
         { message.text = "기록을 읽을 수 없습니다. 기존 파일을 보존했습니다."; return; }
         if (saving)
@@ -221,6 +238,56 @@ public sealed class SaveSlotPanel : MonoBehaviour
         Button(confirmation.transform, "취소", new Vector2(190,-90), new Vector2(300,72), () => confirmation.SetActive(false));
     }
 
+    void ConfirmDelete(int slot)
+    {
+        if (saving || GameFlow.Instance.IsLoading || confirmation.activeSelf || !SaveSystem.HasSlotData(slot)) return;
+        deletingSlot = slot;
+        foreach (Transform child in confirmation.transform) { child.gameObject.SetActive(false); Destroy(child.gameObject); }
+        confirmation.SetActive(true);
+        foreach (var button in slots) button.interactable = false;
+        foreach (var button in deleteButtons) button.interactable = false;
+        titleBack.interactable = false;
+        Text(confirmation.transform, $"기록 {slot}을 삭제할까요?\n\n저장된 진행과 NPC 기억이 함께 삭제됩니다.\n삭제한 기록은 되돌릴 수 없습니다.",
+            new Vector2(0,55), new Vector2(640,240), 29);
+        var confirm = Button(confirmation.transform, "삭제하기", new Vector2(-155,-135), new Vector2(250,65), DeleteConfirmed);
+        var cancel = Button(confirmation.transform, "취소", new Vector2(155,-135), new Vector2(250,65), CancelDelete);
+        var nav = new Navigation { mode = Navigation.Mode.Explicit, selectOnLeft = cancel, selectOnRight = cancel, selectOnUp = cancel, selectOnDown = cancel };
+        confirm.navigation = nav;
+        nav.selectOnLeft = nav.selectOnRight = nav.selectOnUp = nav.selectOnDown = confirm;
+        cancel.navigation = nav;
+        cancel.Select();
+    }
+
+    void DeleteConfirmed()
+    {
+        if (saving || deletingSlot < 1 || GameFlow.Instance.IsLoading || !confirmation.activeSelf) return;
+        int slot = deletingSlot;
+        bool success = SaveSystem.TryDeleteSlot(slot);
+        string error = SaveSystem.LastError;
+        CancelDelete();
+        message.text = success ? $"기록 {slot}을 삭제했습니다." : "삭제하지 못했습니다. " + error;
+    }
+
+    void CancelDelete()
+    {
+        int slot = deletingSlot;
+        deletingSlot = 0;
+        confirmation.SetActive(false);
+        for (int i = 0; i < slots.Length; i++)
+        {
+            bool readable = SaveSystem.TryReadSlot(i + 1, out var data, out bool occupied);
+            slots[i].interactable = readable;
+            slotTitles[i].text = !readable ? "읽을 수 없는 기록" : occupied ? TitleSceneName(data) : "새 여정 시작";
+            slotTitles[i].color = readable ? Ivory : new Color(.6f,.57f,.54f);
+            slotDetails[i].text = occupied && readable ? $"기록 {i + 1} · Lv. {data.level}" +
+                (i + 1 == SaveSystem.ActiveSlot ? " · 현재 기록" : "") : $"기록 {i + 1}";
+            deleteButtons[i].interactable = SaveSystem.HasSlotData(i + 1);
+        }
+        titleBack.interactable = true;
+        if (slot >= 1 && slot <= slots.Length)
+            (deleteButtons[slot - 1].interactable ? deleteButtons[slot - 1] : slots[slot - 1]).Select();
+    }
+
     void Save(int slot, bool overwrite)
     {
         if (!SaveSystem.SaveToSlot(slot, player, overwrite))
@@ -238,7 +305,11 @@ public sealed class SaveSlotPanel : MonoBehaviour
     {
         if (!saving) UpdateTitleFocus();
         if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
-        if (confirmation != null && confirmation.activeSelf) confirmation.SetActive(false);
+        if (confirmation != null && confirmation.activeSelf)
+        {
+            if (saving) confirmation.SetActive(false);
+            else CancelDelete();
+        }
         else Close();
     }
 

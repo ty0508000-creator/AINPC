@@ -8,8 +8,10 @@ using UnityEngine.EventSystems;
 [DisallowMultipleComponent]
 public class RpgSkillController : MonoBehaviour
 {
+    const float CastLockSeconds = .25f;
     PlayerStats stats;
     Player_Attack attack;
+    Player_Controller mover;
     ControlManager control;
     readonly float[] readyAt = new float[RpgSkillCatalog.All.Length];
     FlyingSwordUltimate ultimate;
@@ -75,6 +77,7 @@ public class RpgSkillController : MonoBehaviour
     void Start()
     {
         stats = GetComponent<PlayerStats>(); attack = GetComponent<Player_Attack>(); control = GetComponent<ControlManager>();
+        mover = GetComponent<Player_Controller>();
         visualAnchor = SkillVfxAnchor.Get(transform);
     }
 
@@ -103,21 +106,20 @@ public class RpgSkillController : MonoBehaviour
             return Fail("먼저 무기를 주워 장착하세요. [Ctrl] 줍기 · [I] 아이템");
         if (stats.SkillRanks[id] == 0) return Fail("무공창 [K]에서 먼저 습득하세요.");
         if (Remaining(id) > 0f) return Fail("아직 재사용 대기 중입니다.");
-        if (id == 0 && (attack == null || attack.IsInvincible)) return Fail("지금은 검술을 사용할 수 없습니다.");
+        if (attack != null && attack.IsInvincible) return Fail("돌진이 끝난 뒤 무공을 사용할 수 있습니다.");
+        if (attack != null && attack.IsSwinging) return Fail("평타가 끝난 뒤 무공을 사용할 수 있습니다.");
+        if (id == 0 && attack == null) return Fail("지금은 검술을 사용할 수 없습니다.");
         if (id == RpgSkillCatalog.Ultimate && attack == null) return Fail("검을 사용할 수 없습니다.");
         if (id == 6 && stats.HP >= stats.MaxHP) return Fail("체력이 이미 가득 찼습니다.");
         var skill = RpgSkillCatalog.All[id];
         if (!stats.TrySpendMana(skill.ManaCost)) return Fail("내력이 부족합니다.");
         readyAt[id] = Time.time + CooldownFor(id);
+        Vector2 direction = mover != null ? mover.LastMoveDir : Vector2.right;
+        if (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject())
+            direction = Player_Controller.AimDirection(transform.position, direction);
+        mover?.FaceAction(direction, CastLockSeconds);
         if (id == 0)
         {
-            var mover = GetComponent<Player_Controller>();
-            Vector2 direction = mover != null ? mover.LastMoveDir : Vector2.right;
-            if (Camera.main != null && Mouse.current != null &&
-                (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject()))
-                direction = (Vector2)(Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue()) - transform.position);
-            if (direction.sqrMagnitude < 0.01f) direction = Vector2.right;
-            direction.Normalize();
             float radius = 2f + stats.SkillRanks[2] * 0.4f;
             Vector2 center = (Vector2)transform.position + direction * radius * 0.6f;
             var struck = new HashSet<MonsterBase>();
@@ -127,26 +129,26 @@ public class RpgSkillController : MonoBehaviour
                 if (monster != null && struck.Add(monster))
                     stats.DealDamage(monster, Mathf.RoundToInt(attack.AttackPower * (1.8f + (stats.SkillRanks[0] - 1) * 0.4f)),1.8f);
             }
-            PlayMotion("MoonSlash", direction);
+            PlayMotion("MoonSlash");
             StartCoroutine(SkillEffect("MoonSlash", center, radius * 2.5f, direction, 0.45f, false));
         }
         else if (id == 3)
         {
             guardUntil = Time.time + 6f;
-            PlayMotion("GuardCast", Vector2.zero);
+            PlayMotion("GuardCast");
             StartCoroutine(SkillEffect("GuardAura", transform.position, 2.8f, Vector2.zero, 6f, true));
         }
         else if (id == 6)
         {
             stats.Heal(stats.MaxHP * (0.2f + (stats.SkillRanks[6] - 1) * 0.08f + stats.SkillRanks[8] * 0.05f));
-            PlayMotion("RecoverCast", Vector2.zero);
+            PlayMotion("RecoverCast");
             StartCoroutine(SkillEffect("RecoveryAura", transform.position, 2.1f, Vector2.zero, 1.28f, true));
         }
         else if (id == RpgSkillCatalog.Ultimate)
         {
             if (ultimate == null) ultimate = gameObject.AddComponent<FlyingSwordUltimate>();
             ultimate.Begin(attack.EnemyLayer, Mathf.Max(1, Mathf.RoundToInt(attack.AttackPower * 0.35f)));
-            PlayMotion("GuardCast", Vector2.zero);
+            PlayMotion("GuardCast");
         }
         GameAudio.Play(id == 6 ? "heal" : id == 0 ? "swing" : id == RpgSkillCatalog.Ultimate ? "ultimate" : "guard");
         OnFeedback?.Invoke(skill.Name); return true;
@@ -154,12 +156,10 @@ public class RpgSkillController : MonoBehaviour
 
     bool Fail(string message) { OnFeedback?.Invoke(message); return false; }
 
-    void PlayMotion(string trigger, Vector2 direction)
+    void PlayMotion(string trigger)
     {
         var animator = GetComponent<Animator>();
         if (animator == null || animator.runtimeAnimatorController == null) return;
-        if (direction.x != 0 && GetComponent<SpriteRenderer>() is SpriteRenderer renderer)
-            renderer.flipX = direction.x < 0;
         foreach (var parameter in animator.parameters)
             if (parameter.type == AnimatorControllerParameterType.Trigger && parameter.name == trigger)
             { animator.SetTrigger(trigger); return; }

@@ -204,6 +204,10 @@ public abstract class MonsterBase : MonoBehaviour, IDamageable
 
     protected virtual void Attack(PlayerStats player)
     {
+        Vector2 origin = transform.position;
+        Vector2 facing = ((Vector2)player.transform.position - origin).normalized;
+        if (facing == Vector2.zero) facing = Vector2.down;
+        EnemyAttackVfx.Slash(transform, origin, facing, monsterData.AttackRange, new Color(1f, .78f, .7f));
         player.TakeDamage(monsterData.AttackDamage,transform.position,monsterData.MonsterName);
     }
 

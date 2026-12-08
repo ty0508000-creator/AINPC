@@ -7,8 +7,6 @@ public class BatMonster : MonsterBase
     [SerializeField] private float projectileSize = 0.25f;
     [SerializeField] private Color projectileColor = new Color(0.65f, 0.2f, 1f, 0.9f);
 
-    private static Sprite projectileSprite;
-
     protected override void Attack(PlayerStats player)
     {
         if (player == null || Data == null)
@@ -32,12 +30,8 @@ public class BatMonster : MonsterBase
         projectileObject.transform.localScale = Vector3.one * projectileSize * 2f;
         projectileObject.layer = gameObject.layer;
 
-        SpriteRenderer spriteRenderer = projectileObject.AddComponent<SpriteRenderer>();
-        spriteRenderer.sprite = GetProjectileSprite();
-        spriteRenderer.color = projectileColor;
-
-        // 투사체도 소품과 같은 기준으로 정렬 (발밑이 없으므로 중심 기준)
-        YSortRenderer.Attach(projectileObject, 0f);
+        EnemyAttackVfx.Along(projectileObject.transform, "wisp", position,
+            position + direction * projectileSize * 3.2f, projectileSize * 2.8f, .24f, projectileColor, follow: true);
 
         Rigidbody2D rb = projectileObject.AddComponent<Rigidbody2D>();
         rb.gravityScale = 0f;
@@ -51,16 +45,4 @@ public class BatMonster : MonsterBase
         projectile.Initialize(direction, damage, projectileSpeed, projectileLifetime);
     }
 
-    private static Sprite GetProjectileSprite()
-    {
-        if (projectileSprite != null)
-            return projectileSprite;
-
-        Texture2D texture = new Texture2D(1, 1);
-        texture.SetPixel(0, 0, Color.white);
-        texture.Apply();
-
-        projectileSprite = Sprite.Create(texture, new Rect(0, 0, 1, 1), new Vector2(0.5f, 0.5f), 1f);
-        return projectileSprite;
-    }
 }

@@ -28,6 +28,28 @@ public static class AshKingCombatVerification
     static void Set(string name,object value)=>typeof(AshKingBoss).GetField(name,BindingFlags.Instance|BindingFlags.NonPublic).SetValue(boss,value);
     static void Check(bool ok,string message){if(!ok)throw new Exception(message);checks++;Debug.Log("ASH COMBAT PASS: "+message);}
     static void Move(Vector2 point){player.transform.position=point;body.position=point;body.linearVelocity=Vector2.zero;Physics2D.SyncTransforms();}
+    static void AdvanceSwordWaves()
+    {
+        for(int i=0;i<40;i++) foreach(var wave in UnityEngine.Object.FindObjectsByType<AshKingSwordWave>(FindObjectsSortMode.None))
+            typeof(AshKingSwordWave).GetMethod("FixedUpdate",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(wave,null);
+    }
+    static void ExplosionChecks()
+    {
+        player.Heal(player.MaxHP); hp=player.HP;
+        Set("sequence",7);Call("BeginAttack",Vector2.right);
+        Check(boss.Pattern==AshKingBoss.AttackPattern.AshExplosion && Mathf.Abs(boss.TelegraphRemaining-1.5f)<.05f,"six-circle explosion warns for 1.5 seconds");
+        for(int round=1;round<=6;round++)
+        {
+            Check(boss.ExplosionTargets.Count==6 && boss.ExplosionRound==round,"six targets per explosion round "+round);
+            for(int i=0;i<6;i++)for(int j=i+1;j<6;j++)Check(Vector2.Distance(boss.ExplosionTargets[i],boss.ExplosionTargets[j])>=AshKingBoss.ExplosionRadius*2,"explosion circles do not overlap");
+            Move(FindEscape());hp=player.HP;Call("ResolveAttack");Check(player.HP==hp,"outside marked circles avoids explosion");
+            if(round<6){Check(boss.Phase==AshKingBoss.CombatPhase.BombardmentInterval,"one-second interval between rounds");Call("BeginExplosionRound");}
+        }
+        Check(boss.ExplosionDetonations==6 && boss.Phase==AshKingBoss.CombatPhase.Recovering,"six explosions finish before recovery");
+        Set("sequence",7);Call("BeginAttack",Vector2.right);Move(boss.ExplosionTargets[0]);hp=player.HP;
+        typeof(PlayerStats).GetField("protectedUntil",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(player,0f);
+        Call("ResolveAttack");Check(player.HP<hp,"marked circle deals actual explosion damage");
+    }
     static void PatternChecks()
     {
         var patterns=new[]{AshKingBoss.AttackPattern.Thrust,AshKingBoss.AttackPattern.CrossSlash,AshKingBoss.AttackPattern.Spin,AshKingBoss.AttackPattern.SwordRain,AshKingBoss.AttackPattern.RingBurst};
@@ -37,14 +59,14 @@ public static class AshKingCombatVerification
         {
             player.Heal(player.MaxHP);Move(Vector2.right*2);Set("sequence",Array.IndexOf(AshKingBoss.Rotation,patterns[i]));hp=player.HP;Call("BeginAttack",Vector2.right);
             Check(boss.Pattern==patterns[i]&&player.HP==hp&&boss.TelegraphRemaining>=1,"distinct harmless telegraph: "+patterns[i]);
-            Move(safe[i]);Call("ResolveAttack");Check(player.HP==hp,"safe movement avoids actual attack: "+patterns[i]);
-            Move(Vector2.right*2);Set("sequence",Array.IndexOf(AshKingBoss.Rotation,patterns[i]));Call("BeginAttack",Vector2.right);Move(danger[i]);typeof(PlayerStats).GetField("protectedUntil",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(player,0f);Call("ResolveAttack");Check(player.HP<hp,"danger area applies actual damage: "+patterns[i]);
+            Move(safe[i]);Call("ResolveAttack");AdvanceSwordWaves();Check(player.HP==hp,"safe movement avoids actual attack: "+patterns[i]);
+            Move(Vector2.right*2);Set("sequence",Array.IndexOf(AshKingBoss.Rotation,patterns[i]));Call("BeginAttack",Vector2.right);Move(danger[i]);typeof(PlayerStats).GetField("protectedUntil",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(player,0f);Call("ResolveAttack");AdvanceSwordWaves();Check(player.HP<hp,"danger area applies actual damage: "+patterns[i]);
         }
         Check(boss.RainTargets[0]==Vector2.right*2,"sword rain locks position before movement");
     }
     static Vector2 FindEscape()
     {
-        Vector2 point=player.transform.position;if(boss.Pattern==AshKingBoss.AttackPattern.AshExplosion)return Vector2.Distance(point,boss.SafeLeft)<Vector2.Distance(point,boss.SafeRight)?boss.SafeLeft:boss.SafeRight;
+        Vector2 point=player.transform.position;
         for(float radius=1.8f;radius<=12;radius+=1.2f)for(int i=0;i<32;i++){float angle=i*Mathf.PI*2/32;Vector2 candidate=point+new Vector2(Mathf.Cos(angle),Mathf.Sin(angle))*radius;if(Mathf.Abs(candidate.x)>11||Mathf.Abs(candidate.y)>8)continue;if(!boss.DangerAt(candidate)&&!boss.DangerAt(candidate+Vector2.right*.5f)&&!boss.DangerAt(candidate-Vector2.right*.5f)&&!boss.DangerAt(candidate+Vector2.up*.5f)&&!boss.DangerAt(candidate-Vector2.up*.5f))return candidate;}
         throw new Exception("no reachable escape point for "+boss.Pattern);
     }
@@ -55,7 +77,7 @@ public static class AshKingCombatVerification
         case 0:
             boss.TakeDamage(1000);Check(boss.Health==boss.MaxHealth,"waiting boss cannot be killed from preparation area");Check(boss.BeginBattle(),"boss battle activates");boss.enabled=false;hp=player.HP;Call("BeginAttack",Vector2.right);Check(boss.Phase==AshKingBoss.CombatPhase.Telegraph&&player.HP==hp,"cleave telegraph has no immediate damage");due=Time.time+.3f;stage++;break;
         case 1:
-            Check(player.HP==hp,"cleave reaction window precedes damage");player.transform.position=Vector3.left*2;Call("ResolveAttack");Check(player.HP==hp,"locked cleave misses player behind boss");player.transform.position=Vector3.right*2;Call("BeginAttack",Vector2.right);Call("ResolveAttack");Check(player.HP<hp,"cleave damages player in front");hp=player.HP;Set("sequence",7);Call("BeginAttack",Vector2.right);Check(boss.Pattern==AshKingBoss.AttackPattern.AshExplosion&&boss.TelegraphRemaining>=3,"explosion provides travel time");player.transform.position=boss.SafeLeft;Call("ResolveAttack");Check(player.HP==hp,"left safe zone blocks explosion");Set("sequence",7);Call("BeginAttack",Vector2.right);player.transform.position=boss.SafeRight;Call("ResolveAttack");Check(player.HP==hp,"right safe zone blocks explosion");Set("sequence",7);Call("BeginAttack",Vector2.right);player.transform.position=Vector3.zero;Call("ResolveAttack");Check(player.HP<hp,"explosion hits outside both zones");PatternChecks();Move(new Vector2(3,0));player.Heal(player.MaxHP);hp=player.HP;typeof(PlayerStats).GetField("protectedUntil",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(player,0f);Set("sequence",5);Call("BeginAttack",Vector2.right);boss.enabled=true;due=Time.time+1.5f;stage=10;break;
+            Check(player.HP==hp,"cleave reaction window precedes damage");player.transform.position=Vector3.left*2;Call("ResolveAttack");Check(player.HP==hp,"locked cleave misses player behind boss");player.transform.position=Vector3.right*2;Call("BeginAttack",Vector2.right);Call("ResolveAttack");Check(player.HP<hp,"cleave damages player in front");hp=player.HP;ExplosionChecks();PatternChecks();Move(new Vector2(3,0));player.Heal(player.MaxHP);hp=player.HP;typeof(PlayerStats).GetField("protectedUntil",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(player,0f);Set("sequence",5);Call("BeginAttack",Vector2.right);boss.enabled=true;due=Time.time+1.5f;stage=10;break;
         case 10:
             Check(boss.transform.position.x>2,"charge moves through actual physics");Check(player.HP<hp,"charge damages a player on its route");boss.enabled=false;boss.GetComponent<Rigidbody2D>().position=Vector2.zero;boss.transform.position=Vector3.zero;Move(new Vector2(0,6));player.Heal(player.MaxHP);hp=player.HP;wall=new GameObject("Charge obstruction");wall.transform.position=Vector3.right*3;wall.AddComponent<BoxCollider2D>().size=new Vector2(1,8);Physics2D.SyncTransforms();Set("sequence",5);Call("BeginAttack",Vector2.right);boss.enabled=true;due=Time.time+1.8f;stage=11;break;
         case 11:

@@ -34,6 +34,7 @@ public sealed class RegionalMonster : MonsterBase
     float noticeReadyAt;
     LineRenderer warning;
     Material material;
+    EnemyAttackVfx rushVfx;
     readonly List<RegionalProjectile> projectiles = new List<RegionalProjectile>();
     readonly RaycastHit2D[] hits = new RaycastHit2D[16];
 
@@ -141,9 +142,18 @@ public sealed class RegionalMonster : MonsterBase
             for (int i = -1; i <= 1; i++) Shoot(Quaternion.Euler(0,0,i*14) * lockedDirection, volleyTargets);
         }
         else if (style == Style.Rush)
-        { CurrentPhase = Phase.Striking; rushRemaining = 4.8f; rushHit = false; return; }
+        {
+            CurrentPhase = Phase.Striking; rushRemaining = 4.8f; rushHit = false;
+            rushVfx = EnemyAttackVfx.Along(transform, "beam", body.position - lockedDirection * 1.45f,
+                body.position + lockedDirection * .6f, .76f, .28f, follow: true);
+            return;
+        }
         else
         {
+            if (style == Style.Spores)
+                EnemyAttackVfx.Play(transform, "spores", lockedOrigin, Vector2.one * (Data.AttackRange * 2.35f), .37f);
+            else
+                EnemyAttackVfx.Slash(transform, lockedOrigin, lockedDirection, Data.AttackRange, new Color(.88f, .66f, 1f));
             Vector2 offset = (Vector2)player.transform.position - lockedOrigin;
             bool inRange = offset.magnitude <= Data.AttackRange;
             bool inArc = style == Style.Spores || offset.sqrMagnitude < .001f || Vector2.Dot(offset.normalized,lockedDirection) >= Mathf.Cos(55*Mathf.Deg2Rad);
@@ -151,8 +161,15 @@ public sealed class RegionalMonster : MonsterBase
         }
         Recover();
     }
-    void Recover() { CurrentPhase = Phase.Recovering; due = Time.time + recoveryDuration; direction = Vector2.zero; }
-    void ResetAttack() { CurrentPhase = Phase.Walking; HideWarning(); }
+    void Recover() { StopRushVfx(); CurrentPhase = Phase.Recovering; due = Time.time + recoveryDuration; direction = Vector2.zero; }
+    void ResetAttack() { StopRushVfx(); CurrentPhase = Phase.Walking; HideWarning(); }
+    void StopRushVfx()
+    {
+        if (rushVfx == null) return;
+        rushVfx.gameObject.SetActive(false);
+        Destroy(rushVfx.gameObject);
+        rushVfx = null;
+    }
     float FreeDistance(Vector2 vector, float distance)
     {
         if (vector == Vector2.zero) return 0;
@@ -194,10 +211,29 @@ public sealed class RegionalMonster : MonsterBase
         if(style==Style.Rush||style==Style.Volley)
         {
             float length=style==Style.Rush?4.8f:Data.AttackRange+1.6f;
-            Vector2 end=lockedOrigin+lockedDirection*length,side=new Vector2(-lockedDirection.y,lockedDirection.x)*(style==Style.Rush?.85f:.15f);
-            warning.loop=true;warning.positionCount=4;
-            float widening=style==Style.Volley?(Mathf.Tan(14*Mathf.Deg2Rad)*length+.15f)/.15f:1;
-            warning.SetPositions(new[]{(Vector3)(lockedOrigin+side),(Vector3)(end+side*widening),(Vector3)(end-side*widening),(Vector3)(lockedOrigin-side)});
+            if (style == Style.Rush)
+            {
+                Vector2 end = lockedOrigin + lockedDirection * length;
+                float heading = Mathf.Atan2(lockedDirection.y, lockedDirection.x);
+                warning.loop = true;
+                warning.positionCount = 26;
+                for (int i = 0; i <= 12; i++)
+                {
+                    float angle = heading - Mathf.PI * .5f + i * Mathf.PI / 12f;
+                    warning.SetPosition(i, end + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * .85f);
+                    warning.SetPosition(13 + i, lockedOrigin - new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * .85f);
+                }
+            }
+            else
+            {
+                warning.loop = false;
+                warning.positionCount = 5;
+                warning.SetPosition(0, lockedOrigin + (Vector2)(Quaternion.Euler(0, 0, -14) * lockedDirection) * length);
+                warning.SetPosition(1, lockedOrigin);
+                warning.SetPosition(2, lockedOrigin + lockedDirection * length);
+                warning.SetPosition(3, lockedOrigin);
+                warning.SetPosition(4, lockedOrigin + (Vector2)(Quaternion.Euler(0, 0, 14) * lockedDirection) * length);
+            }
         }
         else
         {
@@ -214,10 +250,9 @@ public sealed class RegionalMonster : MonsterBase
     void HideWarning() { if(warning!=null)warning.gameObject.SetActive(false); }
     void Shoot(Vector2 vector, HashSet<PlayerStats> volleyTargets)
     {
-        EnsureMaterial();var go=new GameObject("강가 박쥐 탄");go.layer=gameObject.layer;go.transform.position=body.position+vector*.6f;
-        var line=go.AddComponent<LineRenderer>();line.sharedMaterial=material;line.useWorldSpace=false;line.loop=true;line.positionCount=4;
-        line.SetPositions(new[]{new Vector3(0,.15f),new Vector3(.15f,0),new Vector3(0,-.15f),new Vector3(-.15f,0)});
-        line.startWidth=line.endWidth=.06f;line.startColor=line.endColor=new Color(.35f,.85f,1);line.sortingOrder=YSortRenderer.WorldOverlayOrder;
+        var go=new GameObject("강가 박쥐 탄");go.layer=gameObject.layer;go.transform.position=body.position+vector*.6f;
+        EnemyAttackVfx.Along(go.transform, "wisp", go.transform.position,
+            (Vector2)go.transform.position + vector * .88f, .76f, .24f, follow: true);
         var rigidbody=go.AddComponent<Rigidbody2D>();rigidbody.gravityScale=0;rigidbody.constraints=RigidbodyConstraints2D.FreezeRotation;rigidbody.collisionDetectionMode=CollisionDetectionMode2D.Continuous;
         var collider=go.AddComponent<CircleCollider2D>();collider.isTrigger=true;collider.radius=.15f;
         var projectile=go.AddComponent<RegionalProjectile>();projectile.Initialize(vector,Data.AttackDamage,5.5f,(Data.AttackRange+1)/5.5f,volleyTargets);projectiles.Add(projectile);
@@ -225,6 +260,7 @@ public sealed class RegionalMonster : MonsterBase
     protected override void OnDisable()
     {
         base.OnDisable();
+        StopRushVfx();
         noticed = false;
         direction=Vector2.zero;CurrentPhase=Phase.Walking;HideWarning();
         foreach(var projectile in projectiles)if(projectile!=null){projectile.gameObject.SetActive(false);Destroy(projectile.gameObject);}projectiles.Clear();
