@@ -72,6 +72,44 @@ public static class AshKingSwordWaveVerification
         typeof(AshKingBoss).GetMethod("ResolveAttack", Private).Invoke(boss, null);
     }
     static void Wait(double seconds) => due = EditorApplication.timeSinceStartup + seconds;
+    static void ContactChecks()
+    {
+        var mode = Physics2D.simulationMode;
+        var rb = player.GetComponent<Rigidbody2D>();
+        var bossBody = boss.GetComponent<Rigidbody2D>();
+        var wall = new GameObject("Contact verification wall");
+        try
+        {
+            Physics2D.simulationMode = SimulationMode2D.Script;
+            Check(bossBody.bodyType == RigidbodyType2D.Kinematic, "boss cannot receive contact impulses");
+            Check(!player.GetComponent<Collider2D>().isTrigger, "player retains solid world collider");
+            boss.enabled = true; boss.gameObject.SetActive(false); boss.gameObject.SetActive(true); boss.enabled = false;
+            foreach (var own in boss.GetComponentsInChildren<Collider2D>())
+                foreach (var other in player.GetComponentsInChildren<Collider2D>())
+                    Check(Physics2D.GetIgnoreCollision(own, other), "boss reactivation restores player overlap");
+            Move(new Vector2(-3,0));
+            for (int i=0;i<100;i++) { rb.linearVelocity=Vector2.right*6; Physics2D.Simulate(.01f); }
+            Check(rb.position.x > 2.5f, "solid player crosses through boss during physics simulation");
+            Check(bossBody.position.sqrMagnitude < .001f && bossBody.linearVelocity.sqrMagnitude < .001f, "contact never launches or drifts boss");
+            Check(Physics2D.OverlapBoxAll(bossBody.position, Vector2.one*3, 0).Any(c => c.GetComponentInParent<AshKingBoss>() == boss), "boss remains visible to attack overlap queries");
+            wall.transform.position = new Vector2(3,0);
+            wall.AddComponent<BoxCollider2D>().size = new Vector2(.5f,8);
+            Move(new Vector2(-5,0)); Physics2D.SyncTransforms();
+            var stopped = (Vector2)typeof(AshKingBoss).GetMethod("MoveBody", Private).Invoke(boss, new object[]{Vector2.right,10f});
+            Check(stopped.x > 0 && stopped.x < 2.75f, "boss scripted charge still stops at solid wall");
+            Physics2D.Simulate(.02f);
+            Move(Vector2.zero);
+            for(int i=0;i<100;i++) { rb.linearVelocity=Vector2.right*6; Physics2D.Simulate(.01f); }
+            Check(rb.position.x < 2.75f, "player still collides with solid walls");
+        }
+        finally
+        {
+            Object.DestroyImmediate(wall);
+            rb.linearVelocity=Vector2.zero; bossBody.linearVelocity=Vector2.zero;
+            bossBody.position=Vector2.zero; boss.transform.position=Vector3.zero;
+            Physics2D.simulationMode=mode; Physics2D.SyncTransforms();
+        }
+    }
     static void Capture(string filename = "flying-sword.png")
     {
         var camera = Object.FindFirstObjectByType<Camera>();
@@ -106,6 +144,7 @@ public static class AshKingSwordWaveVerification
             }
             if (stage == 1)
             {
+                ContactChecks();
                 Move(new Vector2(6,0)); Heal(); Fire(AshKingBoss.AttackPattern.Thrust);
                 Check(Waves().Length == 1, "straight attack launches one sword wave");
                 Check(player.HP == hp, "launch does not hit entire lane immediately");
